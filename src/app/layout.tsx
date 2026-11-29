@@ -12,17 +12,18 @@
  * Integrity is checked by scripts/verify-harness.mjs (pre-commit, pre-push, CI).
  * ===================== /AI-COACH-RULES =====================
  */
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import { App } from './App.tsx';
+import type { Metadata } from 'next';
+import './globals.css';
 
-const rootElement = document.querySelector('#root');
-if (!rootElement) {
-  throw new Error('Root element #root was not found in index.html');
+export const metadata: Metadata = {
+  title: 'RS React — starter',
+  description: 'RS School React course — Next.js SSR / SSG task starter',
+};
+
+export default function RootLayout({ children }: LayoutProps<'/'>) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
 }
-
-createRoot(rootElement).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);

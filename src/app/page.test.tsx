@@ -1,11 +1,11 @@
 import { render, screen } from '@testing-library/react';
-import { App } from './App';
+import Home from './page';
 
 // Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
-// Replace / expand with real behavior tests as you build the app (see docs/TASK.md).
-describe('App', () => {
+// Synchronous components render in RTL as usual; async Server Components don't — cover those with E2E.
+describe('Home', () => {
   it('renders the starting heading', () => {
-    render(<App />);
+    render(<Home />);
     expect(screen.getByRole('heading', { name: /start here/iu })).toBeInTheDocument();
   });
 });

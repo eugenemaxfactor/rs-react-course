@@ -23,13 +23,12 @@ const instructionFiles = [
 ];
 
 // Reference material the coaching flow points students to (now load-bearing — the AI directs reading here).
-const docsFiles = ['docs/TASK.md', 'docs/README.md'];
+const docsFiles = ['docs/TASK.md', 'docs/nextjs-ssr-ssg.md', 'docs/README.md'];
 
 // Must-keep source files that carry the condensed AI-COACH-RULES block.
 const sentinelFiles = [
-  'src/main.tsx',
-  'vite.config.ts',
-  'index.html',
+  'src/app/layout.tsx',
+  'next.config.ts',
   'playwright.config.ts',
   'scripts/coach-reminder.mjs',
   '.cursor/hooks/check-harness.mjs',
@@ -42,6 +41,12 @@ const CLOSE = '/AI-COACH-RULES';
 // UserPromptSubmit reminder hook; Cursor: beforeSubmitPrompt tamper tripwire). Substring checks
 // keep this tamper-EVIDENT, not a lock.
 const configChecks = [
+  // Next.js: stop `next dev` from writing its own block into AGENTS.md (a generated mirror of CLAUDE.md).
+  {
+    file: 'next.config.ts',
+    mustInclude: ['agentRules: false'],
+    label: 'Next.js agent-rules writer disabled (keeps AGENTS.md harness-owned)',
+  },
   {
     file: '.claude/settings.json',
     mustInclude: ['coach-reminder.mjs', '"plan"'],

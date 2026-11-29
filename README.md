@@ -1,13 +1,14 @@
-# RS React — starter template
+# RS React — Task 8 starter (Next.js SSR / SSG)
 
-The **task-less template** for RS School React course starters (AI era). Every task repo is generated from
-it: same toolchain, same AI coaching harness, with the task spec and theory dropped into `docs/`. You build
-the app described in `docs/TASK.md` **with an AI assistant coaching you**, not writing it for you.
+A pre-configured starter for **Task 8** of the RS School React course (AI era). You build a
+**server-rendered search + detail app** with **Next.js (App Router)** — React Server Components, server
+actions, internationalization (next-intl), `next/image`, a server-generated CSV export — and
+**end-to-end tests** (Playwright) — **with an AI assistant coaching you**, not writing it for you.
 
-- 📋 **What to build:** [`docs/TASK.md`](./docs/TASK.md) — requirements, feature/points breakdown, penalties
-  (empty in the template).
-- 📚 **What to read:** [`docs/`](./docs/) — the task spec, curated theory per topic, and an index
-  ([`docs/README.md`](./docs/README.md)) mapping each decision to its reading.
+- 📋 **What to build:** [`docs/TASK.md`](./docs/TASK.md) — full requirements, feature/points breakdown, penalties.
+- 📚 **What to read:** [`docs/`](./docs/) — the task spec plus curated theory
+  ([`docs/nextjs-ssr-ssg.md`](./docs/nextjs-ssr-ssg.md)) and an index ([`docs/README.md`](./docs/README.md))
+  mapping each decision to its reading.
 - 🤖 **How the AI must help you:** [`AGENTS.md`](./AGENTS.md) — the coaching contract (canonical source:
   `CLAUDE.md`).
 - 📝 **Your decision log:** [`CHANGELOG.md`](./CHANGELOG.md) — **mandatory** (missing = -90 points).
@@ -19,26 +20,31 @@ This project uses **pnpm** (recommended). Install it once with `corepack enable`
 
 ```sh
 pnpm install     # install dependencies + set up Husky hooks
-pnpm dev         # start Vite dev server
+pnpm dev         # start the Next.js dev server
+pnpm build       # production build (includes type-checking)
+pnpm start       # serve the production build
 pnpm test        # run Vitest (unit/component) once
-pnpm coverage    # run unit tests with coverage (statements >= 80% required)
-pnpm e2e         # run Playwright end-to-end tests (builds + serves the app)
-pnpm lint        # Oxlint
+pnpm coverage    # run unit tests with coverage
+pnpm e2e         # run Playwright end-to-end tests (next build + next start)
+pnpm lint        # ESLint (Next.js defaults)
 pnpm format      # Oxfmt (check); pnpm format:fix to write
-pnpm build       # type-check + production build
+pnpm typecheck   # tsc --noEmit
 ```
 
 > First E2E run: `pnpm exec playwright install chromium` downloads the browser once.
 
 ## What's already set up
 
-- **Vite + React 19 + TypeScript** (`strict`, no `any`, no `ts-ignore`).
-- **Oxlint** (`.oxlintrc.json` — recommended + React/TypeScript/jsx-a11y) as the linter.
-- **Oxfmt** (`.oxfmtrc.json`) as the formatter — one unified oxc toolchain with Oxlint.
-- **Vitest + React Testing Library + jsdom + jest-dom** for unit/component tests (a smoke test is in
-  `src/App.test.tsx` — replace it with real tests).
+- **Next.js 16 (App Router) + React 19 + TypeScript** — a fresh `create-next-app` project in `src/app/`
+  (`strict`, no `any`, no `ts-ignore`). Next.js ships docs for the installed version in
+  `node_modules/next/dist/docs/` — newer than most tutorials.
+- **ESLint** (`eslint.config.mjs` — Next.js `core-web-vitals` + TypeScript presets) as the linter. This task
+  is the course's **Oxlint carve-out**: Next.js defaults instead.
+- **Oxfmt** (`.oxfmtrc.json`) as the formatter.
+- **Vitest + React Testing Library + jsdom + jest-dom** for unit/component tests (`vitest.config.ts`; a smoke
+  test is in `src/app/page.test.tsx`). Async Server Components don't render in RTL — cover them with E2E.
 - **Playwright** for end-to-end tests (config in `playwright.config.ts`, specs in `e2e/`; a smoke spec is
-  included). Vitest owns `src/**`, Playwright owns `e2e/**` — separate globs.
+  included), run against `next build && next start`. Vitest owns `src/**`, Playwright owns `e2e/**`.
 - **Husky** hooks: pre-commit runs `verify:harness` + `lint` + `format`, pre-push runs
   `verify:harness` + `test`. (E2E runs in CI, not in local hooks — browser downloads are heavy.)
 - **Per-assistant enforcement hooks** (on top of the instruction files below):
@@ -52,7 +58,6 @@ pnpm build       # type-check + production build
 - **Coaching skills** (`.claude/skills/`, mirrored to `.agents/skills/`) — see [below](#coaching-skills).
 - **Playwright MCP, opt-in** (`.mcp.json`, `.cursor/mcp.json`, `.codex/config.toml`) — see
   [below](#browser-mcp-playwright-opt-in).
-- Optional: add **MSW** yourself if you prefer it over Vitest mocks for the network layer.
 
 ## Working with your AI assistant
 
@@ -125,18 +130,3 @@ headless, and configured with `--codegen none`.
 > It will **not write your E2E tests** — those are graded work. Playwright's test agents
 > (`npx playwright init-agents`: planner / generator / healer) are not allowed here, and the harness check
 > fails if their files appear.
-
-## Generating a task repo from this template (course authors)
-
-1. Copy the folder (without `node_modules`) to `react/repos/<slug>/`.
-2. `package.json`: set `name` and `aiCoaching.task` (e.g. `"Task 3"`) — the mirror headers read this label.
-3. `docs/TASK.md`: paste the task spec. Add one theory file per topic (copied from `react/modules/<topic>/`)
-   and fill the decision → reading table in `docs/README.md`.
-4. `CLAUDE.md`: set the H1, §1 context (the app being built), and §4 task-specific decision points
-   (options + criteria + reading — never a recommended pick). Then run `pnpm instructions:sync`.
-5. `scripts/verify-harness.mjs`: add the theory file(s) to `docsFiles`.
-6. `.claude/settings.json` → `skillOverrides`: switch on the task's topic skills.
-7. **Tasks without E2E (1, 7):** remove `@playwright/test`, `playwright.config.ts`, `e2e/`, the `e2e*` scripts,
-   the CI browser/E2E steps, and `playwright.config.ts` from `sentinelFiles`.
-8. Rename the placeholder heading (`index.html` title, `src/App.tsx`, both smoke tests), set the
-   `CHANGELOG.md` title, then run `pnpm install && pnpm verify:harness && pnpm lint && pnpm format && pnpm test`.
