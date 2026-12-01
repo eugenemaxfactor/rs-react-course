@@ -1,13 +1,8 @@
 # Task 5 — Advanced Hooks & Patterns (AI era)
 
 > Part of the revised React core. See the program rationale in
-> [`react/.instructions/AI_ERA_PROGRAM.md`](../../.instructions/AI_ERA_PROGRAM.md).
+> [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
 > This task is **independent** — build it from scratch. No external API is required.
-
-> ℹ️ **Note:** this is a copy of the task spec placed inside the starter repo so the AI instruction
-> files can reference it. The `../` links below (theory modules, program doc) resolve in the **course
-> repository**, not from inside this starter. A future iteration will replace them with direct GitHub
-> links to the canonical, finalized task.
 
 ## 🧠 What you'll build
 
@@ -19,7 +14,7 @@ hooks** and **composition patterns** — designing clean, accessible, reusable c
 
 > **Reused downstream:** the **accessible modal (Portal)**, **controlled vs uncontrolled**, and
 > **combobox / autocomplete** patterns you build here are the canonical versions — in
-> [Task 6 — Forms](./forms.md) you can **reuse them or rebuild them the same way** (that task focuses on form
+> [Task 6 — Forms](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/task-6-forms.md) you can **reuse them or rebuild them the same way** (that task focuses on form
 > handling, not re-deriving these). Build them as clean, portable components you can carry across.
 
 ## 🎯 Skills / Learning objectives
@@ -33,16 +28,16 @@ hooks** and **composition patterns** — designing clean, accessible, reusable c
 
 ## 📖 Required theory
 
-- [Advanced Hooks & Patterns](../advanced-hooks/README.md) — advanced hooks, custom hooks, compound components, render props
-- [Portals](../portals/README.md) — for the modal/popover
+- [Advanced Hooks & Patterns](https://github.com/rolling-scopes-school/tasks/tree/master/react/modules/advanced-hooks) — advanced hooks, custom hooks, compound components, render props
+- [Portals](https://github.com/rolling-scopes-school/tasks/tree/master/react/modules/portals) — for the modal/popover
 - [Playwright](https://playwright.dev/docs/intro) — end-to-end testing.
 
 ## 🤖 Working with AI (required)
 
 The AI **coaches, you decide**. Keep a mandatory **`CHANGELOG.md`** (per-session steps + justified decisions).
-See the full protocol in [`AI_ERA_PROGRAM.md`](../../.instructions/AI_ERA_PROGRAM.md).
-Start from the starter repo [`react/repos/advanced-hooks/`](../../repos/advanced-hooks/) — it ships the coaching
-harness (`AGENTS.md` + mirrors, `CHANGELOG.md`) and the reading for each decision in `docs/`.
+See the full protocol in [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
+This starter ships the coaching harness (`AGENTS.md` + mirrors for each assistant, `CHANGELOG.md`) and the
+reading for each decision in `docs/`.
 
 **Decision points for this task:**
 
@@ -96,7 +91,9 @@ harness (`AGENTS.md` + mirrors, `CHANGELOG.md`) and the reading for each decisio
 
 ## Technical Requirements
 
-1. Fresh repository; dedicated branch; first commit only `README.md`.
+1. Create your repository from the `rs-react-setup` template (with all branches), work on a branch
+   `advanced-hooks_{your-github-account}` created from `advanced-hooks`, and open a pull request into
+   `advanced-hooks` — never into `main`.
 2. Stack: **Vite + React + TS + Oxlint + Oxfmt + Husky + Vitest + RTL + Playwright**.
 3. Accessibility matters: keyboard operability and correct ARIA wiring are part of the score.
 4. Keep a `CHANGELOG.md`.
