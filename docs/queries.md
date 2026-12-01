@@ -27,10 +27,10 @@ Students are encouraged to study the following resources based on their chosen q
 
 1. **RTK Query Path (for Redux Toolkit users):**
 
-   - [RTK Query Overview](https://redux-toolkit.js.org/rtk-query/overview) - 1 hour
-   - [RTK Query Quick Start](https://redux-toolkit.js.org/tutorials/rtk-query) - 1 hour
-   - [RTK Query Usage Guide](https://redux-toolkit.js.org/rtk-query/usage/queries) - 2 hours
-   - [RTK Query Mutations](https://redux-toolkit.js.org/rtk-query/usage/mutations) - 1 hour
+   - [RTK Query Overview](https://redux.js.org/toolkit/rtk-query/overview) - 1 hour
+   - [RTK Query Quick Start](https://redux.js.org/toolkit/tutorials/rtk-query) - 1 hour
+   - [RTK Query Usage Guide](https://redux.js.org/toolkit/rtk-query/usage/queries) - 2 hours
+   - [RTK Query Mutations](https://redux.js.org/toolkit/rtk-query/usage/mutations) - 1 hour
 
 2. **TanStack Query Path (for Zustand users):**
    - [TanStack Query Overview](https://tanstack.com/query/latest/docs/framework/react/overview) - 1 hour

@@ -1,14 +1,9 @@
 # Task 4 — Data Queries (AI era)
 
 > Part of the revised React core. See the program rationale in
-> [`react/.instructions/AI_ERA_PROGRAM.md`](../../.instructions/AI_ERA_PROGRAM.md).
+> [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
 > This task is **independent** — build it from scratch with function components, routing, a state library,
 > and a data-query library.
-
-> ℹ️ **Note:** this is a copy of the task spec placed inside the starter repo so the AI instruction
-> files can reference it. The `../` links below (theory modules, program doc) resolve in the **course
-> repository**, not from inside this starter. A future iteration will replace them with direct GitHub
-> links to the canonical, finalized task.
 
 ## 🧠 What you'll build
 
@@ -28,15 +23,15 @@ fine for learning). PokeAPI or any key-free API works. **No backend** — the fo
 
 ## 📖 Required theory
 
-- [Query solutions (RTK Query / TanStack Query)](../state-management/queries.md)
+- [Query solutions (RTK Query / TanStack Query)](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/state-management/queries.md)
 - [Playwright](https://playwright.dev/docs/intro) — end-to-end testing.
 
 ## 🤖 Working with AI (required)
 
 The AI **coaches, you decide**. Keep a mandatory **`CHANGELOG.md`** (per-session steps + justified decisions).
-See the full protocol in [`AI_ERA_PROGRAM.md`](../../.instructions/AI_ERA_PROGRAM.md).
-Start from the starter repo [`react/repos/queries/`](../../repos/queries/) — it ships the coaching
-harness (`AGENTS.md` + mirrors, `CHANGELOG.md`) and the reading for each decision in `docs/`.
+See the full protocol in [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
+This starter ships the coaching harness (`AGENTS.md` + mirrors for each assistant, `CHANGELOG.md`) and the
+reading for each decision in `docs/`.
 
 **Decision points for this task:**
 
@@ -90,7 +85,9 @@ harness (`AGENTS.md` + mirrors, `CHANGELOG.md`) and the reading for each decisio
 
 ## Technical Requirements
 
-1. Fresh repository; dedicated branch; first commit only `README.md`.
+1. Create your repository from the `rs-react-setup` template (with all branches), work on a branch
+   `queries_{your-github-account}` created from `queries`, and open a pull request into `queries` — never
+   into `main`.
 2. Stack: **Vite + React + TS + Oxlint + Oxfmt + Husky + Vitest + RTL + Playwright** + state library + query library.
 3. Keep a `CHANGELOG.md`.
 
