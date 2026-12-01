@@ -1,14 +1,10 @@
 # Task 8 — Next.js SSR / SSG (AI era)
 
 > Part of the revised React program. See the rationale in
-> [`react/.instructions/AI_ERA_PROGRAM.md`](../../.instructions/AI_ERA_PROGRAM.md).
-> This task is **independent** — build it from scratch with `create-next-app` (App Router).
+> [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
+> This task is **independent** — this starter is already a fresh `create-next-app` (App Router) project;
+> build the app from scratch on top of it.
 > **Change from the old task:** there is **no migration** from a previous `api-queries` branch.
-
-> ℹ️ **Note:** this is a copy of the task spec placed inside the starter repo so the AI instruction
-> files can reference it. The `../` links below (theory modules, program doc) resolve in the **course
-> repository**, not from inside this starter. A future iteration will replace them with direct GitHub
-> links to the canonical, finalized task.
 
 ## 🧠 What you'll build
 
@@ -31,7 +27,7 @@ Suggested API: any key-free public API with search + detail (e.g. Rick & Morty, 
 
 ## 📖 Required theory
 
-- [Next.js SSR/SSG module](../nextjs-ssr-ssg/README.md)
+- [Next.js SSR/SSG module](https://github.com/rolling-scopes-school/tasks/tree/master/react/modules/nextjs-ssr-ssg)
 - [Next.js docs — App Router](https://nextjs.org/docs/app)
 - [Server and Client Components](https://nextjs.org/docs/app/getting-started/server-and-client-components)
 - [Forms and Server Actions](https://nextjs.org/docs/app/guides/forms)
@@ -42,7 +38,7 @@ Suggested API: any key-free public API with search + detail (e.g. Rick & Morty, 
 ## 🤖 Working with AI (required)
 
 The AI **coaches, you decide**. Keep a mandatory **`CHANGELOG.md`** (per-session steps + justified decisions).
-See the full protocol in [`AI_ERA_PROGRAM.md`](../../.instructions/AI_ERA_PROGRAM.md).
+See the full protocol in [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
 
 **Decision points for this task:**
 
@@ -56,7 +52,8 @@ See the full protocol in [`AI_ERA_PROGRAM.md`](../../.instructions/AI_ERA_PROGRA
 
 ### Feature 1: Fresh Next.js App Router app (**5 points**)
 
-- Created with `create-next-app` (App Router), TypeScript, file-based routing. Builds and runs.
+- A fresh `create-next-app` (App Router) project — this starter already is one — with TypeScript and
+  file-based routing. Builds and runs.
 
 ### Feature 2: Internationalization (**10 points**)
 
@@ -108,7 +105,9 @@ See the full protocol in [`AI_ERA_PROGRAM.md`](../../.instructions/AI_ERA_PROGRA
 
 ## Technical Requirements
 
-1. Fresh repository; dedicated branch; first commit only `README.md`.
+1. Create your repository from the `rs-react-setup` template (with all branches), work on a branch
+   `nextjs-ssr-ssg_{your-github-account}` created from `nextjs-ssr-ssg`, and open a pull request into
+   `nextjs-ssr-ssg` — never into `main`.
 2. **Next.js App Router + TypeScript.** ESLint per Next defaults (this task is the Oxlint carve-out).
    **Playwright** is still required for E2E.
 3. Theme switching (if included) implemented by hand (React Context + optional `localStorage`); no `next-themes`.
@@ -124,7 +123,7 @@ See the full protocol in [`AI_ERA_PROGRAM.md`](../../.instructions/AI_ERA_PROGRA
 
 ## FAQ
 
-**Do I migrate my old app?** No — build fresh with `create-next-app` (App Router).
+**Do I migrate my old app?** No — build fresh on this starter (already a `create-next-app` App Router project).
 **Do I translate API data?** No — localize UI and navigation only (texts, headings, labels).
 **Where should requests go?** Static/invariant → server (RSC/`fetch`); dynamic (depend on `searchParams` or interaction) → client libraries (RTK Query / TanStack Query) are allowed. Move as much as possible to the server.
 **When should a component be a server component?** Whenever it needs no state or hooks — better for performance and SEO.

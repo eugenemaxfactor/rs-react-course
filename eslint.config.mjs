@@ -17,11 +17,17 @@ const eslintConfig = defineConfig([
     '.next/**',
     'out/**',
     'build/**',
+    'dist/**', // Vite output left over when switching from other module branches
     'next-env.d.ts',
     // Generated test output:
     'coverage/**',
     'playwright-report/**',
     'test-results/**',
+    // Course-owned AI coaching harness (not student code):
+    '.agents/**',
+    '.claude/**',
+    '.codex/**',
+    '.cursor/**',
   ]),
 ]);
 
