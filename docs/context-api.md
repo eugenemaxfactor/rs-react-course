@@ -44,4 +44,4 @@ Students are recommended to study the following resources:
 
 Broaden your knowledge with these extra materials:
 
-1. [The use Hook is currently only available in React’s Canary](https://react.dev/reference/react/use) - [30 minutes]
+1. [The use Hook](https://react.dev/reference/react/use) - [30 minutes]
