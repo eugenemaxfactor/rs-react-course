@@ -1,12 +1,8 @@
 # Task 2 — Routing (SPA) (AI era)
 
 > Part of the revised React program. See the program rationale in
-> [`react/.instructions/AI_ERA_PROGRAM.md`](../../.instructions/AI_ERA_PROGRAM.md).
+> [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
 > This task is **independent** — build it from scratch with function components + a router.
-
-> ℹ️ **Note:** this is a copy of the task spec placed inside the starter repo so the AI instruction
-> files can reference it. The `../` links below resolve in the **course repository**, not from inside this
-> starter. A future iteration will replace them with a direct GitHub link to the canonical task.
 
 ## 🧠 What you'll build
 
@@ -26,16 +22,17 @@ endpoints). Any key-free paginated API works. **No backend** — the focus is Re
 
 ## 📖 Required theory
 
-- [Hooks](../hooks/README.md)
-- [React Router](../router/README.md)
+- [Hooks](https://github.com/rolling-scopes-school/tasks/tree/master/react/modules/hooks)
+- [React Router](https://github.com/rolling-scopes-school/tasks/tree/master/react/modules/router)
 - For TanStack Router: the [official docs](https://tanstack.com/router/latest).
 - [Playwright](https://playwright.dev/docs/intro) — end-to-end testing (introduced in this task).
 
 ## 🤖 Working with AI (required)
 
 The AI **coaches, you decide**. Keep a mandatory **`CHANGELOG.md`** (per-session steps + justified decisions).
-See the full protocol in [`AI_ERA_PROGRAM.md`](../../.instructions/AI_ERA_PROGRAM.md); the automated
-harness ships next iteration.
+See the full protocol in [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
+This starter ships the coaching harness (`AGENTS.md` + mirrors for each assistant, `CHANGELOG.md`) and the
+reading for each decision in `docs/`.
 
 **Decision points for this task:**
 
@@ -94,7 +91,9 @@ harness ships next iteration.
 
 ## Technical Requirements
 
-1. Fresh repository; dedicated branch; first commit only `README.md`.
+1. Create your repository from the `rs-react-setup` template (with all branches), work on a branch
+   `routing_{your-github-account}` created from `routing`, and open a pull request into `routing` — never
+   into `main`.
 2. Stack: **Vite + React + TS + Oxlint + Oxfmt + Husky + Vitest + RTL + Playwright**.
 3. Function components only (no class components needed here).
 4. Keep a `CHANGELOG.md`.

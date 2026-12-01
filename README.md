@@ -11,10 +11,36 @@ About, 404), unit tests, and **end-to-end tests** (Playwright, introduced in thi
 - 🤖 **How the AI must help you:** [`CLAUDE.md`](./CLAUDE.md) — the coaching contract (canonical).
 - 📝 **Your decision log:** [`CHANGELOG.md`](./CHANGELOG.md) — **mandatory** (missing = -90 points).
 
-## Quick start
+## How to use this repo
 
-This project uses **pnpm** (recommended). Install it once with `corepack enable` or from
-<https://pnpm.io/installation>.
+1. **Create your own repository from the `rs-react-setup` template:** on GitHub, click **Use this template →
+   Create a new repository**, and tick **Include all branches** — otherwise you only get `main`.
+2. **Clone your repository**, then create your working branch **from this module's branch**:
+
+   ```sh
+   git switch routing
+   git switch -c routing_your-github-account
+   pnpm install
+   ```
+
+3. Work on your branch, commit, and push it to **your** repository.
+4. **Open a pull request from your branch into `routing`** in your repository. That PR is what gets
+   reviewed.
+
+### Branch rules
+
+- Working branches are named **`{module_name}_{github_account}`** — here
+  `routing_your-github-account`, created from `routing`.
+- **Pull requests go into the module branch (`routing`) only — never into `main`.**
+- Don't merge one module's work into another module's branch; each module starts from its own branch.
+
+## Prerequisites
+
+- **Node.js 24** (LTS) — the version CI uses. `.nvmrc` pins it, so `nvm use` / `fnm use` picks it up.
+- **pnpm** — install it once with `corepack enable` or from <https://pnpm.io/installation>. Other package
+  managers are blocked (`only-allow pnpm`).
+
+## Quick start
 
 ```sh
 pnpm install     # install dependencies + set up Husky hooks
