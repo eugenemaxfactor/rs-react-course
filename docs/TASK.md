@@ -1,16 +1,11 @@
 # Task 6 — Forms (AI era)
 
 > Part of the revised React program. See the rationale in
-> [`react/.instructions/AI_ERA_PROGRAM.md`](../../.instructions/AI_ERA_PROGRAM.md).
+> [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
 > This task is **independent** — build it from scratch with function components, a store, and a form library.
-> The accessible **modal** and **autocomplete** can be **either reused from [Task 5 — Advanced Hooks](./advanced-hooks.md)
+> The accessible **modal** and **autocomplete** can be **either reused from [Task 5 — Advanced Hooks](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/task-5-advanced-hooks.md)
 > or built from scratch following the same principles** — your call. Either way, this task is about **forms**,
 > so don't let those patterns become the focus.
-
-> ℹ️ **Note:** this is a copy of the task spec placed inside the starter repo so the AI instruction
-> files can reference it. The `../` links below (theory modules, program doc) resolve in the **course
-> repository**, not from inside this starter. A future iteration will replace them with direct GitHub
-> links to the canonical, finalized task.
 
 ## 🧠 What you'll build
 
@@ -35,19 +30,19 @@ validation, and accessibility**.
 
 ## 📖 Required theory
 
-- [Task 5 — Advanced Hooks & Patterns](./advanced-hooks.md) — the canonical **accessible modal (Portal)**,
+- [Task 5 — Advanced Hooks & Patterns](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/task-5-advanced-hooks.md) — the canonical **accessible modal (Portal)**,
   **controlled/uncontrolled**, and **combobox/autocomplete** patterns; reuse them here or rebuild the same way.
-- [Portals](../portals/README.md) — modal internals, for a refresher
-- [State management (Redux Toolkit / Zustand)](../state-management/README.md)
+- [Portals](https://github.com/rolling-scopes-school/tasks/tree/master/react/modules/portals) — modal internals, for a refresher
+- [State management (Redux Toolkit / Zustand)](https://github.com/rolling-scopes-school/tasks/tree/master/react/modules/state-management)
 - [React Hook Form](https://react-hook-form.com/) · [Zod](https://zod.dev/) or [Yup](https://github.com/jquense/yup)
 - [Playwright](https://playwright.dev/docs/intro) — end-to-end testing.
 
 ## 🤖 Working with AI (required)
 
 The AI **coaches, you decide**. Keep a mandatory **`CHANGELOG.md`** (per-session steps + justified decisions).
-See the full protocol in [`AI_ERA_PROGRAM.md`](../../.instructions/AI_ERA_PROGRAM.md).
-Start from the starter repo [`react/repos/forms/`](../../repos/forms/) — it ships the coaching
-harness (`AGENTS.md` + mirrors, `CHANGELOG.md`) and the reading for each decision in `docs/`.
+See the full protocol in [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
+This starter ships the coaching harness (`AGENTS.md` + mirrors for each assistant, `CHANGELOG.md`) and the
+reading for each decision in `docs/`.
 
 **Decision points for this task:**
 
@@ -70,7 +65,7 @@ harness (`AGENTS.md` + mirrors, `CHANGELOG.md`) and the reading for each decisio
 
 ### Feature 2: Accessible modal host (**10 points**)
 
-- An accessible modal — **reuse the one from [Task 5](./advanced-hooks.md), or build it from scratch following
+- An accessible modal — **reuse the one from [Task 5](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/task-5-advanced-hooks.md), or build it from scratch following
   the same principles**: rendered through a **Portal**, with **focus trap**, **ESC to close**, **click-outside
   to close**, and **focus returned** to the trigger. The same modal hosts either form. Points are for correct,
   accessible **behavior** — the modal isn't the focus of this task, so keep it lean whichever route you take.
@@ -113,7 +108,9 @@ harness (`AGENTS.md` + mirrors, `CHANGELOG.md`) and the reading for each decisio
 
 ## Technical Requirements
 
-1. Fresh repository; dedicated branch; first commit only `README.md`.
+1. Create your repository from the `rs-react-setup` template (with all branches), work on a branch
+   `forms_{your-github-account}` created from `forms`, and open a pull request into `forms` — never into
+   `main`.
 2. Stack: **Vite + React + TS + Oxlint + Oxfmt + Husky + Vitest + RTL + Playwright** + form + validation +
    state libraries.
 3. Uncontrolled = **without** React Hook Form; the other form = **with** RHF. Both use the shared schema.
