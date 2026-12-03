@@ -163,31 +163,30 @@ code until the choice is logged. **Do not state which option fits this task, and
 justification.** In this task the evidence is the **profiler**: a justification for an optimization should
 point at what the student measured, not at a rule of thumb.
 
-- **Measurement methodology.** The four interactions are fixed by `docs/TASK.md`; the student decides
-  **how** to measure them reproducibly. Criteria: same data, same steps and same build mode (development)
-  before and after; which number represents an interaction (one commit vs the slowest vs the sum of
-  commits); how many runs; how the % improvement is calculated; what the screenshots must show. Reading:
-  `docs/profiling-workflow-guide.md`, `docs/README.md` → React Developer Tools / `<Profiler>`.
-- **Finding the cause** of each slow interaction. Criteria: which components render on the interaction, and
-  _why_ (props, state, context, parent render) — react-scan and the Profiler's "why did this render?" show
-  it; which work runs on every render; how many rows are mounted. The student names the cause before
-  choosing a fix. Reading: `docs/profiling-workflow-guide.md` → _Using react-scan_, `docs/performance.md` →
-  _Reconciliation_.
+The decision points are the three listed in `docs/TASK.md` — don't add others.
+
 - **Where each optimization belongs** — which computed values get `useMemo`, which handlers
-  `useCallback`, which components `React.memo`. Criteria: does the profiler show a real cost here; is the
-  work actually expensive, or is it about keeping a memoized child's props stable; what are the
-  dependencies, and how often do they change; what does the memoization itself cost. Over-memoizing is a
-  mistake the student should be able to argue about, not a safe default. Reading: `docs/performance.md` →
-  _useCallback, useMemo, React.memo_, and the react.dev "should you add it everywhere?" sections linked in
-  `docs/README.md`.
-- **Keys for lists and tables.** Criteria: is the key stable across sorting, filtering and year changes;
-  is it unique among siblings; what goes wrong with an index or a random key (state attached to the wrong
-  row, remounts). Reading: `docs/performance.md` → _React keys_.
-- **Virtualization approach** — a library (`react-window`, `react-virtualized`, TanStack Virtual, …) vs a
-  hand-rolled window. Criteria: fixed vs variable row height, how it fits the existing layout and
-  scrolling, what happens to keyboard and screen-reader access to off-screen rows, bundle cost vs code the
-  student must own and explain. Reading: `docs/performance.md` → _Virtualization techniques_,
-  `docs/README.md` → library links.
+  `useCallback`, which components `React.memo`. The student first names the **cause** from the profile:
+  which components render on the interaction and _why_ (props, state, context, parent render — react-scan
+  and the Profiler show it). Criteria: does the profiler show a real cost here; is the work actually
+  expensive, or is it about keeping a memoized child's props stable; what are the dependencies, and how
+  often do they change; what does the memoization itself cost. Over-memoizing is a mistake the student
+  should be able to argue about, not a safe default. (Correct **keys** are a graded requirement, not a
+  choice between options — coach them as a concept: stable across sort/search/year changes, unique among
+  siblings.) Reading: `docs/performance.md` → _useCallback, useMemo, React.memo_ and _React keys_,
+  `docs/profiling-workflow-guide.md` → _Using react-scan_, and the react.dev "should you add it
+  everywhere?" sections linked in `docs/README.md`.
+- **Virtualization approach** — a library (`react-window` / `react-virtualized`) vs a hand-rolled window.
+  Criteria: fixed vs variable row height, how it fits the existing layout and scrolling, what happens to
+  keyboard and screen-reader access to off-screen rows, bundle cost vs code the student must own and
+  explain. Reading: `docs/performance.md` → _Virtualization techniques_, `docs/README.md` → library links.
+- **Measurement methodology** — which interactions to profile and which metrics prove the improvement. The
+  four interactions and the metrics (commit duration, render duration, flame chart) are set by
+  `docs/TASK.md`; the student decides **how** to measure them reproducibly. Criteria: same data, same steps
+  and same mode (development) before and after; which number represents an interaction (one commit vs the
+  slowest vs the sum of commits); how many runs; how the % improvement is calculated; what the screenshots
+  must show. Reading: `docs/profiling-workflow-guide.md`, `docs/README.md` → React Developer Tools /
+  `<Profiler>`.
 
 ## 5. The decision log (`CHANGELOG.md`)
 

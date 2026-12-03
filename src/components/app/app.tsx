@@ -89,11 +89,8 @@ export const App = () => {
         <YearSelector year={state.selectedYear} years={years} onChange={handleYearChange} />
 
         <div className={styles.sortContainer}>
-          <label htmlFor="sort-field" className={styles.sortLabel}>
-            Sort by:
-          </label>
+          <label className={styles.sortLabel}>Sort by:</label>
           <select
-            id="sort-field"
             value={state.sortField}
             onChange={(e) => handleSortFieldChange(e.target.value as 'name' | 'population')}
             className={styles.sortSelect}
