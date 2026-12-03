@@ -58,6 +58,8 @@ pnpm data        # re-download the CO₂ dataset into public/data/ (if install c
 > `pnpm data`.
 
 ```sh
+pnpm test        # run Vitest (unit/component) once
+pnpm coverage    # run unit tests with coverage (no coverage requirement in this task)
 pnpm lint        # Oxlint
 pnpm format      # Oxfmt (check); pnpm format:fix to write
 pnpm build       # type-check + production build
@@ -76,9 +78,11 @@ pnpm build       # type-check + production build
   about manual memoization.
 - **Oxlint** (`.oxlintrc.json` — recommended + React/TypeScript/jsx-a11y) as the linter.
 - **Oxfmt** (`.oxfmtrc.json`) as the formatter — one unified oxc toolchain with Oxlint.
-- **No test runner** — this task has no unit or E2E tests; the evidence is your profiler measurements.
+- **Vitest + React Testing Library + jsdom + jest-dom** for unit/component tests (a smoke test is in
+  `src/components/app/app.test.tsx`, with the dataset fetch stubbed). This task has no unit-test or coverage
+  requirement and no E2E tests — the evidence is your profiler measurements.
 - **Husky** hooks: pre-commit runs `verify:harness` + `lint` + `format`, pre-push runs
-  `verify:harness` + `typecheck`.
+  `verify:harness` + `test`.
 - **Per-assistant enforcement hooks** (on top of the instruction files below):
   - **Claude Code** (`.claude/settings.json`): starts in **plan mode**, uses the course's **Coach** output
     style (`.claude/output-styles/coach.md`, part of the system prompt), and a `UserPromptSubmit` hook
@@ -130,6 +134,7 @@ them but never triggers them by itself.
 | `/explain [concept]`  | Explains a concept with a small example unrelated to your task + where to read |
 | `/options [decision]` | Options + criteria + reading for a decision — you pick                         |
 | `/review [path]`      | Findings on your changes (severity, rule, reading) — no rewrites               |
+| `/test-ideas`         | Behaviors worth testing (Given/When/Then) — no test code                       |
 | `/debug-coach`        | Hypotheses + what to inspect — not the fix                                     |
 | `/quiz-me`, `/defend` | Self-check and a mock cross-check on your own code                             |
 | `/log-decision`       | Drafts the `CHANGELOG.md` entry from **your** words                            |

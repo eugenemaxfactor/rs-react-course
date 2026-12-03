@@ -22,4 +22,5 @@ jobs:
         run: pnpm verify:harness
       - run: pnpm lint
       - run: pnpm format
+      - run: pnpm test
       - run: pnpm build

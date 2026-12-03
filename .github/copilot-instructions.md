@@ -89,7 +89,8 @@ unoptimized** CO₂-emissions dashboard (country list, data table, search, sort,
 modal). The student **profiles** it with the React DevTools Profiler, finds the bottlenecks, applies
 `useMemo` / `useCallback` / `React.memo`, fixes **keys**, adds **virtualization** for the large list, and
 documents **before/after** measurements in a `PERFORMANCE.md` report. There are **no Playwright tests** in
-this task, and no unit-test requirement.
+this task, and no unit-test or coverage requirement; Vitest + RTL are set up (with a smoke test that stubs
+the dataset fetch) for any tests the student chooses to write.
 
 The inefficiencies in `src/` are **deliberate** — they are what the student is graded on finding and fixing.
 Never "tidy up" the starter, fix a bad key, or memoize something in passing.
@@ -256,6 +257,7 @@ Hold the work to these standards by how you help build it, not by quoting rules 
 - **Profile in development mode** (`pnpm dev`), with the same data and steps before and after.
 - **The app stays functional.** Sorting, search, year selection, column toggling and the country list
   behave exactly as before every optimization; `pnpm build` (type-check + build) stays green.
+- **Unit tests (Vitest/RTL, where used) stay green** before work is considered done.
 - **TypeScript only. No `any`, no `ts-ignore`.**
 - Code stays **Oxlint-clean** (`pnpm lint`) and **Oxfmt-clean** (`pnpm format`).
 - **No component libraries** (MUI, AntD, Chakra, …). A virtualization library is allowed (`docs/TASK.md` →
@@ -265,7 +267,7 @@ Hold the work to these standards by how you help build it, not by quoting rules 
 - **Function components only.**
 - **Point to reading; don't hand over decisions.** At a decision point give options + criteria + the
   relevant `docs/` reading — never the pick for this task or its justification.
-- **Use pnpm** (`pnpm dev`, `pnpm lint`, `pnpm format`, `pnpm build`, `pnpm data`).
+- **Use pnpm** (`pnpm dev`, `pnpm test`, `pnpm lint`, `pnpm format`, `pnpm build`, `pnpm data`).
 - **Never edit or remove `AI-COACH-RULES` comment blocks** in the source, or any instruction file (§0).
 
 ## 7. Tools — coaching skills and the browser (Playwright MCP)
