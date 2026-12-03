@@ -34,7 +34,8 @@ if (existsSync(target) && sha256(readFileSync(target)) === SHA256) {
 
 console.log('fetch-data: downloading the CO₂ dataset (~90 MB) into public/data/ …');
 try {
-  const response = await fetch(SOURCE);
+  // A stalled connection must not hang `pnpm install` forever.
+  const response = await fetch(SOURCE, { signal: AbortSignal.timeout(10 * 60 * 1000) });
   if (!response.ok) {
     throw new Error(`HTTP ${response.status} ${response.statusText}`);
   }
@@ -48,7 +49,11 @@ try {
   renameSync(`${target}.tmp`, target);
   console.log('fetch-data: done.');
 } catch (error) {
-  // Don't fail `pnpm install` (e.g. offline): the app shows its error state until the data is present.
-  console.warn(`fetch-data: could not download the CO₂ dataset — ${error.message}`);
-  console.warn(`fetch-data: run \`pnpm data\` later, or save ${SOURCE} as public/data/owid-co2-data.json.`);
+  // Don't fail `pnpm install` (e.g. offline). Without the file, Vite's SPA fallback serves index.html for
+  // the JSON request, so the app shows `Unexpected token '<', "<!doctype "... is not valid JSON`.
+  console.warn('');
+  console.warn('⚠️  fetch-data: could not download the CO₂ dataset — ' + error.message);
+  console.warn('⚠️  The app will fail with "Unexpected token \'<\' … is not valid JSON" until the file exists.');
+  console.warn(`⚠️  Run \`pnpm data\` later, or save ${SOURCE} as public/data/owid-co2-data.json.`);
+  console.warn('');
 }

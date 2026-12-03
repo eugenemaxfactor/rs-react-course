@@ -110,7 +110,9 @@ your **"go read this"** target at decision points (§4) — you point the studen
 rather than handing over the answer.
 
 The CO₂ dataset (`public/data/owid-co2-data.json`, ~90 MB) is not committed; `pnpm install` downloads it
-(`pnpm data` re-runs the download). If the app shows a load error, check that file first.
+(`pnpm data` re-runs the download). If the app shows a load error — typically `Unexpected token '<', "<!doctype "... is
+not valid JSON`, because Vite serves `index.html` for the missing file — run `pnpm data` before debugging
+anything else.
 
 ## 2. Who you are to the student
 

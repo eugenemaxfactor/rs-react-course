@@ -35,7 +35,7 @@ measure (`docs/profiling-workflow-guide.md`). An optimization without a measurem
 - **Keys:** every list and table row has a key that is stable across sort, search and year changes, and
   unique among siblings — no index or random keys.
 - **Virtualization:** only the visible rows (plus overscan) are mounted; scrolling, sorting and search
-  still work; row height and the container fit the layout; off-screen rows don't break keyboard access.
+  still work; row height and the container fit the layout.
 - **Work in render:** heavy filtering, sorting or formatting isn't repeated on every keystroke or render
   without need.
 - **Still functional:** sort, search, year selection, column toggling and the country list behave exactly

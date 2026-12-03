@@ -52,6 +52,12 @@ before/after numbers in `PERFORMANCE.md` — **with an AI assistant coaching you
 pnpm install     # install dependencies + Husky hooks + download the CO₂ dataset (~90 MB)
 pnpm dev         # start Vite dev server — profile here (development mode)
 pnpm data        # re-download the CO₂ dataset into public/data/ (if install couldn't)
+```
+
+> If the app shows `Unexpected token '<', "<!doctype "... is not valid JSON`, the dataset is missing — run
+> `pnpm data`.
+
+```sh
 pnpm lint        # Oxlint
 pnpm format      # Oxfmt (check); pnpm format:fix to write
 pnpm build       # type-check + production build
@@ -72,7 +78,7 @@ pnpm build       # type-check + production build
 - **Oxfmt** (`.oxfmtrc.json`) as the formatter — one unified oxc toolchain with Oxlint.
 - **No test runner** — this task has no unit or E2E tests; the evidence is your profiler measurements.
 - **Husky** hooks: pre-commit runs `verify:harness` + `lint` + `format`, pre-push runs
-  `verify:harness` + `build` (type-check + production build).
+  `verify:harness` + `typecheck`.
 - **Per-assistant enforcement hooks** (on top of the instruction files below):
   - **Claude Code** (`.claude/settings.json`): starts in **plan mode**, uses the course's **Coach** output
     style (`.claude/output-styles/coach.md`, part of the system prompt), and a `UserPromptSubmit` hook

@@ -26,7 +26,6 @@ CO₂ dataset (~90 MB) into `public/data/` (re-run with `pnpm data` if it failed
 
 - [Profiling Workflow Guide](./profiling-workflow-guide.md)
 - [React DevTools Profiler](https://react.dev/learn/react-developer-tools)
-- [React Performance](./performance.md) — memoization, keys, reconciliation, virtualization, DevTools
 
 ## 🤖 Working with AI (required)
 

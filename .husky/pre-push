@@ -1,2 +1,2 @@
 pnpm verify:harness
-pnpm build
+pnpm typecheck

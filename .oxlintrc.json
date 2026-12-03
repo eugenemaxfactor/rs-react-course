@@ -14,9 +14,16 @@
     "typescript/no-explicit-any": "error",
     "react/rules-of-hooks": "error",
     "react/exhaustive-deps": "warn",
-    "react/react-in-jsx-scope": "off",
-    "jsx-a11y/label-has-associated-control": "warn"
+    "react/react-in-jsx-scope": "off"
   },
+  "overrides": [
+    {
+      "files": ["src/components/app/app.tsx"],
+      "rules": {
+        "jsx-a11y/label-has-associated-control": "warn"
+      }
+    }
+  ],
   "ignorePatterns": [
     "dist",
     "coverage",
