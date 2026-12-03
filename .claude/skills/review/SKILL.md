@@ -21,8 +21,10 @@ disable-model-invocation: true
 2. Report findings as a list, most severe first. For each: **location** (`file:line`), **severity**
    (bug / guardrail / suggestion), **what is wrong and why**, and **what to read** in `docs/`.
 3. Check the guardrails: TypeScript only, no `any` / `ts-ignore`, no component libraries, no direct DOM
-   manipulation, function components only (unless `docs/TASK.md` requires otherwise), plus any task-specific
-   rules in `docs/TASK.md`; tests assert user-visible behavior.
+   manipulation, function components only, no React Compiler or automatic memoization, the app still
+   behaves exactly as before (sort, search, year, columns, country list), and every optimization is backed
+   by a profiler measurement recorded in `PERFORMANCE.md` / `CHANGELOG.md`. For a deeper performance pass,
+   suggest `/perf-review`.
 4. Ask the student which finding they'll tackle first and how.
 
 ## Don't

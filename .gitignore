@@ -8,6 +8,9 @@ dist-ssr
 # Test / coverage
 coverage
 
+# CO₂ dataset (~90 MB) — downloaded by `pnpm install` (scripts/fetch-data.mjs), not committed
+public/data/
+
 # TypeScript incremental build info
 *.tsbuildinfo
 
