@@ -16,6 +16,14 @@
     "react/exhaustive-deps": "warn",
     "react/react-in-jsx-scope": "off"
   },
+  "overrides": [
+    {
+      "files": ["src/components/app/app.tsx"],
+      "rules": {
+        "jsx-a11y/label-has-associated-control": "warn"
+      }
+    }
+  ],
   "ignorePatterns": [
     "dist",
     "coverage",

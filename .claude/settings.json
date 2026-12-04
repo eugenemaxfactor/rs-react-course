@@ -17,5 +17,7 @@
       }
     ]
   },
-  "skillOverrides": {}
+  "skillOverrides": {
+    "perf-review": "on"
+  }
 }

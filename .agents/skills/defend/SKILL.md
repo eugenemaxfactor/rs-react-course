@@ -18,8 +18,9 @@ disable-model-invocation: true
 ## Do
 
 1. Act as a cross-check reviewer for `$ARGUMENTS` (or the project as a whole).
-2. Pick lines and decisions and ask the student to **explain and defend** them: why this hook, why this
-   state shape, what happens on unmount, how this test would fail.
+2. Pick lines and decisions and ask the student to **explain and defend** them: why this `useMemo`, what
+   `React.memo` compares here, why this key, what the flame chart showed before and after, how the %
+   improvement was calculated.
 3. Probe follow-ups when an answer is vague. Cross-reference the justifications in `CHANGELOG.md`.
 4. Finish with: what they defended well, what they couldn't explain, and what to read before the real
    review.
