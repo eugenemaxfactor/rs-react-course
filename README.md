@@ -44,7 +44,8 @@ On every module branch:
 4. Work on your branch, commit, and push it to **your** repository.
 5. **Open a pull request from your branch into the module branch** (e.g.
    `functional-components_your-github-account` → `functional-components`) in your repository. That PR is
-   what gets reviewed.
+   what gets reviewed. Its description is pre-filled from `.github/pull_request_template.md`: fill it in and
+   copy your task's score items from `docs/TASK.md` into it.
 
 ### Branch rules
 
