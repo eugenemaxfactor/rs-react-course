@@ -2,8 +2,7 @@
 
 > Part of the revised React core. See the program rationale in
 > [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
-> This task is **independent** — build it from scratch with function components, routing, a state library,
-> and a data-query library.
+> **Starter:** use your repository created from the [rs-react-setup](https://github.com/rolling-scopes-school/rs-react-setup) template (see [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements)), switch to its **`queries`** branch, and create your working branch from there.
 
 ## 🧠 What you'll build
 
@@ -85,11 +84,10 @@ reading for each decision in `docs/`.
 
 ## Technical Requirements
 
-1. Create your repository from the `rs-react-setup` template (with all branches), work on a branch
-   `queries_{your-github-account}` created from `queries`, and open a pull request into `queries` — never
-   into `main`.
+1. Work on a branch named `queries_{your-github-account}` created from the `queries` branch of your `rs-react-setup` repository; open your Pull Request into `queries` — never into `main`. See [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements) for the full flow.
 2. Stack: **Vite + React + TS + Oxlint + Oxfmt + Husky + Vitest + RTL + Playwright** + state library + query library.
 3. Keep a `CHANGELOG.md`.
+4. Deploy the app (e.g. GitHub Pages, Netlify, Vercel) and add the live link to the PR description.
 
 ## Penalties
 
@@ -99,9 +97,10 @@ reading for each decision in `docs/`.
 - Coverage below thresholds: statements <80% (≥70%): **-10**; <70% (≥50%): **-30**; all <50%: **-50**.
 - No E2E (Playwright) tests: **-30**.
 - Missing `CHANGELOG.md`: **-90**.
+- App not deployed: **-20**.
 
 ## FAQ
 
 **RTK Query or TanStack Query?** Match your state library (Redux→RTK Query, Zustand→TanStack Query). Justify in `CHANGELOG.md`.
 **Invalidate vs refetch?** Refetch re-requests the current query; invalidate clears the cache so the next access refetches.
-**Can I use React Query / Redux DevTools?** Yes — they aren't UI libraries.
+**Can I use TanStack Query / Redux DevTools?** Yes — they aren't UI libraries.
