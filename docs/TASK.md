@@ -2,8 +2,9 @@
 
 > Part of the revised React program. See the rationale in
 > [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
-> This task is **independent** — this starter is already a fresh `create-next-app` (App Router) project;
-> build the app from scratch on top of it.
+> **Starter:** use your repository created from the [rs-react-setup](https://github.com/rolling-scopes-school/rs-react-setup) template (see [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements)), switch to its **`nextjs-ssr-ssg`** branch, and create your working branch from there.
+> This starter is already a fresh `create-next-app` (App Router) project; build the app from scratch on
+> top of it.
 > **Change from the old task:** there is **no migration** from a previous `api-queries` branch.
 
 ## 🧠 What you'll build
@@ -105,13 +106,12 @@ See the full protocol in [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes
 
 ## Technical Requirements
 
-1. Create your repository from the `rs-react-setup` template (with all branches), work on a branch
-   `nextjs-ssr-ssg_{your-github-account}` created from `nextjs-ssr-ssg`, and open a pull request into
-   `nextjs-ssr-ssg` — never into `main`.
+1. Work on a branch named `nextjs-ssr-ssg_{your-github-account}` created from the `nextjs-ssr-ssg` branch of your `rs-react-setup` repository; open your Pull Request into `nextjs-ssr-ssg` — never into `main`. See [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements) for the full flow.
 2. **Next.js App Router + TypeScript.** ESLint per Next defaults (this task is the Oxlint carve-out).
    **Playwright** is still required for E2E.
 3. Theme switching (if included) implemented by hand (React Context + optional `localStorage`); no `next-themes`.
 4. Keep a `CHANGELOG.md`.
+5. Deploy the app (e.g. Vercel, Netlify) and add the live link to the PR description.
 
 ## Penalties
 
@@ -120,13 +120,14 @@ See the full protocol in [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes
 - Component libraries (MUI/AntD): **-100**.
 - No E2E (Playwright) tests: **-30**.
 - Missing `CHANGELOG.md`: **-90**.
+- App not deployed: **-20**.
 
 ## FAQ
 
 **Do I migrate my old app?** No — build fresh on this starter (already a `create-next-app` App Router project).
 **Do I translate API data?** No — localize UI and navigation only (texts, headings, labels).
-**Where should requests go?** Static/invariant → server (RSC/`fetch`); dynamic (depend on `searchParams` or interaction) → client libraries (RTK Query / TanStack Query) are allowed. Move as much as possible to the server.
+**Where should requests go?** Search results and item details → server (RSC with `searchParams` for the initial load, server actions for search and selection; see Features 9–10). Client data libraries (RTK Query / TanStack Query) are allowed only for extra client-side interactions beyond these requirements. Move as much as possible to the server.
 **When should a component be a server component?** Whenever it needs no state or hooks — better for performance and SEO.
-**How do I serve the CSV?** Build it in a server action or route handler and send it with proper headers (`Content-Type`, `Content-Disposition`).
+**How do I serve the CSV?** Build it on the server. A route handler can send it with proper headers (`Content-Type`, `Content-Disposition`); a server action returns the CSV string, and the client downloads it as a `Blob`.
 **What about external images?** Configure `images.remotePatterns` in `next.config`; avoid custom loaders unless strictly necessary.
 **Where to deploy?** Anywhere (Vercel, Netlify, GitHub Pages, …). Vercel integrates tightly with Next.js.
