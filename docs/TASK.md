@@ -2,7 +2,7 @@
 
 > Part of the revised React program. See the program rationale in
 > [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
-> This task is **independent** — build it from scratch with function components + a router.
+> **Starter:** use your repository created from the [rs-react-setup](https://github.com/rolling-scopes-school/rs-react-setup) template (see [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements)), switch to its **`routing`** branch, and create your working branch from there.
 
 ## 🧠 What you'll build
 
@@ -91,21 +91,21 @@ reading for each decision in `docs/`.
 
 ## Technical Requirements
 
-1. Create your repository from the `rs-react-setup` template (with all branches), work on a branch
-   `routing_{your-github-account}` created from `routing`, and open a pull request into `routing` — never
-   into `main`.
+1. Work on a branch named `routing_{your-github-account}` created from the `routing` branch of your `rs-react-setup` repository; open your Pull Request into `routing` — never into `main`. See [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements) for the full flow.
 2. Stack: **Vite + React + TS + Oxlint + Oxfmt + Husky + Vitest + RTL + Playwright**.
 3. Function components only (no class components needed here).
 4. Keep a `CHANGELOG.md`.
+5. Deploy the app (e.g. GitHub Pages, Netlify, Vercel) and add the live link to the PR description. Configure the SPA fallback to `index.html` so direct visits to nested URLs and page reloads work.
 
 ## Penalties
 
 - TypeScript not used: **-95** · each `any`: **-20** · each `ts-ignore`: **-20**.
-- Class components: **-50 each**. · Direct DOM manipulation: **-50 each**.
+- Class components: **-50 each**. · Direct DOM manipulation or navigation bypassing the router (e.g. `window.location.href = ...`): **-50 each**.
 - Component libraries (MUI/AntD): **-100**.
 - Coverage below thresholds: statements <80% (≥70%): **-10**; <70% (≥50%): **-30**; all <50%: **-50**.
 - No E2E (Playwright) tests: **-30**.
 - Missing `CHANGELOG.md`: **-90**.
+- App not deployed: **-20**.
 
 ## FAQ
 
