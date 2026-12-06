@@ -2,7 +2,7 @@
 
 > Part of the revised React core. See the program rationale in
 > [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
-> This task is **independent** — build it from scratch. No external API is required.
+> **Starter:** use your repository created from the [rs-react-setup](https://github.com/rolling-scopes-school/rs-react-setup) template (see [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements)), switch to its **`advanced-hooks`** branch, and create your working branch from there.
 
 ## 🧠 What you'll build
 
@@ -91,21 +91,21 @@ reading for each decision in `docs/`.
 
 ## Technical Requirements
 
-1. Create your repository from the `rs-react-setup` template (with all branches), work on a branch
-   `advanced-hooks_{your-github-account}` created from `advanced-hooks`, and open a pull request into
-   `advanced-hooks` — never into `main`.
+1. Work on a branch named `advanced-hooks_{your-github-account}` created from the `advanced-hooks` branch of your `rs-react-setup` repository; open your Pull Request into `advanced-hooks` — never into `main`. See [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements) for the full flow.
 2. Stack: **Vite + React + TS + Oxlint + Oxfmt + Husky + Vitest + RTL + Playwright**.
 3. Accessibility matters: keyboard operability and correct ARIA wiring are part of the score.
 4. Keep a `CHANGELOG.md`.
+5. Deploy the app (e.g. GitHub Pages, Netlify, Vercel) and add the live link to the PR description.
 
 ## Penalties
 
 - TypeScript not used: **-95** · each `any`: **-20** · each `ts-ignore`: **-20**.
 - Centering the task on `useMemo`/`useCallback`/`React.memo` instead of the listed hooks: **-20**.
-- Direct DOM manipulation outside justified refs/portals: **-50 each**. · Component libraries (MUI/AntD): **-100**.
+- Direct DOM manipulation outside justified refs/portals: **-50 each**. · Component libraries (MUI/AntD, including headless libraries such as Radix/Headless UI): **-100**.
 - Coverage below thresholds: statements <80% (≥70%): **-10**; <70% (≥50%): **-30**; all <50%: **-50**.
 - No E2E (Playwright) tests: **-30**.
 - Missing `CHANGELOG.md`: **-90**.
+- App not deployed: **-20**.
 
 ## FAQ
 
