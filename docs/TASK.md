@@ -2,7 +2,7 @@
 
 > Part of the revised React program. See the rationale in
 > [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
-> This task is **independent** — build it from scratch with function components, a store, and a form library.
+> **Starter:** use your repository created from the [rs-react-setup](https://github.com/rolling-scopes-school/rs-react-setup) template (see [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements)), switch to its **`forms`** branch, and create your working branch from there.
 > The accessible **modal** and **autocomplete** can be **either reused from [Task 5 — Advanced Hooks](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/task-5-advanced-hooks.md)
 > or built from scratch following the same principles** — your call. Either way, this task is about **forms**,
 > so don't let those patterns become the focus.
@@ -108,22 +108,22 @@ reading for each decision in `docs/`.
 
 ## Technical Requirements
 
-1. Create your repository from the `rs-react-setup` template (with all branches), work on a branch
-   `forms_{your-github-account}` created from `forms`, and open a pull request into `forms` — never into
-   `main`.
+1. Work on a branch named `forms_{your-github-account}` created from the `forms` branch of your `rs-react-setup` repository; open your Pull Request into `forms` — never into `main`. See [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements) for the full flow.
 2. Stack: **Vite + React + TS + Oxlint + Oxfmt + Husky + Vitest + RTL + Playwright** + form + validation +
    state libraries.
 3. Uncontrolled = **without** React Hook Form; the other form = **with** RHF. Both use the shared schema.
 4. Keep a `CHANGELOG.md`.
+5. Deploy the app (e.g. GitHub Pages, Netlify, Vercel) and add the live link to the PR description.
 
 ## Penalties
 
 - TypeScript not used: **-95** · each `any`: **-20** · each `ts-ignore`: **-20**.
 - Validation implemented without **Zod**/**Yup**: **-25**.
-- Direct DOM manipulation inside components: **-50 each**. · Component libraries (MUI/AntD): **-100**.
+- Direct DOM manipulation inside components: **-50 each**. · Component libraries (MUI/AntD, including headless libraries such as Radix/Headless UI): **-100**.
 - Coverage below thresholds: statements <80% (≥70%): **-10**; <70% (≥50%): **-30**; all <50%: **-50**.
 - No E2E (Playwright) tests: **-30**.
 - Missing `CHANGELOG.md`: **-90**.
+- App not deployed: **-20**.
 
 ## FAQ
 
