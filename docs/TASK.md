@@ -2,6 +2,7 @@
 
 > Part of the revised React program. See the rationale in
 > [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
+> **Starter:** use your repository created from the [rs-react-setup](https://github.com/rolling-scopes-school/rs-react-setup) template (see [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements)), switch to its **`performance`** branch, and create your working branch from there.
 > This task is **profiling-focused** and starts from a **provided unoptimized app** (not a fresh scaffold).
 > It is the one core task **without Playwright** — the focus is measurement and memoization.
 
@@ -65,9 +66,7 @@ reading for each decision in `docs/`.
 
 ## Technical Requirements
 
-1. Create your repository from the `rs-react-setup` template (with all branches), work on a branch
-   `performance_{your-github-account}` created from `performance`, and open a pull request into
-   `performance` — never into `main`.
+1. Work on a branch named `performance_{your-github-account}` created from the `performance` branch of your `rs-react-setup` repository; open your Pull Request into `performance` — never into `main`. See [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements) for the full flow.
 2. Run and profile in **development mode**; keep the app functional after optimizing.
 3. **No React Compiler / automatic memoization** — the goal is learning manual optimization.
 4. Keep both a `PERFORMANCE.md` (the report) and a `CHANGELOG.md` (decisions).
@@ -82,5 +81,5 @@ reading for each decision in `docs/`.
 
 **Why no Playwright here?** This task is about profiling and memoization, not end-to-end behavior.
 **Can I use a virtualization library?** Yes — `react-window`, `react-virtualized`, or your own.
-**Dev or production profiling?** Dev mode, for accurate component-level timing.
+**Dev or production profiling?** Dev mode — the Profiler works out of the box and shows full component names and render reasons. Absolute timings are inflated compared to production, so compare before/after measured under the same conditions.
 **Should I memoize everything?** No — only where the profiler shows a real cost; over-memoizing can hurt.
