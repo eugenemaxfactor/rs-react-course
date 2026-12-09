@@ -6,15 +6,81 @@
  * assistant, and build it in small, understood steps. Replace this component as
  * you go, and record each decision in CHANGELOG.md.
  */
+
+import { useState, useEffect } from 'react';
+import { SearchBar, type Units } from './components/SearchBar';
+import { WeatherCard } from './components/WeatherCard';
+import { SavedLocations } from './components/SavedLocations';
+import { fetchWeather, type WeatherData } from './api/weather';
+
+const cities = [{ name: 'Berlin' }, { name: 'Warsaw' }, { name: 'Prague' }];
+
+function getWeatherDescription(weatherCode: number): string {
+  switch (weatherCode) {
+    case 0:
+      return 'Ясно';
+
+    case 1:
+      return 'Преимущественно ясно';
+
+    case 2:
+      return 'Переменная облачность';
+
+    case 3:
+      return 'Пасмурно';
+
+    default:
+      return 'Неизвестная погода';
+  }
+}
+
 export function App() {
+  const [searchedCity, setSearchedCity] = useState('');
+  const [selectedCity, setSelectedCity] = useState('Berlin');
+  const [units, setUnits] = useState<Units>('metric');
+  const [weather, setWeather] = useState<WeatherData | null>(null);
+  const [weatherError, setWeatherError] = useState('');
+
+  useEffect(() => {
+    fetchWeather({
+      latitude: 52.52,
+      longitude: 13.41,
+      units,
+    })
+      .then((data) => {
+        setWeather(data);
+      })
+      .catch(() => {
+        setWeatherError('Не удалось загрузить погоду');
+      });
+  }, [units]);
+
+  function handleSearch(city: string, units: Units) {
+    setSelectedCity(city);
+    setUnits(units);
+    setSearchedCity(`${city} (${units})`);
+  }
+
+  function handleSavedCitySelect(city: string) {
+    setSelectedCity(city);
+    setUnits('metric');
+    setSearchedCity(`${city} (metric)`);
+  }
+
+  const temperatureUnit = units === 'imperial' ? '°F' : '°C';
+
   return (
     <main>
       <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <SearchBar onSearch={handleSearch} />
+      <WeatherCard
+        city={selectedCity}
+        temperature={weather ? `${weather?.temperature} ${temperatureUnit}` : 'Загрузка...'}
+        description={weather ? getWeatherDescription(weather.weatherCode) : 'Загрузка...'}
+      />
+      {weatherError && <p role="alert">{weatherError}</p>}
+      <SavedLocations cities={cities} onSelect={handleSavedCitySelect} />
+      {searchedCity && <p>Выбранный город: {searchedCity}</p>}
     </main>
   );
 }
