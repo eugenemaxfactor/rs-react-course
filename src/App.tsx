@@ -12,6 +12,7 @@ import { SearchBar, type Units } from './components/SearchBar';
 import { WeatherCard } from './components/WeatherCard';
 import { SavedLocations } from './components/SavedLocations';
 import { fetchWeather, type WeatherData } from './api/weather';
+import { searchLocations } from './api/geocoding';
 
 const cities = [{ name: 'Berlin' }, { name: 'Warsaw' }, { name: 'Prague' }];
 
@@ -40,20 +41,31 @@ export function App() {
   const [units, setUnits] = useState<Units>('metric');
   const [weather, setWeather] = useState<WeatherData | null>(null);
   const [weatherError, setWeatherError] = useState('');
-
   useEffect(() => {
-    fetchWeather({
-      latitude: 52.52,
-      longitude: 13.41,
-      units,
-    })
+    searchLocations(selectedCity)
+      .then((locations) => {
+        const location = locations[0];
+
+        if (!location) {
+          throw new Error('Город не найден');
+        }
+
+        return location;
+      })
+      .then((location) => {
+        return fetchWeather({
+          latitude: location.latitude,
+          longitude: location.longitude,
+          units,
+        });
+      })
       .then((data) => {
         setWeather(data);
       })
       .catch(() => {
         setWeatherError('Не удалось загрузить погоду');
       });
-  }, [units]);
+  }, [selectedCity, units]);
 
   function handleSearch(city: string, units: Units) {
     setSelectedCity(city);
