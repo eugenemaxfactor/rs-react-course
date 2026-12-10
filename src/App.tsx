@@ -41,6 +41,8 @@ export function App() {
   const [units, setUnits] = useState<Units>('metric');
   const [weather, setWeather] = useState<WeatherData | null>(null);
   const [weatherError, setWeatherError] = useState('');
+  const [isLoading, setIsLoading] = useState(true);
+
   useEffect(() => {
     let ignore = false;
 
@@ -70,6 +72,11 @@ export function App() {
         if (!ignore) {
           setWeatherError('Не удалось загрузить погоду');
         }
+      })
+      .finally(() => {
+        if (!ignore) {
+          setIsLoading(false);
+        }
       });
 
     return () => {
@@ -77,29 +84,47 @@ export function App() {
     };
   }, [selectedCity, units]);
 
-  function handleSearch(city: string, units: Units) {
+  function handleSearch(city: string, newUnits: Units) {
+    if (city !== selectedCity || newUnits !== units) {
+      setIsLoading(true);
+      setWeather(null);
+      setWeatherError('');
+    }
+
     setSelectedCity(city);
-    setUnits(units);
-    setSearchedCity(`${city} (${units})`);
+    setUnits(newUnits);
+    setSearchedCity(`${city} (${newUnits})`);
   }
 
   function handleSavedCitySelect(city: string) {
+    if (city !== selectedCity || units !== 'metric') {
+      setIsLoading(true);
+      setWeather(null);
+      setWeatherError('');
+    }
+
     setSelectedCity(city);
     setUnits('metric');
     setSearchedCity(`${city} (metric)`);
   }
 
   const temperatureUnit = units === 'imperial' ? '°F' : '°C';
+  const temperature = isLoading
+    ? 'Загрузка...'
+    : weather
+      ? `${weather.temperature} ${temperatureUnit}`
+      : '-';
+  const description = isLoading
+    ? 'Загрузка...'
+    : weather
+      ? getWeatherDescription(weather.weatherCode)
+      : '-';
 
   return (
     <main>
       <h1>Weather Dashboard — start here</h1>
       <SearchBar onSearch={handleSearch} />
-      <WeatherCard
-        city={selectedCity}
-        temperature={weather ? `${weather?.temperature} ${temperatureUnit}` : 'Загрузка...'}
-        description={weather ? getWeatherDescription(weather.weatherCode) : 'Загрузка...'}
-      />
+      <WeatherCard city={selectedCity} temperature={temperature} description={description} />
       {weatherError && <p role="alert">{weatherError}</p>}
       <SavedLocations cities={cities} onSelect={handleSavedCitySelect} />
       {searchedCity && <p>Выбранный город: {searchedCity}</p>}
