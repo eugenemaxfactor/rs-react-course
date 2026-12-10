@@ -116,3 +116,51 @@ request is made. Sending it with the city keeps the submitted search explicit.
 - Архитектура, API-цепочка и пользовательская логика не изменялись.
 - Цель изменения — устранить ошибки `no-unused-vars` и TypeScript перед
   повторной проверкой и фиксацией текущего прогресса.
+
+## 2026-12-10 — Защита от устаревших ответов погоды
+
+### Реализовано
+
+- В `App.tsx` добавлен Ignore Flag внутри `useEffect`.
+- Cleanup-функция устанавливает флаг в `true` при смене города, единиц или
+  размонтировании компонента.
+- Устаревший ответ не вызывает `setWeather` и `setWeatherError` после cleanup.
+- В `App.test.tsx` mock `fetch` различает Geocoding API и Weather API.
+- Добавлен тест успешного получения температуры `2 °C`.
+- Добавлен тест Race Condition: новый запрос для Warsaw завершается раньше
+  старого запроса для Berlin, а устаревший ответ не заменяет актуальные `20 °C`.
+
+### Решение
+
+- Выбран Ignore Flag вместо `AbortController`.
+- Причина: учебный подход от простого к сложному — сначала понять cleanup и
+  защиту состояния от stale responses, а затем отдельно изучить отмену HTTP-
+  запроса.
+
+### Проверка Race Condition
+
+- Рабочая реализация с Ignore Flag: тест проходит.
+- При временном удалении проверок `if (!ignore)` тест падает: устаревший ответ
+  `10 °C` заменяет актуальный `20 °C`.
+- После эксперимента Ignore Flag и cleanup восстановлены.
+
+### Результаты проверок 2026-12-10
+
+- `corepack pnpm format` — пройдено.
+- `corepack pnpm lint` — пройдено с предупреждениями; ошибок нет.
+- `corepack pnpm build` — пройдено.
+- `corepack pnpm test` — 6 файлов, 20 тестов пройдено.
+- `corepack pnpm coverage` — пройдено: statements 92.75%, branches 74.28%,
+  functions 100%, lines 92.75%.
+- `corepack pnpm verify:harness` — пройдено.
+- Предупреждений React о `act()` в итоговом запуске нет.
+
+### Ограничения текущего этапа
+
+- Сохранённые локации ещё не имеют полноценного add/remove/refetch и
+  per-location lifecycle из требования `SavedLocation`.
+- `useLocalStorage` ещё не реализован.
+- Error Boundary и тестовая кнопка ещё не реализованы.
+- Cleanup защищает состояние от устаревших ответов, но запросы не отменяются
+  через `AbortController`.
+- Deployment и live-ссылка ещё не добавлены.
