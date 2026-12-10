@@ -42,6 +42,8 @@ export function App() {
   const [weather, setWeather] = useState<WeatherData | null>(null);
   const [weatherError, setWeatherError] = useState('');
   useEffect(() => {
+    let ignore = false;
+
     searchLocations(selectedCity)
       .then((locations) => {
         const location = locations[0];
@@ -60,11 +62,19 @@ export function App() {
         });
       })
       .then((data) => {
-        setWeather(data);
+        if (!ignore) {
+          setWeather(data);
+        }
       })
       .catch(() => {
-        setWeatherError('Не удалось загрузить погоду');
+        if (!ignore) {
+          setWeatherError('Не удалось загрузить погоду');
+        }
       });
+
+    return () => {
+      ignore = true;
+    };
   }, [selectedCity, units]);
 
   function handleSearch(city: string, units: Units) {
