@@ -1,15 +1,74 @@
 import type { SavedLocation } from '../types/savedLocation';
 import { getWeatherDescription } from '../utils/weather';
-import { formatTemperature } from '../utils/temperature';
+import { formatTemperature, normalizeTemperature } from '../utils/temperature';
+import { useEffect } from 'react';
+import { fetchWeather } from '../api/weather';
 
 interface SavedLocationItemProps {
   city: SavedLocation;
   onSelect: (location: SavedLocation) => void;
   onRemove: (id: string) => void;
   onRefresh: (location: SavedLocation) => void;
+  onWeatherUpdate: (
+    id: string,
+    update: {
+      status: SavedLocation['status'];
+      weather?: SavedLocation['weather'];
+      error?: string;
+    },
+  ) => void;
 }
 
-export function SavedLocationItem({ city, onSelect, onRemove, onRefresh }: SavedLocationItemProps) {
+export function SavedLocationItem({
+  city,
+  onSelect,
+  onRemove,
+  onRefresh,
+  onWeatherUpdate,
+}: SavedLocationItemProps) {
+  useEffect(() => {
+    if (city.status !== 'loading') {
+      return;
+    }
+
+    let ignore = false;
+
+    fetchWeather({
+      latitude: city.latitude,
+      longitude: city.longitude,
+      units: city.units,
+    })
+      .then((data) => {
+        if (ignore) {
+          return;
+        }
+
+        onWeatherUpdate(city.id, {
+          status: 'success',
+          weather: {
+            tempC: normalizeTemperature(data.temperature, city.units),
+            code: data.weatherCode,
+            fetchedAt: Date.now(),
+          },
+          error: undefined,
+        });
+      })
+      .catch(() => {
+        if (ignore) {
+          return;
+        }
+
+        onWeatherUpdate(city.id, {
+          status: 'error',
+          error: 'Не удалось обновить погоду',
+        });
+      });
+
+    return () => {
+      ignore = true;
+    };
+  }, [city.status, city.id, city.latitude, city.longitude, city.units, onWeatherUpdate]);
+
   return (
     <li>
       <button type="button" onClick={() => onSelect(city)}>

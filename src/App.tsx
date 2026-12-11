@@ -7,7 +7,7 @@
  * you go, and record each decision in CHANGELOG.md.
  */
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { SearchBar, type Units } from './components/SearchBar';
 import { WeatherCard } from './components/WeatherCard';
 import { SavedLocations } from './components/SavedLocations';
@@ -151,41 +151,23 @@ export function App() {
     });
   }
 
-  async function handleRefreshLocation(location: SavedLocation): Promise<void> {
+  const handleRefreshResult = useCallback(
+    (id: string, changes: Pick<SavedLocation, 'status' | 'weather' | 'error'>): void => {
+      setSavedLocations((prev) =>
+        prev.map((city) => {
+          if (city.id === id) {
+            return { ...city, ...changes };
+          }
+
+          return city;
+        }),
+      );
+    },
+    [],
+  );
+
+  function handleRefreshLocation(location: SavedLocation): void {
     handleLocationStatus(location.id, 'loading');
-
-    try {
-      const data = await fetchWeather({
-        latitude: location.latitude,
-        longitude: location.longitude,
-        units: location.units,
-      });
-
-      setSavedLocations((prev) =>
-        prev.map((item) =>
-          item.id === location.id
-            ? {
-                ...item,
-                weather: {
-                  tempC: normalizeTemperature(data.temperature, location.units),
-                  code: data.weatherCode,
-                  fetchedAt: Date.now(),
-                },
-                status: 'success',
-                error: undefined,
-              }
-            : item,
-        ),
-      );
-    } catch {
-      setSavedLocations((prev) =>
-        prev.map((item) =>
-          item.id === location.id
-            ? { ...item, status: 'error', error: 'Не удалось обновить погоду' }
-            : item,
-        ),
-      );
-    }
   }
 
   function handleSaveCurrentLocation(): void {
@@ -236,6 +218,7 @@ export function App() {
         onSelect={handleSavedCitySelect}
         onRemove={handleRemoveLocation}
         onRefresh={handleRefreshLocation}
+        onWeatherUpdate={handleRefreshResult}
       />
       {searchedCity && <p>Выбранный город: {searchedCity}</p>}
     </main>

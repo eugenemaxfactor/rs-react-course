@@ -37,6 +37,7 @@ describe('SavedLocations', () => {
         onSelect={() => {}}
         onRemove={() => {}}
         onRefresh={() => {}}
+        onWeatherUpdate={() => {}}
       />,
     );
 
@@ -101,6 +102,7 @@ describe('SavedLocations', () => {
         onSelect={onSelect}
         onRemove={() => {}}
         onRefresh={() => {}}
+        onWeatherUpdate={() => {}}
       />,
     );
 
@@ -131,6 +133,7 @@ describe('SavedLocations', () => {
         onSelect={() => {}}
         onRemove={onRemove}
         onRefresh={onRefresh}
+        onWeatherUpdate={() => {}}
       />,
     );
 

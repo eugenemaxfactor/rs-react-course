@@ -6,9 +6,19 @@ interface SavedLocationsProps {
   onSelect: (location: SavedLocation) => void;
   onRemove: (id: string) => void;
   onRefresh: (location: SavedLocation) => void;
+  onWeatherUpdate: (
+    id: string,
+    update: Pick<SavedLocation, 'status' | 'weather' | 'error'>,
+  ) => void;
 }
 
-export function SavedLocations({ cities, onSelect, onRemove, onRefresh }: SavedLocationsProps) {
+export function SavedLocations({
+  cities,
+  onSelect,
+  onRemove,
+  onRefresh,
+  onWeatherUpdate,
+}: SavedLocationsProps) {
   return (
     <section>
       <h2>Сохранённые города</h2>
@@ -21,6 +31,7 @@ export function SavedLocations({ cities, onSelect, onRemove, onRefresh }: SavedL
             onSelect={onSelect}
             onRemove={onRemove}
             onRefresh={onRefresh}
+            onWeatherUpdate={onWeatherUpdate}
           />
         ))}
       </ul>

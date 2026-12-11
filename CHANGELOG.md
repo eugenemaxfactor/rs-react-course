@@ -238,6 +238,38 @@ request is made. Sending it with the city keeps the submitted search explicit.
   Feature 4 и Feature 6.
 - `useLocalStorage`, Error Boundary и deployment остаются незавершёнными.
 
+## 2026-12-11 — Тестирование индивидуального refetch
+
+- **Did:** В `SavedLocationItem.test.tsx` добавлены тесты успешного refetch,
+  обработки ошибки и игнорирования устаревшего ответа после cleanup.
+- **Decision & justification:** Поведение проверяется через callback
+  `onWeatherUpdate`, потому что `SavedLocationItem` сообщает результат запроса
+  родительскому `App`, а не изменяет общий массив самостоятельно.
+- **Concepts explained:** mock `fetch`, `waitFor`, deferred Promise, cleanup и
+  Ignore Flag; отдельно проверены координаты и `metric`-единицы запроса.
+- **Checks:** 9 файлов, 40 тестов; statements 83.94%, branches 83.14%,
+  functions 82.60%, lines 84.32%; format, build и verify:harness пройдены.
+- **TODO:** Рефакторинг тестовых предупреждений и переход к `useLocalStorage`
+  остаются отдельными этапами.
+
+## 2026-12-11 — Решение по индивидуальному refetch
+
+- **Did:** Зафиксирован план следующего этапа без изменения функционального
+  кода. Дополнительные правила обучения сохранены в `docs/LEARNING-RULES.md`.
+- **Options considered:** Индивидуальный refetch в `useEffect` внутри `App` или
+  отдельный `useEffect` внутри `SavedLocationItem`; критерии — корректные
+  зависимости, cleanup, независимость городов и отсутствие лишнего состояния.
+- **Decision & justification:** Выбран отдельный `useEffect` внутри
+  `SavedLocationItem`; `savedLocations` остаётся в `App.tsx`, результат
+  передаётся родителю через callback. Ученик предложил использовать `city.status`
+  как сигнал, если это не создаёт цикл запросов.
+- **Concepts explained:** связь props и callback между родителем и дочерним
+  компонентом, зависимости `useEffect`, cleanup и независимый lifecycle
+  нескольких элементов списка.
+- **TODO:** Перед реализацией проверить, можно ли использовать `status` как
+  сигнал без повторного запуска эффекта; затем добавить cleanup и тесты stale
+  response.
+
 ## 2026-12-10 — Loading State и Error State
 
 ### Реализовано
