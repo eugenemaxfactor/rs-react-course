@@ -12,35 +12,9 @@ import { SearchBar, type Units } from './components/SearchBar';
 import { WeatherCard } from './components/WeatherCard';
 import { SavedLocations } from './components/SavedLocations';
 import { fetchWeather, type WeatherData } from './api/weather';
-import { searchLocations, type Location } from './api/geocoding';
-import type { SavedLocation } from './types/savedLocation';
+import { searchLocations } from './api/geocoding';
 
-const initialLocations: SavedLocation[] = [
-  {
-    id: 'berlin',
-    name: 'Berlin',
-    latitude: 52.52,
-    longitude: 13.41,
-    units: 'metric',
-    status: 'idle',
-  },
-  {
-    id: 'warsaw',
-    name: 'Warsaw',
-    latitude: 52.2297,
-    longitude: 21.0122,
-    units: 'metric',
-    status: 'idle',
-  },
-  {
-    id: 'prague',
-    name: 'Prague',
-    latitude: 50.0755,
-    longitude: 14.4378,
-    units: 'metric',
-    status: 'idle',
-  },
-];
+const cities = [{ name: 'Berlin' }, { name: 'Warsaw' }, { name: 'Prague' }];
 
 function getWeatherDescription(weatherCode: number): string {
   switch (weatherCode) {
@@ -68,8 +42,6 @@ export function App() {
   const [weather, setWeather] = useState<WeatherData | null>(null);
   const [weatherError, setWeatherError] = useState('');
   const [isLoading, setIsLoading] = useState(true);
-  const [savedLocations, setSavedLocations] = useState<SavedLocation[]>(initialLocations);
-  const [currentLocation, setCurrentLocation] = useState<Location | null>(null);
 
   useEffect(() => {
     let ignore = false;
@@ -80,10 +52,6 @@ export function App() {
 
         if (!location) {
           throw new Error('Город не найден');
-        }
-
-        if (!ignore) {
-          setCurrentLocation(location);
         }
 
         return location;
@@ -121,7 +89,6 @@ export function App() {
       setIsLoading(true);
       setWeather(null);
       setWeatherError('');
-      setCurrentLocation(null);
     }
 
     setSelectedCity(city);
@@ -134,91 +101,11 @@ export function App() {
       setIsLoading(true);
       setWeather(null);
       setWeatherError('');
-      setCurrentLocation(null);
     }
 
     setSelectedCity(city);
     setUnits('metric');
     setSearchedCity(`${city} (metric)`);
-  }
-
-  function handleAddLocation(location: SavedLocation): void {
-    setSavedLocations((prev) => {
-      const exist = prev.some(
-        (city) => city.latitude === location.latitude && city.longitude === location.longitude,
-      );
-      if (exist) {
-        return prev;
-      }
-
-      return [...prev, location];
-    });
-  }
-
-  function handleRemoveLocation(id: string): void {
-    setSavedLocations((prev) => {
-      return prev.filter((city) => city.id !== id);
-    });
-  }
-
-  function handleLocationStatus(id: string, status: SavedLocation['status']): void {
-    setSavedLocations((prev) => {
-      return prev.map((city) => {
-        if (city.id === id) {
-          return { ...city, status };
-        }
-        return city;
-      });
-    });
-  }
-
-  async function handleRefreshLocation(location: SavedLocation): Promise<void> {
-    handleLocationStatus(location.id, 'loading');
-
-    try {
-      const data = await fetchWeather({
-        latitude: location.latitude,
-        longitude: location.longitude,
-        units: location.units,
-      });
-
-      setSavedLocations((prev) =>
-        prev.map((item) =>
-          item.id === location.id
-            ? {
-                ...item,
-                weather: { tempC: data.temperature, code: data.weatherCode, fetchedAt: Date.now() },
-                status: 'success',
-                error: undefined,
-              }
-            : item,
-        ),
-      );
-    } catch {
-      setSavedLocations((prev) =>
-        prev.map((item) =>
-          item.id === location.id
-            ? { ...item, status: 'error', error: 'Не удалось обновить погоду' }
-            : item,
-        ),
-      );
-    }
-  }
-
-  function handleSaveCurrentLocation(): void {
-    if (!currentLocation) return;
-
-    handleAddLocation({
-      id: String(currentLocation.id),
-      name: currentLocation.name,
-      latitude: currentLocation.latitude,
-      longitude: currentLocation.longitude,
-      units,
-      status: weather ? 'success' : 'idle',
-      weather: weather
-        ? { tempC: weather.temperature, code: weather.weatherCode, fetchedAt: Date.now() }
-        : undefined,
-    });
   }
 
   const temperatureUnit = units === 'imperial' ? '°F' : '°C';
@@ -239,17 +126,7 @@ export function App() {
       <SearchBar onSearch={handleSearch} />
       <WeatherCard city={selectedCity} temperature={temperature} description={description} />
       {weatherError && <p role="alert">{weatherError}</p>}
-      {currentLocation && !isLoading && !weatherError && (
-        <button type="button" onClick={handleSaveCurrentLocation}>
-          Сохранить текущий город
-        </button>
-      )}
-      <SavedLocations
-        cities={savedLocations}
-        onSelect={handleSavedCitySelect}
-        onRemove={handleRemoveLocation}
-        onRefresh={handleRefreshLocation}
-      />
+      <SavedLocations cities={cities} onSelect={handleSavedCitySelect} />
       {searchedCity && <p>Выбранный город: {searchedCity}</p>}
     </main>
   );
