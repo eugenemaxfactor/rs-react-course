@@ -86,11 +86,7 @@ describe('App', () => {
       }),
     ).toBeInTheDocument();
 
-    expect(
-      await screen.findByRole('button', {
-        name: 'Berlin',
-      }),
-    ).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Berlin' })).not.toBeInTheDocument();
   });
 
   it('после поиска показывает выбранный город', async () => {
@@ -123,11 +119,10 @@ describe('App', () => {
       name: /weather dashboard/iu,
     });
 
-    const warsawButton = screen.getByRole('button', {
-      name: 'Warsaw',
+    fireEvent.change(screen.getByPlaceholderText('Введите город'), {
+      target: { value: 'Warsaw' },
     });
-
-    fireEvent.click(warsawButton);
+    fireEvent.click(screen.getByRole('button', { name: 'Найти' }));
 
     expect(
       screen.getByRole('heading', {
@@ -224,7 +219,10 @@ describe('App', () => {
       expect(requestedUrls).toContainEqual(expect.stringContaining('latitude=52.52'));
     });
 
-    fireEvent.click(screen.getByRole('button', { name: 'Warsaw' }));
+    fireEvent.change(screen.getByPlaceholderText('Введите город'), {
+      target: { value: 'Warsaw' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Найти' }));
 
     await waitFor(() => {
       const requestedUrls = vi.mocked(fetch).mock.calls.map(([url]) => String(url));
@@ -372,7 +370,10 @@ describe('App', () => {
     );
 
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: 'Warsaw' }));
+    fireEvent.change(screen.getByPlaceholderText('Введите город'), {
+      target: { value: 'Warsaw' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Найти' }));
 
     expect(screen.getByText('Температура: Загрузка...')).toBeInTheDocument();
     expect(screen.queryByText('Температура: 2 °C')).not.toBeInTheDocument();
@@ -417,7 +418,10 @@ describe('App', () => {
     render(<App />);
     await waitFor(() => expect(weatherRequestCount).toBe(1));
 
-    fireEvent.click(screen.getByRole('button', { name: 'Warsaw' }));
+    fireEvent.change(screen.getByPlaceholderText('Введите город'), {
+      target: { value: 'Warsaw' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Найти' }));
     await waitFor(() => expect(weatherRequestCount).toBe(2));
 
     await act(async () => {
@@ -436,5 +440,18 @@ describe('App', () => {
     });
 
     expect(await screen.findByText('Температура: 15 °C')).toBeInTheDocument();
+  });
+
+  it('сохраняет текущий город только один раз и удаляет сохранённый город', async () => {
+    render(<App />);
+
+    await screen.findByText('Температура: 2 °C');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Сохранить текущий город' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Сохранить текущий город' }));
+    expect(screen.getAllByRole('button', { name: 'Berlin' })).toHaveLength(1);
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'Удалить' })[0]);
+    expect(screen.queryByRole('button', { name: 'Berlin' })).not.toBeInTheDocument();
   });
 });
