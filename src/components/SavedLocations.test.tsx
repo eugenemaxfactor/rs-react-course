@@ -1,12 +1,44 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { SavedLocations } from './SavedLocations';
 
 describe('SavedLocations', () => {
   it('показывает список сохранённых городов', () => {
-    const cities = [{ name: 'Berlin' }, { name: 'Warsaw' }, { name: 'Prague' }];
+    const cities = [
+      {
+        id: '1',
+        name: 'Berlin',
+        latitude: 52.52,
+        longitude: 13.41,
+        units: 'metric' as const,
+        status: 'idle' as const,
+      },
+      {
+        id: '2',
+        name: 'Warsaw',
+        latitude: 52.23,
+        longitude: 21.01,
+        units: 'metric' as const,
+        status: 'idle' as const,
+      },
+      {
+        id: '3',
+        name: 'Prague',
+        latitude: 50.07,
+        longitude: 14.43,
+        units: 'metric' as const,
+        status: 'idle' as const,
+      },
+    ];
 
-    render(<SavedLocations cities={cities} onSelect={() => {}} />);
+    render(
+      <SavedLocations
+        cities={cities}
+        onSelect={() => {}}
+        onRemove={() => {}}
+        onRefresh={() => {}}
+      />,
+    );
 
     expect(
       screen.getByRole('heading', {
@@ -34,11 +66,43 @@ describe('SavedLocations', () => {
   });
 
   it('вызывает onSelect при выборе города', () => {
-    const cities = [{ name: 'Berlin' }, { name: 'Warsaw' }, { name: 'Prague' }];
+    const cities = [
+      {
+        id: '1',
+        name: 'Berlin',
+        latitude: 52.52,
+        longitude: 13.41,
+        units: 'metric' as const,
+        status: 'idle' as const,
+      },
+      {
+        id: '2',
+        name: 'Warsaw',
+        latitude: 52.23,
+        longitude: 21.01,
+        units: 'metric' as const,
+        status: 'idle' as const,
+      },
+      {
+        id: '3',
+        name: 'Prague',
+        latitude: 50.07,
+        longitude: 14.43,
+        units: 'metric' as const,
+        status: 'idle' as const,
+      },
+    ];
 
     const onSelect = vi.fn();
 
-    render(<SavedLocations cities={cities} onSelect={onSelect} />);
+    render(
+      <SavedLocations
+        cities={cities}
+        onSelect={onSelect}
+        onRemove={() => {}}
+        onRefresh={() => {}}
+      />,
+    );
 
     const berlinButton = screen.getByRole('button', {
       name: 'Berlin',
@@ -47,5 +111,33 @@ describe('SavedLocations', () => {
     fireEvent.click(berlinButton);
 
     expect(onSelect).toHaveBeenCalledWith('Berlin');
+  });
+
+  it('вызывает обработчики удаления и обновления', () => {
+    const city = {
+      id: '1',
+      name: 'Berlin',
+      latitude: 52.52,
+      longitude: 13.41,
+      units: 'metric' as const,
+      status: 'idle' as const,
+    };
+    const onRemove = vi.fn();
+    const onRefresh = vi.fn();
+
+    render(
+      <SavedLocations
+        cities={[city]}
+        onSelect={() => {}}
+        onRemove={onRemove}
+        onRefresh={onRefresh}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Удалить' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Обновить' }));
+
+    expect(onRemove).toHaveBeenCalledWith('1');
+    expect(onRefresh).toHaveBeenCalledWith(city);
   });
 });

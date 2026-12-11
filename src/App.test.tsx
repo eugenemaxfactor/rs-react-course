@@ -437,4 +437,16 @@ describe('App', () => {
 
     expect(await screen.findByText('Температура: 15 °C')).toBeInTheDocument();
   });
+
+  it('сохраняет текущий город только один раз и удаляет сохранённый город', async () => {
+    render(<App />);
+
+    await screen.findByText('Температура: 2 °C');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Сохранить текущий город' }));
+    expect(screen.getAllByRole('button', { name: 'Berlin' })).toHaveLength(1);
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'Удалить' })[0]);
+    expect(screen.queryByRole('button', { name: 'Berlin' })).not.toBeInTheDocument();
+  });
 });
