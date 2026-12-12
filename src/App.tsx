@@ -17,13 +17,19 @@ import type { SavedLocation } from './types/savedLocation';
 import { normalizeTemperature } from './utils/temperature';
 import { getWeatherDescription } from './utils/weather';
 import type { SearchRequest } from './types/SearchRequest';
+import { useLocalStorage } from './hooks/useLocalStorage';
+import { restoreSavedLocations } from './utils/restoreSavedLocations';
 
 export function App() {
   const [searchedCity, setSearchedCity] = useState('');
   const [weather, setWeather] = useState<WeatherData | null>(null);
   const [weatherError, setWeatherError] = useState('');
   const [isLoading, setIsLoading] = useState(true);
-  const [savedLocations, setSavedLocations] = useState<SavedLocation[]>([]);
+  const [savedLocations, setSavedLocations] = useLocalStorage<SavedLocation[]>(
+    'saved-locations',
+    [],
+    restoreSavedLocations,
+  );
   const [currentLocation, setCurrentLocation] = useState<Location | null>(null);
   const [searchRequest, setSearchRequest] = useState<SearchRequest>({
     city: 'Berlin',
@@ -163,7 +169,7 @@ export function App() {
         }),
       );
     },
-    [],
+    [setSavedLocations],
   );
 
   function handleRefreshLocation(location: SavedLocation): void {
