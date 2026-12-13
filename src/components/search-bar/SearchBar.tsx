@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import './SearchBar.css';
 
 interface SearchBarProps {
   onSearch: (city: string, units: Units) => void;
@@ -20,14 +21,17 @@ export function SearchBar({ onSearch }: SearchBarProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="search-bar" onSubmit={handleSubmit}>
       <h2>Поиск города</h2>
 
-      <input
-        value={city}
-        onChange={(event) => setCity(event.target.value)}
-        placeholder="Введите город"
-      />
+      <label>
+        Город
+        <input
+          value={city}
+          onChange={(event) => setCity(event.target.value)}
+          placeholder="Введите город"
+        />
+      </label>
 
       <label>
         Единицы измерения
@@ -37,7 +41,9 @@ export function SearchBar({ onSearch }: SearchBarProps) {
         </select>
       </label>
 
-      <button type="submit">Найти</button>
+      <button className="button-primary" type="submit">
+        Найти
+      </button>
     </form>
   );
 }

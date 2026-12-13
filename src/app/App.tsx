@@ -7,6 +7,7 @@
  * you go, and record each decision in CHANGELOG.md.
  */
 
+import './App.css';
 import { useState, useEffect, useCallback } from 'react';
 import { SearchBar, type Units } from '../components/search-bar/SearchBar';
 import { WeatherCard } from '../components/weather-card/WeatherCard';
@@ -209,13 +210,17 @@ export function App() {
       : '-';
 
   return (
-    <main>
+    <main className="app">
       <h1>Weather Dashboard — start here</h1>
       <SearchBar onSearch={handleSearch} />
       <WeatherCard city={selectedCity} temperature={temperature} description={description} />
       {weatherError && <p role="alert">{weatherError}</p>}
       {currentLocation && !isLoading && !weatherError && (
-        <button type="button" onClick={handleSaveCurrentLocation}>
+        <button
+          className="button-primary app-save"
+          type="button"
+          onClick={handleSaveCurrentLocation}
+        >
           Сохранить текущий город
         </button>
       )}
@@ -226,7 +231,7 @@ export function App() {
         onRefresh={handleRefreshLocation}
         onWeatherUpdate={handleRefreshResult}
       />
-      {searchedCity && <p>Выбранный город: {searchedCity}</p>}
+      {searchedCity && <p className="app-selection">Выбранный город: {searchedCity}</p>}
     </main>
   );
 }

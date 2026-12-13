@@ -1,4 +1,5 @@
 import type { SavedLocation } from '../../types/savedLocation';
+import './SavedLocations.css';
 import { SavedLocationItem } from '../saved-location-item/SavedLocationItem';
 
 interface SavedLocationsProps {
@@ -20,7 +21,7 @@ export function SavedLocations({
   onWeatherUpdate,
 }: SavedLocationsProps) {
   return (
-    <section>
+    <section className="saved-locations">
       <h2>Сохранённые города</h2>
 
       <ul>

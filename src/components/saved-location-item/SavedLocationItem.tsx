@@ -1,4 +1,5 @@
 import type { SavedLocation } from '../../types/savedLocation';
+import './SavedLocationItem.css';
 import { getWeatherDescription } from '../../utils/weather/weather';
 import { formatTemperature, normalizeTemperature } from '../../utils/temperature/temperature';
 import { useEffect } from 'react';
@@ -70,8 +71,8 @@ export function SavedLocationItem({
   }, [city.status, city.id, city.latitude, city.longitude, city.units, onWeatherUpdate]);
 
   return (
-    <li>
-      <button type="button" onClick={() => onSelect(city)}>
+    <li className="saved-location">
+      <button className="saved-location-name" type="button" onClick={() => onSelect(city)}>
         {city.name}
       </button>
 
@@ -88,12 +89,14 @@ export function SavedLocationItem({
 
       {city.status === 'error' && <p role="alert">{city.error}</p>}
 
-      <button type="button" onClick={() => onRemove(city.id)}>
-        Удалить
-      </button>
-      <button type="button" disabled={city.status === 'loading'} onClick={() => onRefresh(city)}>
-        Обновить
-      </button>
+      <div className="saved-location-actions">
+        <button className="saved-location-remove" type="button" onClick={() => onRemove(city.id)}>
+          Удалить
+        </button>
+        <button type="button" disabled={city.status === 'loading'} onClick={() => onRefresh(city)}>
+          Обновить
+        </button>
+      </div>
     </li>
   );
 }

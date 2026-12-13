@@ -1,0 +1,25 @@
+.weather-card {
+  padding: var(--space-large);
+  display: grid;
+  gap: var(--space-small);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-card);
+  overflow-wrap: anywhere;
+  transition: border-color var(--transition);
+}
+
+.weather-card-temperature {
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+}
+
+.weather-card-description {
+  color: var(--color-muted);
+}
+
+@media (hover: hover) {
+  .weather-card:hover {
+    border-color: var(--color-border-hover);
+  }
+}
