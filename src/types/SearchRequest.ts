@@ -1,5 +1,5 @@
-import type { Units } from '../components/SearchBar';
-import type { Location } from '../api/geocoding';
+import type { Units } from '../components/search-bar/SearchBar';
+import type { Location } from '../api/geocoding/geocoding';
 
 export interface SearchRequest {
   city: string;

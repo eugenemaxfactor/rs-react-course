@@ -1,4 +1,4 @@
-import type { SavedLocation } from '../types/savedLocation';
+import type { SavedLocation } from '../../types/savedLocation';
 
 function isSavedLocation(value: unknown): value is SavedLocation {
   if (typeof value !== 'object' || value === null) {

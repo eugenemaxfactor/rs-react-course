@@ -1,8 +1,8 @@
-import type { SavedLocation } from '../types/savedLocation';
-import { getWeatherDescription } from '../utils/weather';
-import { formatTemperature, normalizeTemperature } from '../utils/temperature';
+import type { SavedLocation } from '../../types/savedLocation';
+import { getWeatherDescription } from '../../utils/weather/weather';
+import { formatTemperature, normalizeTemperature } from '../../utils/temperature/temperature';
 import { useEffect } from 'react';
-import { fetchWeather } from '../api/weather';
+import { fetchWeather } from '../../api/weather/weather';
 
 interface SavedLocationItemProps {
   city: SavedLocation;

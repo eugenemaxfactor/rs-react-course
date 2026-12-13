@@ -1,5 +1,5 @@
-import type { SavedLocation } from '../types/savedLocation';
-import { SavedLocationItem } from './SavedLocationItem';
+import type { SavedLocation } from '../../types/savedLocation';
+import { SavedLocationItem } from '../saved-location-item/SavedLocationItem';
 
 interface SavedLocationsProps {
   cities: SavedLocation[];

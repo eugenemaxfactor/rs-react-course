@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { SavedLocationItem } from './SavedLocationItem';
-import type { SavedLocation } from '../types/savedLocation';
+import type { SavedLocation } from '../../types/savedLocation';
 
 const baseLocation: SavedLocation = {
   id: 'berlin',

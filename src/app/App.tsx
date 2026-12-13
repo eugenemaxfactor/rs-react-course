@@ -8,17 +8,17 @@
  */
 
 import { useState, useEffect, useCallback } from 'react';
-import { SearchBar, type Units } from './components/SearchBar';
-import { WeatherCard } from './components/WeatherCard';
-import { SavedLocations } from './components/SavedLocations';
-import { fetchWeather, type WeatherData } from './api/weather';
-import { searchLocations, type Location } from './api/geocoding';
-import type { SavedLocation } from './types/savedLocation';
-import { normalizeTemperature } from './utils/temperature';
-import { getWeatherDescription } from './utils/weather';
-import type { SearchRequest } from './types/SearchRequest';
-import { useLocalStorage } from './hooks/useLocalStorage';
-import { restoreSavedLocations } from './utils/restoreSavedLocations';
+import { SearchBar, type Units } from '../components/search-bar/SearchBar';
+import { WeatherCard } from '../components/weather-card/WeatherCard';
+import { SavedLocations } from '../components/saved-locations/SavedLocations';
+import { fetchWeather, type WeatherData } from '../api/weather/weather';
+import { searchLocations, type Location } from '../api/geocoding/geocoding';
+import type { SavedLocation } from '../types/savedLocation';
+import { normalizeTemperature } from '../utils/temperature/temperature';
+import { getWeatherDescription } from '../utils/weather/weather';
+import type { SearchRequest } from '../types/SearchRequest';
+import { useLocalStorage } from '../hooks/use-local-storage/useLocalStorage';
+import { restoreSavedLocations } from '../utils/restore-saved-locations/restoreSavedLocations';
 
 export function App() {
   const [searchedCity, setSearchedCity] = useState('');

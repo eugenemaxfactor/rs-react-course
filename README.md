@@ -61,7 +61,7 @@ pnpm build       # type-check + production build
 - **Oxlint** (`.oxlintrc.json` — recommended + React/TypeScript/jsx-a11y) as the linter.
 - **Oxfmt** (`.oxfmtrc.json`) as the formatter — one unified oxc toolchain with Oxlint.
 - **Vitest + React Testing Library + jsdom + jest-dom** with a coverage gate (a smoke test is included
-  in `src/App.test.tsx` — replace it with real behavior tests).
+  in `src/app/App.test.tsx` — replace it with real behavior tests).
 - **Husky** hooks: pre-commit runs `verify:harness` + `lint` + `format`, pre-push runs
   `verify:harness` + `test`.
 - **Per-assistant enforcement hooks** (on top of the instruction files below):

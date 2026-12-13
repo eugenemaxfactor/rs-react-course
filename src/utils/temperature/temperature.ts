@@ -1,4 +1,4 @@
-import type { Units } from '../components/SearchBar';
+import type { Units } from '../../components/search-bar/SearchBar';
 
 export function toCelsius(temperature: number): number {
   return ((temperature - 32) * 5) / 9;

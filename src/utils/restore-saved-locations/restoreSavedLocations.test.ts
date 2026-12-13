@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import type { SavedLocation } from '../types/savedLocation';
+import type { SavedLocation } from '../../types/savedLocation';
 import { restoreSavedLocations } from './restoreSavedLocations';
 
 const city: SavedLocation = {
