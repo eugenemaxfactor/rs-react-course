@@ -36,7 +36,7 @@ corepack pnpm preview
 
 GitHub Pages publishes this module after a successful push CI run using the
 repository's existing `Deploy course modules to Pages` workflow in `main`.
-The expected module URL is
+The published module URL is
 <https://eugenemaxfactor.github.io/rs-react-course/functional-components/>.
 The deployment supplies the base path during the build; local development keeps
 the default root path. The `PR checks / check` job validates pull requests into

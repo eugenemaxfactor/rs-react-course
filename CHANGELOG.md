@@ -1,5 +1,31 @@
 # Decision log — Weather Dashboard (Task 1)
 
+## 2026-12-15 — Результаты подготовки к сдаче Task 1
+
+- **Did:** GitHub Pages опубликовал Weather Dashboard по адресу
+  https://eugenemaxfactor.github.io/rs-react-course/functional-components/.
+  Публикацию выполнил существующий школьный workflow; он сохранил сборку в
+  служебной ветке pages-builds. Исходные ветки заданий и main не изменялись.
+- **Remote verification:** Для коммита 35ec583 успешно завершились
+  [CI](https://github.com/eugenemaxfactor/rs-react-course/actions/runs/49408162997)
+  и [Pages](https://github.com/eugenemaxfactor/rs-react-course/actions/runs/49408263656).
+  В CI прошли установка по lockfile, harness, lint, format, coverage и build.
+- **Browser verification:** В локальной production-сборке с реальным API
+  проверены поиск Warsaw в imperial, сохранение Berlin/Warsaw без дубликатов,
+  восстановление после перезагрузки, индивидуальный refetch, выбор сохранённого
+  города с его units, удаление, ошибка поиска несуществующего города и
+  Error Boundary. После перезагрузки fallback исчезает, сохранённый город остаётся.
+  До тестового сбоя ошибок и предупреждений в консоли не обнаружено;
+  тестовый сбой логируется как предусмотрено заданием.
+- **Limitations:** Для кодов погоды вне 0–3 выводится «Неизвестная погода».
+  Ignore Flag не отменяет HTTP-запросы. Открытие публичного сайта инструментом
+  браузера заблокировано лимитом проверки доступа, поэтому проверка опубликованной
+  страницы в браузере не заявляется. Скриншот сделан с локальной production-сборки.
+- **Handoff:** Текст PR и скриншот подготовлены вне solution. PR создаёт ученик
+  в functional-components; затем проверяет PR checks и отправляет ссылку в RS App.
+  Дедлайн в расписании RS App: 15.12.2026 00:58 Europe/Warsaw
+  (14.12.2026 23:58 UTC). PR и отправка в RS App не выполнялись.
+
 ## 2026-12-14 — Подготовка публикации и ручного Pull Request
 
 - **Decision & justification:** Ученик поручил AI подготовить сдачу и содержимое
