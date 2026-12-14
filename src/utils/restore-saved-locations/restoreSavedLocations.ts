@@ -13,11 +13,7 @@ function isSavedLocation(value: unknown): value is SavedLocation {
     return false;
   }
 
-  if (
-    !('latitude' in value) ||
-    typeof value.latitude !== 'number' ||
-    !Number.isFinite(value.latitude)
-  ) {
+  if (!('latitude' in value) || !isCoordinate(value.latitude, 90)) {
     return false;
   }
 
@@ -35,17 +31,7 @@ function isSavedLocation(value: unknown): value is SavedLocation {
     return false;
   }
 
-  if (value.latitude < -90 || value.latitude > 90) {
-    return false;
-  }
-
-  if (
-    !('longitude' in value) ||
-    typeof value.longitude !== 'number' ||
-    !Number.isFinite(value.longitude) ||
-    value.longitude < -180 ||
-    value.longitude > 180
-  ) {
+  if (!('longitude' in value) || !isCoordinate(value.longitude, 180)) {
     return false;
   }
 
@@ -53,32 +39,8 @@ function isSavedLocation(value: unknown): value is SavedLocation {
     return false;
   }
 
-  if ('weather' in value && value.weather !== undefined) {
-    const weather = value.weather;
-    if (typeof weather !== 'object' || weather === null) {
-      return false;
-    }
-    if (
-      !('tempC' in weather) ||
-      typeof weather.tempC !== 'number' ||
-      !Number.isFinite(weather.tempC)
-    ) {
-      return false;
-    }
-    if (
-      !('code' in weather) ||
-      typeof weather.code !== 'number' ||
-      !Number.isFinite(weather.code)
-    ) {
-      return false;
-    }
-    if (
-      !('fetchedAt' in weather) ||
-      typeof weather.fetchedAt !== 'number' ||
-      !Number.isFinite(weather.fetchedAt)
-    ) {
-      return false;
-    }
+  if ('weather' in value && value.weather !== undefined && !isSavedWeather(value.weather)) {
+    return false;
   }
 
   return true;
@@ -89,14 +51,45 @@ export function restoreSavedLocations(value: unknown): SavedLocation[] {
     return [];
   }
 
-  return value.filter(isSavedLocation).map((location) => {
-    if (location.status === 'loading') {
-      return {
-        ...location,
-        status: location.weather ? 'success' : 'idle',
-      };
-    }
+  return value
+    .filter((location) => isSavedLocation(location))
+    .map((location) => {
+      if (location.status === 'loading') {
+        return {
+          ...location,
+          status: location.weather ? 'success' : 'idle',
+        };
+      }
 
-    return location;
-  });
+      return location;
+    });
+}
+
+function isSavedWeather(weather: unknown): boolean {
+  if (typeof weather !== 'object' || weather === null) {
+    return false;
+  }
+  if (
+    !('tempC' in weather) ||
+    typeof weather.tempC !== 'number' ||
+    !Number.isFinite(weather.tempC)
+  ) {
+    return false;
+  }
+  if (!('code' in weather) || typeof weather.code !== 'number' || !Number.isFinite(weather.code)) {
+    return false;
+  }
+  if (
+    !('fetchedAt' in weather) ||
+    typeof weather.fetchedAt !== 'number' ||
+    !Number.isFinite(weather.fetchedAt)
+  ) {
+    return false;
+  }
+
+  return true;
+}
+
+function isCoordinate(value: unknown, limit: number): boolean {
+  return typeof value === 'number' && Number.isFinite(value) && value >= -limit && value <= limit;
 }

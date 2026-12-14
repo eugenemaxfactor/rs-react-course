@@ -7,10 +7,6 @@ import type { SearchRequest } from '../../types/SearchRequest';
 
 export function useWeatherSearch() {
   const [searchedCity, setSearchedCity] = useState('');
-  const [weather, setWeather] = useState<WeatherData | null>(null);
-  const [weatherError, setWeatherError] = useState('');
-  const [isLoading, setIsLoading] = useState(true);
-  const [currentLocation, setCurrentLocation] = useState<Location | null>(null);
   const [searchRequest, setSearchRequest] = useState<SearchRequest>({
     city: 'Berlin',
     units: 'metric',
@@ -18,34 +14,60 @@ export function useWeatherSearch() {
 
   const { city: selectedCity, units } = searchRequest;
 
+  const request = useWeatherRequest(searchRequest);
+
+  function handleSearch(city: string, newUnits: Units): void {
+    setSearchedCity(`${city} (${newUnits})`);
+
+    if (city === selectedCity && newUnits === units && !searchRequest.location) {
+      return;
+    }
+
+    request.reset();
+
+    setSearchRequest({
+      city,
+      units: newUnits,
+    });
+  }
+
+  function handleSavedCitySelect(location: SavedLocation): void {
+    setSearchedCity(`${location.name} (${location.units})`);
+
+    if (searchRequest.location?.id === Number(location.id) && units === location.units) {
+      return;
+    }
+
+    request.reset();
+
+    setSearchRequest(createLocationSearch(location));
+  }
+
+  return {
+    searchedCity,
+    selectedCity,
+    units,
+    weather: request.weather,
+    weatherError: request.weatherError,
+    isLoading: request.isLoading,
+    currentLocation: request.currentLocation,
+    handleSearch,
+    handleSavedCitySelect,
+  };
+}
+
+function useWeatherRequest(searchRequest: SearchRequest) {
+  const [weather, setWeather] = useState<WeatherData | null>(null);
+  const [weatherError, setWeatherError] = useState('');
+  const [isLoading, setIsLoading] = useState(true);
+  const [currentLocation, setCurrentLocation] = useState<Location | null>(null);
+
   useEffect(() => {
     let ignore = false;
 
-    const locationPromise = searchRequest.location
-      ? Promise.resolve([searchRequest.location])
-      : searchLocations(searchRequest.city);
-
-    locationPromise
-      .then((locations) => {
-        const location = locations[0];
-
-        if (!location) {
-          throw new Error('Город не найден');
-        }
-
-        if (!ignore) {
-          setCurrentLocation(location);
-        }
-
-        return location;
-      })
-      .then((location) => {
-        return fetchWeather({
-          latitude: location.latitude,
-          longitude: location.longitude,
-          units: searchRequest.units,
-        });
-      })
+    requestWeather(searchRequest, (location) => {
+      if (!ignore) setCurrentLocation(location);
+    })
       .then((data) => {
         if (!ignore) {
           setWeather(data);
@@ -67,57 +89,50 @@ export function useWeatherSearch() {
     };
   }, [searchRequest]);
 
-  function handleSearch(city: string, newUnits: Units): void {
-    setSearchedCity(`${city} (${newUnits})`);
-
-    if (city === selectedCity && newUnits === units && !searchRequest.location) {
-      return;
-    }
-
+  function reset() {
     setIsLoading(true);
     setWeather(null);
     setWeatherError('');
     setCurrentLocation(null);
-
-    setSearchRequest({
-      city,
-      units: newUnits,
-    });
   }
+  return { weather, weatherError, isLoading, currentLocation, reset };
+}
 
-  function handleSavedCitySelect(location: SavedLocation): void {
-    setSearchedCity(`${location.name} (${location.units})`);
+function requestWeather(searchRequest: SearchRequest, onLocation: (location: Location) => void) {
+  const locationPromise = searchRequest.location
+    ? Promise.resolve([searchRequest.location])
+    : searchLocations(searchRequest.city);
 
-    if (searchRequest.location?.id === Number(location.id) && units === location.units) {
-      return;
-    }
+  return locationPromise
+    .then((locations) => {
+      const location = locations[0];
 
-    setIsLoading(true);
-    setWeather(null);
-    setWeatherError('');
-    setCurrentLocation(null);
+      if (!location) {
+        throw new Error('Город не найден');
+      }
 
-    setSearchRequest({
-      city: location.name,
-      units: location.units,
-      location: {
-        id: Number(location.id),
-        name: location.name,
+      onLocation(location);
+
+      return location;
+    })
+    .then((location) => {
+      return fetchWeather({
         latitude: location.latitude,
         longitude: location.longitude,
-      },
+        units: searchRequest.units,
+      });
     });
-  }
+}
 
+function createLocationSearch(location: SavedLocation): SearchRequest {
   return {
-    searchedCity,
-    selectedCity,
-    units,
-    weather,
-    weatherError,
-    isLoading,
-    currentLocation,
-    handleSearch,
-    handleSavedCitySelect,
+    city: location.name,
+    units: location.units,
+    location: {
+      id: Number(location.id),
+      name: location.name,
+      latitude: location.latitude,
+      longitude: location.longitude,
+    },
   };
 }

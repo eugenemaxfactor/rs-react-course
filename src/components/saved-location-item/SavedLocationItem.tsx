@@ -27,6 +27,43 @@ export function SavedLocationItem({
   onRefresh,
   onWeatherUpdate,
 }: SavedLocationItemProps) {
+  useSavedLocationWeather(city, onWeatherUpdate);
+
+  return (
+    <li className="saved-location">
+      <button className="saved-location-name" type="button" onClick={() => onSelect(city)}>
+        {city.name}
+      </button>
+
+      {city.status === 'idle' && <p>Нет данных о погоде</p>}
+
+      {city.status === 'loading' && <p>Загрузка...</p>}
+
+      {city.status === 'success' && city.weather && (
+        <>
+          <p>Температура: {formatTemperature(city.weather.tempC, city.units)}</p>
+          <p>{getWeatherDescription(city.weather.code)}</p>
+        </>
+      )}
+
+      {city.status === 'error' && <p role="alert">{city.error}</p>}
+
+      <div className="saved-location-actions">
+        <button className="saved-location-remove" type="button" onClick={() => onRemove(city.id)}>
+          Удалить
+        </button>
+        <button type="button" disabled={city.status === 'loading'} onClick={() => onRefresh(city)}>
+          Обновить
+        </button>
+      </div>
+    </li>
+  );
+}
+
+function useSavedLocationWeather(
+  city: SavedLocation,
+  onWeatherUpdate: SavedLocationItemProps['onWeatherUpdate'],
+) {
   useEffect(() => {
     if (city.status !== 'loading') {
       return;
@@ -69,34 +106,4 @@ export function SavedLocationItem({
       ignore = true;
     };
   }, [city.status, city.id, city.latitude, city.longitude, city.units, onWeatherUpdate]);
-
-  return (
-    <li className="saved-location">
-      <button className="saved-location-name" type="button" onClick={() => onSelect(city)}>
-        {city.name}
-      </button>
-
-      {city.status === 'idle' && <p>Нет данных о погоде</p>}
-
-      {city.status === 'loading' && <p>Загрузка...</p>}
-
-      {city.status === 'success' && city.weather && (
-        <>
-          <p>Температура: {formatTemperature(city.weather.tempC, city.units)}</p>
-          <p>{getWeatherDescription(city.weather.code)}</p>
-        </>
-      )}
-
-      {city.status === 'error' && <p role="alert">{city.error}</p>}
-
-      <div className="saved-location-actions">
-        <button className="saved-location-remove" type="button" onClick={() => onRemove(city.id)}>
-          Удалить
-        </button>
-        <button type="button" disabled={city.status === 'loading'} onClick={() => onRefresh(city)}>
-          Обновить
-        </button>
-      </div>
-    </li>
-  );
 }

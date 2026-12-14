@@ -22,20 +22,7 @@ export function useSavedLocations() {
   }
 
   function handleRemoveLocation(id: string): void {
-    setSavedLocations((prev) => {
-      return prev.filter((city) => city.id !== id);
-    });
-  }
-
-  function handleLocationStatus(id: string, status: SavedLocation['status']): void {
-    setSavedLocations((prev) => {
-      return prev.map((city) => {
-        if (city.id === id) {
-          return { ...city, status };
-        }
-        return city;
-      });
-    });
+    setSavedLocations((prev) => prev.filter((city) => city.id !== id));
   }
 
   const handleRefreshResult = useCallback(
@@ -54,7 +41,7 @@ export function useSavedLocations() {
   );
 
   function handleRefreshLocation(location: SavedLocation): void {
-    handleLocationStatus(location.id, 'loading');
+    handleRefreshResult(location.id, { status: 'loading' });
   }
 
   return {

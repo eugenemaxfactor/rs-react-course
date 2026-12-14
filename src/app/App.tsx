@@ -14,6 +14,8 @@ import { WeatherCard } from '../components/weather-card/WeatherCard';
 import { SavedLocations } from '../components/saved-locations/SavedLocations';
 import { createSavedLocation } from '../utils/create-saved-location/createSavedLocation';
 import { getWeatherDescription } from '../utils/weather/weather';
+import type { WeatherData } from '../api/weather/weather';
+import type { Units } from '../components/search-bar/SearchBar';
 import { useSavedLocations } from '../hooks/use-saved-locations/useSavedLocations';
 import { ErrorTestButton } from '../components/error-boundary/ErrorTestButton';
 
@@ -29,31 +31,15 @@ export function App() {
     handleSearch,
     handleSavedCitySelect,
   } = useWeatherSearch();
-  const {
-    savedLocations,
-    handleAddLocation,
-    handleRemoveLocation,
-    handleRefreshLocation,
-    handleRefreshResult,
-  } = useSavedLocations();
+  const saved = useSavedLocations();
 
   function handleSaveCurrentLocation(): void {
     if (!currentLocation) return;
 
-    handleAddLocation(createSavedLocation(currentLocation, weather, units, Date.now()));
+    saved.handleAddLocation(createSavedLocation(currentLocation, weather, units, Date.now()));
   }
 
-  const temperatureUnit = units === 'imperial' ? '°F' : '°C';
-  const temperature = isLoading
-    ? 'Загрузка...'
-    : weather
-      ? `${weather.temperature} ${temperatureUnit}`
-      : '-';
-  const description = isLoading
-    ? 'Загрузка...'
-    : weather
-      ? getWeatherDescription(weather.weatherCode)
-      : '-';
+  const { temperature, description } = getWeatherDisplay(weather, units, isLoading);
 
   return (
     <main className="app">
@@ -71,15 +57,31 @@ export function App() {
         </button>
       )}
       <SavedLocations
-        cities={savedLocations}
+        cities={saved.savedLocations}
         onSelect={handleSavedCitySelect}
-        onRemove={handleRemoveLocation}
-        onRefresh={handleRefreshLocation}
-        onWeatherUpdate={handleRefreshResult}
+        onRemove={saved.handleRemoveLocation}
+        onRefresh={saved.handleRefreshLocation}
+        onWeatherUpdate={saved.handleRefreshResult}
       />
       {searchedCity && <p className="app-selection">Выбранный город: {searchedCity}</p>}
 
       <ErrorTestButton />
     </main>
   );
+}
+
+function getWeatherDisplay(weather: WeatherData | null, units: Units, isLoading: boolean) {
+  const temperatureUnit = units === 'imperial' ? '°F' : '°C';
+  const temperature = isLoading
+    ? 'Загрузка...'
+    : weather
+      ? `${weather.temperature} ${temperatureUnit}`
+      : '-';
+  const description = isLoading
+    ? 'Загрузка...'
+    : weather
+      ? getWeatherDescription(weather.weatherCode)
+      : '-';
+
+  return { temperature, description };
 }
