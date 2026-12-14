@@ -10,6 +10,43 @@ A pre-configured starter for **Task 1** of the RS School React course (AI era). 
 - 🤖 **How the AI must help you:** [`CLAUDE.md`](./CLAUDE.md) — the coaching contract (canonical).
 - 📝 **Your decision log:** [`CHANGELOG.md`](./CHANGELOG.md) — **mandatory** (missing = -90 points).
 
+## Weather Dashboard — implemented application
+
+Task 1 working branch: `functional-components_eugenemaxfactor`.
+Pull Request target: `functional-components` (do not merge the PR).
+
+The app searches Open-Meteo for a city and uses the first geocoding result.
+Choose Celsius or Fahrenheit, save the current city, remove saved cities, or
+refresh each saved city's weather independently. The saved list starts empty.
+Cities and cached weather persist in localStorage. Cached temperatures are stored
+in Celsius and converted for display using each city's saved units.
+
+Both search and individual refresh requests run through effects with cleanup and
+an ignore flag. The Error Boundary test button intentionally crashes rendering;
+reload the page to recover. Saved cities remain in localStorage.
+
+Local commands (Node.js 24 and pnpm from `packageManager`):
+
+```sh
+corepack pnpm install --frozen-lockfile
+corepack pnpm dev
+corepack pnpm build
+corepack pnpm preview
+```
+
+GitHub Pages publishes this module after a successful push CI run using the
+repository's existing `Deploy course modules to Pages` workflow in `main`.
+The expected module URL is
+<https://eugenemaxfactor.github.io/rs-react-course/functional-components/>.
+The deployment supplies the base path during the build; local development keeps
+the default root path. The `PR checks / check` job validates pull requests into
+`functional-components` without deploying their code.
+
+Known limitations: the first geocoding match is selected automatically; stale
+requests are ignored rather than aborted; denied localStorage access falls back
+to in-memory state. The custom storage hook is used with a fixed key and does not
+synchronize other browser tabs.
+
 ## How to use this repo
 
 1. **Create your own repository from the `rs-react-setup` template:** on GitHub, click **Use this template →
