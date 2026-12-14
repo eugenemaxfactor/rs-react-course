@@ -15,6 +15,7 @@ import { SavedLocations } from '../components/saved-locations/SavedLocations';
 import { createSavedLocation } from '../utils/create-saved-location/createSavedLocation';
 import { getWeatherDescription } from '../utils/weather/weather';
 import { useSavedLocations } from '../hooks/use-saved-locations/useSavedLocations';
+import { ErrorTestButton } from '../components/error-boundary/ErrorTestButton';
 
 export function App() {
   const {
@@ -77,6 +78,8 @@ export function App() {
         onWeatherUpdate={handleRefreshResult}
       />
       {searchedCity && <p className="app-selection">Выбранный город: {searchedCity}</p>}
+
+      <ErrorTestButton />
     </main>
   );
 }
