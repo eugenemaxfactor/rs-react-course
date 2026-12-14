@@ -1,0 +1,23 @@
+:root {
+  color-scheme: dark;
+  --color-background: #151718;
+  --color-surface: #1d2022;
+  --color-control: #25292b;
+  --color-hover: #2e3335;
+  --color-text: #eeeeea;
+  --color-muted: #a9b0b2;
+  --color-border: #383e40;
+  --color-border-hover: #606b6e;
+  --color-accent: #8fc5e8;
+  --color-accent-hover: #acd8f2;
+  --color-on-accent: #142630;
+  --color-error: #edaaa3;
+  --space-small: 8px;
+  --space-medium: 16px;
+  --space-large: 24px;
+  --space-section: 40px;
+  --border-radius: 8px;
+  --page-width: 880px;
+  --shadow-card: 0 4px 16px rgb(0 0 0 / 12%);
+  --transition: 150ms ease;
+}

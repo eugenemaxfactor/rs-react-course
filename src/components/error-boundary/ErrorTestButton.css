@@ -1,0 +1,14 @@
+.error-test-button {
+  justify-self: start;
+  max-width: 100%;
+  margin-top: var(--space-medium);
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+@media (hover: hover) {
+  .error-test-button:hover {
+    color: var(--color-text);
+  }
+}

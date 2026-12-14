@@ -1,0 +1,17 @@
+.app {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--space-section) var(--space-medium);
+  display: grid;
+  gap: var(--space-large);
+}
+
+.app-save {
+  justify-self: start;
+}
+
+.app-selection {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
