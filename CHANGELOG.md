@@ -1,1 +1,33 @@
 # Decision log — Character Catalog (Task 2)
+
+## 2026-12-17 — Router and mode
+
+- **Did:** Подготовил ветку Task 2 `routing_eugenemaxfactor` от `origin/routing` и выбрал router для проекта.
+- **Options considered:** React Router или TanStack Router; для React Router — declarative mode или data mode. Критерии: понятность API для nested routes, `Outlet`, params и search params, объём новых концепций, загрузка данных и тестируемость. Чтение: `docs/router.md` и официальная документация React Router.
+- **Decision & justification:** Выбран React Router в declarative mode, потому что я только изучаю React и хочу сначала разобраться с базовыми маршрутами, `Outlet`, параметрами URL и навигацией без дополнительной модели loaders/actions.
+- **Concepts explained:** Declarative mode использует маршруты и компоненты как основу навигации; data mode добавляет встроенную модель loaders/actions и pending-состояний.
+- **TODO:** Определить URL-схему для `page`, `search` и выбранного персонажа; затем создать общий layout и route tree.
+
+## 2026-12-17 — URL schema
+
+- **Did:** Выбрана схема URL для каталога и detail view.
+- **Options considered:** Query-параметры (`/characters?page=2&search=rick&details=5`) или path-параметры (`/characters/2/5?search=rick`). Критерии: shareable URL, сохранение page/search при открытии detail, Back/Forward и нормализация неправильных значений.
+- **Decision & justification:** Выбрана схема `/characters?page=2&search=rick&details=5`, потому что параметры страницы, поиска и выбранной детали явно видны после `?` и разделены через `&`.
+- **Concepts explained:** `/characters` — path маршрута; `?` начинает query string; `&` разделяет query-параметры; host находится до path, например `example.com` в `https://example.com/characters`.
+- **TODO:** Спроектировать route tree и общий layout с `Outlet`.
+
+## 2026-12-17 — Detail URL schema
+
+- **Did:** Уточнена схема URL для каталога и detail view.
+- **Options considered:** Query-only detail (`/characters?page=2&search=rick&details=5`), nested path с query ID (`/characters/details?page=2&search=rick&details=5`) и path-параметр (`/characters/5?page=2&search=rick`). Критерии: соответствие nested routing и `Outlet`, отсутствие дублирования ID, shareable URL и сохранение page/search.
+- **Decision & justification:** Выбран вариант `/characters/5?page=2&search=rick`, потому что это один понятный маршрутный параметр; `id` читается через route params, а `page` и `search` остаются query-параметрами списка.
+- **Concepts explained:** Path parameter identifies the nested detail route; query parameters preserve list state and are independent of the selected character.
+- **TODO:** Создать route tree: shared layout, catalog index, character detail, About и catch-all 404.
+
+## 2026-12-17 — Nested character detail route
+
+- **Did:** Создан declarative route tree с `RootLayout`, `CharactersLayout`, `/characters/:id`, About и catch-all 404. Список персонажей отображается внутри `CharactersLayout`, а выбранная detail view вставляется через его `Outlet`.
+- **Options considered:** Рендерить список как index child route или напрямую внутри `CharactersLayout`. Критерий текущего шага — ясно разделить постоянную оболочку каталога и место для detail view через `Outlet`; API и реальные данные отложены.
+- **Decision & justification:** Список оставлен внутри `CharactersLayout`, а `Outlet` используется для detail route, потому что так список остаётся видимым рядом с выбранными деталями.
+- **Concepts explained:** Nested routes могут иметь собственный layout и собственный `Outlet`; `useParams` получает `:id` из URL; `Link` выполняет внутреннюю навигацию без обхода router.
+- **TODO:** Проверить маршруты в браузере, затем добавить URL-driven search и pagination.
