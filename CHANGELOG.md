@@ -31,3 +31,11 @@
 - **Decision & justification:** Список оставлен внутри `CharactersLayout`, а `Outlet` используется для detail route, потому что так список остаётся видимым рядом с выбранными деталями.
 - **Concepts explained:** Nested routes могут иметь собственный layout и собственный `Outlet`; `useParams` получает `:id` из URL; `Link` выполняет внутреннюю навигацию без обхода router.
 - **TODO:** Проверить маршруты в браузере, затем добавить URL-driven search и pagination.
+
+## 2026-12-17 — URL-driven page state
+
+- **Did:** В `CharactersLayout` добавлено чтение `page` и `search` через `useSearchParams`. Отсутствующий или некорректный `page` нормализуется к `1` через navigation с `replace: true`.
+- **Options considered:** Хранить page/search в `useState` или читать их непосредственно из URL. Критерии: shareable URL, reload, Back/Forward и отсутствие дублирования состояния. Чтение: React Router URL values и `useSearchParams`.
+- **Decision & justification:** Параметры читаются из URL, потому что URL должен быть единственным источником состояния каталога; `replace` не добавляет техническую нормализацию в историю браузера.
+- **Concepts explained:** Query parameters читаются как строки; `URLSearchParams` позволяет копировать и изменять query string; `useEffect` синхронизирует некорректный URL с допустимым состоянием.
+- **TODO:** Добавить форму поиска: submitted search записывается в URL, а page сбрасывается на `1`.
