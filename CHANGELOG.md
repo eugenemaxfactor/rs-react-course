@@ -39,3 +39,11 @@
 - **Decision & justification:** Параметры читаются из URL, потому что URL должен быть единственным источником состояния каталога; `replace` не добавляет техническую нормализацию в историю браузера.
 - **Concepts explained:** Query parameters читаются как строки; `URLSearchParams` позволяет копировать и изменять query string; `useEffect` синхронизирует некорректный URL с допустимым состоянием.
 - **TODO:** Добавить форму поиска: submitted search записывается в URL, а page сбрасывается на `1`.
+
+## 2026-12-17 — Search form state boundary
+
+- **Did:** Временный текст поиска перенесён в `SearchSubmit`; `CharactersLayout` теперь получает только submitted value и синхронизирует его с URL. При изменении URL форма пересоздаётся через `key={search}`.
+- **Options considered:** Оставить draft state в layout, обновлять URL на каждый символ или хранить draft внутри формы. Критерии: разделение ответственности, количество промежуточного состояния, будущие API-запросы и простота Back/Forward.
+- **Decision & justification:** Draft хранится внутри `SearchSubmit`, потому что это состояние самой формы; layout отвечает за `page` и `search` в URL и не синхронизирует локальный state через `useEffect`.
+- **Concepts explained:** Controlled input, callback prop для передачи submitted value вверх, `key` как способ пересоздать компонент при изменении внешнего значения.
+- **TODO:** Добавить отдельный сервис API и типы ответа для списка персонажей; сначала проверить контракт Rick & Morty API.
