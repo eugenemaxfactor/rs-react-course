@@ -1,4 +1,4 @@
-import type { CharacterPage } from '../types/character';
+import type { CharacterPage, CharacterDetails } from '../types/character';
 
 export async function fetchCharacters(page: number, search: string): Promise<CharacterPage> {
   const params = new URLSearchParams({
@@ -20,6 +20,22 @@ export async function fetchCharacters(page: number, search: string): Promise<Cha
 
   if (!response.ok) {
     throw new Error('Failed to fetch characters');
+  }
+
+  return response.json();
+}
+
+export async function fetchCharacterById(id: string): Promise<CharacterDetails> {
+  const response = await fetch(
+    `https://rickandmortyapi.com/api/character/${encodeURIComponent(id.trim())}`,
+  );
+
+  if (response.status === 404) {
+    throw new Error('Character not found');
+  }
+
+  if (!response.ok) {
+    throw new Error('Failed to fetch character');
   }
 
   return response.json();

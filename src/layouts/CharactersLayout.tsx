@@ -2,41 +2,33 @@ import { Outlet, useSearchParams } from 'react-router';
 import { useEffect } from 'react';
 import CharactersPage from '../pages/CharactersPage';
 import { SearchSubmit } from '../components/SearchSubmit';
+import {
+  parseCatalogParams,
+  createSearchSubmitParams,
+  createPageChangeParams,
+} from '../utils/catalogQuery';
 
 export default function CharactersLayout() {
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const search = searchParams.get('search') ?? '';
-  const pageValue = Number(searchParams.get('page') ?? '1');
-  const page = Number.isInteger(pageValue) && pageValue > 0 ? pageValue : 1;
+  // Извлекает из URL текущий поиск и валидный номер страницы
+  const { search, page } = parseCatalogParams(searchParams);
 
   function handleSearchSubmit(searchValue: string) {
-    const nextParams = new URLSearchParams(searchParams);
-    const nextSearch = searchValue.trim();
-
-    if (nextSearch) {
-      nextParams.set('search', nextSearch);
-    } else {
-      nextParams.delete('search');
-    }
-
-    nextParams.set('page', '1');
-
+    // Готовит обновлённые параметры URL (новый search + сброс page на 1) и записывает их в адресную строку
+    const nextParams = createSearchSubmitParams(searchParams, searchValue);
     setSearchParams(nextParams);
   }
 
   function handlePageChange(newPage: number) {
-    const nextParams = new URLSearchParams(searchParams);
-    nextParams.set('page', String(newPage));
+    const nextParams = createPageChangeParams(searchParams, newPage);
     setSearchParams(nextParams);
   }
 
   useEffect(() => {
     if (searchParams.get('page') === String(page)) return;
 
-    const nextParams = new URLSearchParams(searchParams);
-    nextParams.set('page', String(page));
-
+    const nextParams = createPageChangeParams(searchParams, page);
     setSearchParams(nextParams, { replace: true });
   }, [page, searchParams, setSearchParams]);
 

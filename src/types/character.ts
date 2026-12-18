@@ -6,6 +6,16 @@ export interface Character {
   image: string;
 }
 
+export interface CharacterDetails extends Character {
+  origin: {
+    name: string;
+  };
+  location: {
+    name: string;
+  };
+  episode: string[];
+}
+
 export interface CharacterPage {
   info: {
     count: number;
@@ -25,3 +35,8 @@ export interface CharactersPageProps {
 export interface CharacterListProps {
   characters: Character[];
 }
+
+export type CatalogParams = {
+  search: string;
+  page: number;
+};

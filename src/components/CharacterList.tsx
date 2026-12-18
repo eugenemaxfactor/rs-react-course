@@ -1,16 +1,11 @@
 import { Link, useSearchParams } from 'react-router';
 import type { CharacterListProps } from '../types/character';
+import { buildCatalogQuery } from '../utils/catalogQuery';
 
 export function CharacterList({ characters }: CharacterListProps) {
   const [searchParams] = useSearchParams();
-  const page = searchParams.get('page') || '1';
-  const search = searchParams.get('search') || '';
-
-  const linkParams = new URLSearchParams({ page });
-  if (search) {
-    linkParams.set('search', search);
-  }
-  const query = linkParams.toString();
+  // Собирает строку query-параметров, чтобы при открытии деталей персонажа сохранить текущие page и search
+  const query = buildCatalogQuery(searchParams);
 
   return (
     <ul>

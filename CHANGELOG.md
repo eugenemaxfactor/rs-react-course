@@ -63,3 +63,19 @@
 - **Decision & justification:** Declined by student — выбран Вариант 1 (вынос `handlePageChange` в `CharactersLayout` с передачей `onPageChange` пропом), но собственное обоснование своими словами ещё не сформулировано. Justification still owed.
 - **Concepts explained:** Различие между сетевой ошибкой и HTTP `404` в `fetch()`, однонаправленный поток данных (изменение URL → реакция `useEffect`), сохранение остальных query-параметров через копирование `URLSearchParams`.
 - **TODO:** Реализовать загрузку деталей персонажа и сохранение URL при закрытии в `CharacterDetailsPage`; позже отрефакторить длинные функции (`max-lines-per-function`) и отформатировать файлы (`pnpm format:fix`).
+
+## 2026-12-18 — Character details view
+
+- **Did:** В `characterApi.ts` и `character.ts` добавлены `CharacterDetails` и `fetchCharacterById(id)` (с обработкой `404` как `'Character not found'`); в `CharacterDetailsPage` реализованы загрузка по `id`, индикатор загрузки, ошибка, карточка персонажа и ссылка `Close details` с сохранением `page` и `search`.
+- **Options considered:** Вынести разметку карточки в отдельный презентационный компонент `CharacterDetailsCard` или оставить её внутри `CharacterDetailsPage`. Критерии: переиспользование, лимит длины функции (`max-lines-per-function`), тестируемость и минимальное количество файлов на этапе реализации базового функционала.
+- **Decision & justification:** Выбрано оставить разметку карточки внутри `CharacterDetailsPage` вместе со стейтами и `useEffect`, чтобы не плодить лишние файлы сейчас и заняться декомпозицией и оптимизацией отдельным шагом позже.
+- **Concepts explained:** Перезапуск `useEffect` при смене параметра маршрута `[id]` без размонтирования компонента, защита от гонки запросов (`ignore` в cleanup), порядок `trim()` до `encodeURIComponent`, сохранение query-параметров при закрытии через `URLSearchParams`.
+- **TODO:** Дооформить `AboutPage` и базовый CSS (master-detail раскладка рядом со списком), затем выбрать стратегию тестирования и написать Unit (Vitest + RTL) и E2E (Playwright) тесты.
+
+## 2026-12-18 — Extract catalog URL helpers
+
+- **Did:** Чистая работа с query-параметрами (`buildCatalogQuery`, `parseCatalogParams`, `createSearchSubmitParams`, `createPageChangeParams` и тип `CatalogParams`) вынесена в `src/utils/catalogQuery.ts` и подключена в `CharactersLayout`, `CharacterList` и `CharacterDetailsPage`.
+- **Options considered:** Вынести работу с URL в custom hook `useCatalogSearchParams`, в чистые TS-утилиты (`catalogQuery.ts`) или дробить JSX-блоки `CharactersLayout`. Критерии: отсутствие зависимости от React/роутера у чистых преобразований, простота unit-тестирования, устранение дублирования и сокращение `CharactersLayout`.
+- **Decision & justification:** Выбраны чистые TS-функции в `src/utils/catalogQuery.ts`, чтобы двигаться от простого к сложному и начать декомпозицию именно с чистых вычислений без React.
+- **Concepts explained:** Разница между React-компонентом, custom hook и чистой функцией; неизменяемость входных аргументов (`new URLSearchParams` вместо мутации `searchParams`).
+- **TODO:** Отформатировать изменённые файлы (`pnpm format:fix`), дооформить `AboutPage` и базовый CSS (master-detail раскладка), затем перейти к Unit и E2E тестам.
