@@ -47,3 +47,11 @@
 - **Decision & justification:** Draft хранится внутри `SearchSubmit`, потому что это состояние самой формы; layout отвечает за `page` и `search` в URL и не синхронизирует локальный state через `useEffect`.
 - **Concepts explained:** Controlled input, callback prop для передачи submitted value вверх, `key` как способ пересоздать компонент при изменении внешнего значения.
 - **TODO:** Добавить отдельный сервис API и типы ответа для списка персонажей; сначала проверить контракт Rick & Morty API.
+
+## 2026-12-18 — Character list fetching and page boundary
+
+- **Did:** Реализован сервис `fetchCharacters` и типы `Character` / `CharacterPage`; в `CharactersPage` добавлена загрузка списка с состояниями `isLoading` / `error` / пустого результата, а рендер списка вынесен в `CharacterList` с сохранением query-параметров в `<Link>`.
+- **Options considered:** Отрисовывать `isLoading` / `error` и будущую пагинацию в `CharactersPage` на одном уровне с `CharacterList`, либо передавать состояния загрузки/ошибки внутрь `CharacterList`. Критерии: единая ответственность `CharacterList`, будущая видимость пагинации только после загрузки данных, отсутствие дублирования проверок и простота unit-тестов.
+- **Decision & justification:** Состояния загрузки/ошибки и будущая пагинация размещаются в `CharactersPage` на одном уровне с `CharacterList`, потому что при декомпозиции каждый дочерний компонент отвечает только за свою часть (список принимает массив `characters` через пропсы, а пагинация — соседний компонент такого же уровня), получая данные от родителя.
+- **Concepts explained:** Разделение ответственности между страницей-контейнером и презентационным списком, чтение query-параметров через `useSearchParams` vs передача через пропсы, безопасная сборка query string через `URLSearchParams`.
+- **TODO:** Заменить ручную склейку query string в `CharacterList` на `URLSearchParams`, выровнять форматирование (`pnpm format:fix`), сделать коммит и перейти к пагинации и загрузке деталей персонажа.

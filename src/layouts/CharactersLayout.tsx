@@ -45,7 +45,7 @@ export default function CharactersLayout() {
 
       <SearchSubmit key={search} initialSearch={search} onSearch={handleSearchSubmit} />
 
-      <CharactersPage />
+      <CharactersPage page={page} search={search} />
 
       <Outlet />
     </div>
