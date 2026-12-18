@@ -55,3 +55,11 @@
 - **Decision & justification:** Состояния загрузки/ошибки и будущая пагинация размещаются в `CharactersPage` на одном уровне с `CharacterList`, потому что при декомпозиции каждый дочерний компонент отвечает только за свою часть (список принимает массив `characters` через пропсы, а пагинация — соседний компонент такого же уровня), получая данные от родителя.
 - **Concepts explained:** Разделение ответственности между страницей-контейнером и презентационным списком, чтение query-параметров через `useSearchParams` vs передача через пропсы, безопасная сборка query string через `URLSearchParams`.
 - **TODO:** Заменить ручную склейку query string в `CharacterList` на `URLSearchParams`, выровнять форматирование (`pnpm format:fix`), сделать коммит и перейти к пагинации и загрузке деталей персонажа.
+
+## 2026-12-18 — URL-driven pagination
+
+- **Did:** В `characterApi.ts` добавлена обработка статуса `404` как пустого результата поиска; в `CharactersPage` сохраняется `totalPages` и рендерится компонент `Pagination`; в `CharactersLayout` добавлен `handlePageChange`, обновляющий `?page=...` через `setSearchParams` с сохранением `search`.
+- **Options considered:** Изменять URL в `CharactersLayout` и передавать `onPageChange` пропом вниз в `CharactersPage` → `Pagination`, либо вызывать `useSearchParams` напрямую внутри `CharactersPage`. Критерии: единая точка изменения URL-параметров в приложении, компактность пропсов и разделение ответственности между layout и страницей.
+- **Decision & justification:** Declined by student — выбран Вариант 1 (вынос `handlePageChange` в `CharactersLayout` с передачей `onPageChange` пропом), но собственное обоснование своими словами ещё не сформулировано. Justification still owed.
+- **Concepts explained:** Различие между сетевой ошибкой и HTTP `404` в `fetch()`, однонаправленный поток данных (изменение URL → реакция `useEffect`), сохранение остальных query-параметров через копирование `URLSearchParams`.
+- **TODO:** Реализовать загрузку деталей персонажа и сохранение URL при закрытии в `CharacterDetailsPage`; позже отрефакторить длинные функции (`max-lines-per-function`) и отформатировать файлы (`pnpm format:fix`).

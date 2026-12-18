@@ -25,6 +25,12 @@ export default function CharactersLayout() {
     setSearchParams(nextParams);
   }
 
+  function handlePageChange(newPage: number) {
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set('page', String(newPage));
+    setSearchParams(nextParams);
+  }
+
   useEffect(() => {
     if (searchParams.get('page') === String(page)) return;
 
@@ -45,7 +51,7 @@ export default function CharactersLayout() {
 
       <SearchSubmit key={search} initialSearch={search} onSearch={handleSearchSubmit} />
 
-      <CharactersPage page={page} search={search} />
+      <CharactersPage page={page} search={search} onPageChange={handlePageChange} />
 
       <Outlet />
     </div>

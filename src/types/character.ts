@@ -19,6 +19,7 @@ export interface CharacterPage {
 export interface CharactersPageProps {
   page: number;
   search: string;
+  onPageChange: (newPage: number) => void;
 }
 
 export interface CharacterListProps {

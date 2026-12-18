@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react';
 import type { Character, CharactersPageProps } from '../types/character';
 import { fetchCharacters } from '../services/characterApi';
 import { CharacterList } from '../components/CharacterList';
+import Pagination from '../components/Pagination';
 
-export default function CharactersPage({ page, search }: CharactersPageProps) {
+export default function CharactersPage({ page, search, onPageChange }: CharactersPageProps) {
   const [characters, setCharacters] = useState<Character[]>([]);
+  const [totalPages, setTotalPages] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -20,10 +22,13 @@ export default function CharactersPage({ page, search }: CharactersPageProps) {
 
         if (!ignore) {
           setCharacters(data.results);
+          setTotalPages(data.info.pages);
         }
       } catch {
         if (!ignore) {
           setError('Не удалось загрузить персонажей');
+          setCharacters([]);
+          setTotalPages(0);
         }
       } finally {
         if (!ignore) {
@@ -45,7 +50,14 @@ export default function CharactersPage({ page, search }: CharactersPageProps) {
       {isLoading && <p>Loading...</p>}
       {error && <p>{error}</p>}
       {!isLoading && !error && characters.length === 0 && <p>No characters found</p>}
-      {!isLoading && !error && characters.length > 0 && <CharacterList characters={characters} />}
+      {!isLoading && !error && characters.length > 0 && (
+        <div>
+          <CharacterList characters={characters} />
+          {totalPages > 0 && (
+            <Pagination page={page} totalPages={totalPages} onPageChange={onPageChange} />
+          )}
+        </div>
+      )}
     </section>
   );
 }

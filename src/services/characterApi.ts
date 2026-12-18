@@ -11,6 +11,13 @@ export async function fetchCharacters(page: number, search: string): Promise<Cha
 
   const response = await fetch(`https://rickandmortyapi.com/api/character/?${params.toString()}`);
 
+  if (response.status === 404) {
+    return {
+      info: { count: 0, pages: 0, next: null, prev: null },
+      results: [],
+    };
+  }
+
   if (!response.ok) {
     throw new Error('Failed to fetch characters');
   }
