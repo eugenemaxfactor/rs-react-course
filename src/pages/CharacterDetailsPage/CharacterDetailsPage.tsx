@@ -1,8 +1,11 @@
 import { useState, useEffect } from 'react';
-import { Link, useSearchParams, useParams } from 'react-router';
-import type { CharacterDetails } from '../types/character';
-import { fetchCharacterById } from '../services/characterApi';
-import { buildCatalogQuery } from '../utils/catalogQuery';
+import { useSearchParams, useParams } from 'react-router';
+import type { CharacterDetails } from '../../types/character';
+import { fetchCharacterById } from '../../services/characterApi';
+import { buildCatalogQuery } from '../../utils/catalogQuery';
+import { ButtonLink } from '../../components/ButtonLink/ButtonLink';
+import CharacterDetailsCard from '../../components/CharacterDetailsCard/CharacterDetailsCard';
+import styles from './CharacterDetailsPage.module.css';
 
 export default function CharacterDetailsPage() {
   const { id } = useParams<{ id: string }>();
@@ -46,38 +49,23 @@ export default function CharacterDetailsPage() {
   const query = buildCatalogQuery(searchParams);
 
   return (
-    <aside>
-      <h3>Character details</h3>
-
-      {isLoading && <p>Loading...</p>}
-
-      {error && <p>{error}</p>}
-
-      {!isLoading && !error && character && (
-        <div>
-          <img src={character.image} alt={character.name} />
-          <p>
-            <b>Name:</b> {character.name}
-          </p>
-          <p>
-            <b>Status:</b> {character.status}
-          </p>
-          <p>
-            <b>Species:</b> {character.species}
-          </p>
-          <p>
-            <b>Origin:</b> {character.origin.name}
-          </p>
-          <p>
-            <b>Location:</b> {character.location.name}
-          </p>
-          <p>
-            <b>Episode:</b> {character.episode.length}
-          </p>
+    <aside className={styles.card}>
+      <div className={styles.header}>
+        <ButtonLink to={`/characters?${query}`}>← Back</ButtonLink>
+        <div className={styles.headingBlock}>
+          <h3 className={styles.title}>Characters Details</h3>
         </div>
+      </div>
+
+      {isLoading && <p className={styles.message}>Loading character...</p>}
+
+      {error && (
+        <p className={styles.error} role="alert">
+          {error}
+        </p>
       )}
 
-      <Link to={`/characters?${query}`}>Close details</Link>
+      {!isLoading && !error && character && <CharacterDetailsCard character={character} />}
     </aside>
   );
 }

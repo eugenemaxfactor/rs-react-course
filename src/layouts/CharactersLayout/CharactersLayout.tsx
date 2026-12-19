@@ -1,12 +1,13 @@
 import { Outlet, useSearchParams } from 'react-router';
 import { useEffect } from 'react';
-import CharactersPage from '../pages/CharactersPage';
-import { SearchSubmit } from '../components/SearchSubmit';
+import CharactersPage from '../../pages/CharactersPage/CharactersPage';
+import { SearchSubmit } from '../../components/SearchSubmit/SearchSubmit';
 import {
   parseCatalogParams,
   createSearchSubmitParams,
   createPageChangeParams,
-} from '../utils/catalogQuery';
+} from '../../utils/catalogQuery';
+import styles from './CharactersLayout.module.css';
 
 export default function CharactersLayout() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -33,8 +34,8 @@ export default function CharactersLayout() {
   }, [page, searchParams, setSearchParams]);
 
   return (
-    <div>
-      <div>
+    <div className={styles.layout}>
+      <div className={styles.statusBar}>
         <p>Current page: {page}</p>
         <p>Current search: {search || 'none'}</p>
       </div>
@@ -43,9 +44,11 @@ export default function CharactersLayout() {
 
       <SearchSubmit key={search} initialSearch={search} onSearch={handleSearchSubmit} />
 
-      <CharactersPage page={page} search={search} onPageChange={handlePageChange} />
+      <div className={styles.catalogContent}>
+        <CharactersPage page={page} search={search} onPageChange={handlePageChange} />
 
-      <Outlet />
+        <Outlet />
+      </div>
     </div>
   );
 }

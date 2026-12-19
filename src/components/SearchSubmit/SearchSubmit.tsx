@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { MyButton } from './MyButton';
-import { MyInput } from './MyInput';
+import { MyButton } from '../MyButton/MyButton';
+import { MyInput } from '../MyInput/MyInput';
+import styles from './SearchSubmit.module.css';
 
 interface SearchSubmitProps {
   onSearch: (value: string) => void;
@@ -20,12 +21,16 @@ export function SearchSubmit({ onSearch, initialSearch }: SearchSubmitProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <label htmlFor="character-search">Search characters</label>
+    <form className={styles.form} onSubmit={handleSubmit}>
+      <label className={styles.label} htmlFor="character-search">
+        Search characters
+      </label>
 
-      <MyInput id="character-search" type="search" value={draftSearch} onChange={onChange} />
+      <div className={styles.controls}>
+        <MyInput id="character-search" type="search" value={draftSearch} onChange={onChange} />
 
-      <MyButton type="submit" title="Search" />
+        <MyButton type="submit" title="Search" variant="primary" />
+      </div>
     </form>
   );
 }

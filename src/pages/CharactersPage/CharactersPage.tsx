@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import type { Character, CharactersPageProps } from '../types/character';
-import { fetchCharacters } from '../services/characterApi';
-import { CharacterList } from '../components/CharacterList';
-import Pagination from '../components/Pagination';
+import type { Character, CharactersPageProps } from '../../types/character';
+import { fetchCharacters } from '../../services/characterApi';
+import { CharacterList } from '../../components/CharacterList/CharacterList';
+import Pagination from '../../components/Pagination/Pagination';
 
 export default function CharactersPage({ page, search, onPageChange }: CharactersPageProps) {
   const [characters, setCharacters] = useState<Character[]>([]);
@@ -26,7 +26,7 @@ export default function CharactersPage({ page, search, onPageChange }: Character
         }
       } catch {
         if (!ignore) {
-          setError('Не удалось загрузить персонажей');
+          setError('Failed to load characters');
           setCharacters([]);
           setTotalPages(0);
         }

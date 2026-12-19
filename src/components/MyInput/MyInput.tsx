@@ -1,3 +1,5 @@
+import styles from './MyInput.module.css';
+
 interface MyInputProps {
   id: string;
   type: string;
@@ -6,5 +8,5 @@ interface MyInputProps {
 }
 
 export function MyInput({ id, type, value, onChange }: MyInputProps) {
-  return <input id={id} type={type} value={value} onChange={onChange} />;
+  return <input className={styles.input} id={id} type={type} value={value} onChange={onChange} />;
 }

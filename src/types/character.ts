@@ -7,6 +7,8 @@ export interface Character {
 }
 
 export interface CharacterDetails extends Character {
+  type: string;
+  gender: string;
   origin: {
     name: string;
   };
@@ -34,6 +36,10 @@ export interface CharactersPageProps {
 
 export interface CharacterListProps {
   characters: Character[];
+}
+
+export interface CharacterDetailsCardProps {
+  character: CharacterDetails;
 }
 
 export type CatalogParams = {

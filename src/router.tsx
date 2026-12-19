@@ -1,9 +1,9 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
-import RootLayout from './layouts/RootLayout';
-import AboutPage from './pages/AboutPage';
-import NotFoundPage from './pages/NotFoundPage';
-import CharactersLayout from './layouts/CharactersLayout';
-import CharacterDetailsPage from './pages/CharacterDetailsPage';
+import RootLayout from './layouts/RootLayout/RootLayout';
+import AboutPage from './pages/AboutPage/AboutPage';
+import NotFoundPage from './pages/NotFoundPage/NotFoundPage';
+import CharactersLayout from './layouts/CharactersLayout/CharactersLayout';
+import CharacterDetailsPage from './pages/CharacterDetailsPage/CharacterDetailsPage';
 
 export default function AppRouter() {
   return (
