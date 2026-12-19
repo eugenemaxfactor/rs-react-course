@@ -104,3 +104,11 @@
 - **Input focus:** При фокусировке поля поиска подсвечивается только граница акцентным цветом; толстый `box-shadow` и смена фона не применяются.
 
 > **2026-12-19 — Note:** `CHANGELOG.md` was edited directly by the student (not through the AI-maintained record).
+
+## 2026-12-19 — Custom data-fetching hooks
+
+- **Did:** Вынесена логика загрузки данных из `CharactersPage` в `src/hooks/useCharacters.ts` и из `CharacterDetailsPage` в `src/hooks/useCharacterDetails.ts` (добавлены типы `UseCharactersResult` и `UseCharacterDetailsResult` в `src/types/character.ts`).
+- **Options considered:** Два специализированных хука (`useCharacters(page, search)` и `useCharacterDetails(id)`) или один общий generic-хук `useAsyncData<T>`. Критерии: сложность типов и зависимостей `useEffect` (`useCallback` / `exhaustive-deps`), различия в обработке ошибок и проверке `!id`, разная форма возвращаемых данных и масштаб приложения (всего 2 запроса).
+- **Decision & justification:** Выбраны два отдельных кастомных хука, потому что они проще и прозрачнее читаются с разной обработкой ошибок, проверкой `id` и чётко отделяют слой загрузки данных от UI-компонентов.
+- **Concepts explained:** Разница между React-компонентом (UI), custom hook (управление состоянием/эффектами) и Data Access Layer (`characterApi.ts`); жизненный цикл рендера и перерисовки при обновлении `useState` внутри хука.
+- **TODO:** Выбрать стратегию тестирования и написать Unit-тесты (Vitest + RTL) и E2E-тесты (Playwright).

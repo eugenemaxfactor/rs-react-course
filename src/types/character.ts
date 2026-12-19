@@ -46,3 +46,16 @@ export type CatalogParams = {
   search: string;
   page: number;
 };
+
+export type UseCharactersResult = {
+  characters: Character[];
+  isLoading: boolean;
+  error: string | null;
+  totalPages: number;
+};
+
+export type UseCharacterDetailsResult = {
+  character: CharacterDetails | null;
+  isLoading: boolean;
+  error: string | null;
+};
