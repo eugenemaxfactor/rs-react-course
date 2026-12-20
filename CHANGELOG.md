@@ -132,3 +132,10 @@
 - **Options considered:** Один общий коммит или несколько тематических коммитов; GitHub Pages, Netlify или Vercel. Критерии: отслеживаемость истории, независимость изменений и удобство публикации в рамках GitHub-репозитория.
 - **Decision & justification:** Выбраны несколько коммитов, потому что так проще отслеживать изменения по смыслу. Выбран GitHub Pages, потому что код и hosting будут находиться в одном сервисе.
 - **TODO:** Проверить production build, создать тематические коммиты, отправить рабочую ветку и проверить deployment workflow.
+
+## 2026-12-20 — GitHub Pages subpath routing
+
+- **Did:** Для GitHub Pages добавлен `basename={import.meta.env.BASE_URL}` в `BrowserRouter`; deployment workflow теперь копирует `dist/index.html` в `dist/404.html` для SPA fallback.
+- **Options considered:** Сохранить `BrowserRouter` с красивыми path-URL и настроить basename/fallback либо перейти на `HashRouter` с URL вида `/#/characters`. Критерии: читаемость URL, сохранение текущей схемы маршрутов и корректная перезагрузка вложенных страниц на GitHub Pages.
+- **Decision & justification:** Выбран `BrowserRouter` с `basename`, потому что нужно сохранить красивые URL без `#`; `404.html` нужен, чтобы GitHub Pages передал прямой вложенный URL обратно в React-приложение.
+- **Concepts explained:** `basename` добавляет deployment prefix к ссылкам и снимается перед сопоставлением маршрутов; SPA fallback возвращает `index.html` для неизвестного серверного пути.

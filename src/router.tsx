@@ -7,7 +7,7 @@ import CharacterDetailsPage from './pages/CharacterDetailsPage/CharacterDetailsP
 
 export default function AppRouter() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route path="/" element={<RootLayout />}>
           <Route index element={<Navigate to="/characters" replace />} />
