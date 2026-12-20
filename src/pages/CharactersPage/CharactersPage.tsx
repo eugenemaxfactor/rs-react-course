@@ -8,7 +8,6 @@ export default function CharactersPage({ page, search, onPageChange }: Character
 
   return (
     <section>
-      <h3>Character list</h3>
       {isLoading && <p>Loading...</p>}
       {error && <p>{error}</p>}
       {!isLoading && !error && characters.length === 0 && <p>No characters found</p>}
