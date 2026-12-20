@@ -1,8 +1,9 @@
+/* Общие стили кнопок и ссылок-кнопок для MyButton и ButtonLink */
 .button {
   display: inline-flex;
-  min-height: 2.5rem;
   align-items: center;
   justify-content: center;
+  min-height: 2.5rem;
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-md);
   font-weight: var(--font-semibold);
@@ -26,18 +27,22 @@
   color: var(--color-text);
 }
 
-.button:hover {
+.button:hover:not(:disabled) {
   text-decoration: none;
   transform: translateY(-1px);
 }
 
-.primary:hover {
+.button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.primary:hover:not(:disabled) {
   border-color: var(--color-accent-hover);
   background-color: var(--color-accent-hover);
   color: var(--color-accent-contrast);
 }
 
-.secondary:hover {
+.secondary:hover:not(:disabled) {
   border-color: var(--color-accent);
   background-color: var(--color-accent-soft);
   color: var(--color-text);

@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import styles from './ButtonLink.module.css';
+import styles from '../../styles/button.module.css';
 
 interface ButtonLinkProps {
   to: string;

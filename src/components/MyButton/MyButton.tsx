@@ -1,4 +1,4 @@
-import styles from './MyButton.module.css';
+import styles from '../../styles/button.module.css';
 
 interface MyButtonProps {
   type?: 'button' | 'submit' | 'reset';
