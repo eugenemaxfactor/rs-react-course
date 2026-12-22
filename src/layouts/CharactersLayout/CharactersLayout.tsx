@@ -15,12 +15,13 @@ export default function CharactersLayout() {
   // Извлекает из URL текущий поиск и валидный номер страницы
   const { search, page } = parseCatalogParams(searchParams);
 
+  // Готовит обновлённые параметры URL (новый search + сброс page на 1) и записывает их в адресную строку
   function handleSearchSubmit(searchValue: string) {
-    // Готовит обновлённые параметры URL (новый search + сброс page на 1) и записывает их в адресную строку
     const nextParams = createSearchSubmitParams(searchParams, searchValue);
     setSearchParams(nextParams);
   }
 
+  // Переходим на другую страницу. Изменяем page
   function handlePageChange(newPage: number) {
     const nextParams = createPageChangeParams(searchParams, newPage);
     setSearchParams(nextParams);
