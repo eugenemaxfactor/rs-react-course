@@ -1,0 +1,50 @@
+/* Раскладка страницы каталога (master-detail: список слева, детали справа) */
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.statusBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.statusBar p {
+  margin: 0;
+}
+
+.catalogContent {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-6);
+  margin-top: var(--space-2);
+}
+
+.catalogContent > section {
+  flex: 1;
+  min-width: 0;
+}
+
+.catalogContent > aside {
+  width: var(--details-panel-width);
+  flex-shrink: 0;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 768px) {
+  .catalogContent {
+    flex-direction: column;
+  }
+
+  .catalogContent > aside {
+    width: 100%;
+  }
+}
