@@ -39,3 +39,19 @@
 - **Decision & justification:** Chose DummyJSON because its response object and product fields match the types already defined in the project.
 - **Concepts explained:** The service checks `response.ok`, parses the response as `ProductsResponse`, and returns `data.products` to satisfy `Promise<Product[]>`.
 - **TODO:** Add the service to the application/store and cover success and HTTP-error paths with tests.
+
+## 2026-12-23 — Store Architecture and Derived State
+
+- **Did:** Chose a single Zustand store and defined cart quantity and total price as derived values calculated from the product catalog and cart items.
+- **Options considered:** A single store or multiple stores; storing cart totals versus calculating them from catalog data and cart items. Criteria: understandability, centralization of application state and actions, duplication, and consistency with current product prices. Reading: `docs/state-management.md` → Zustand guide and Questions to weigh.
+- **Decision & justification:** Use a single Zustand store because keeping application state and related actions together is easier to understand at the current learning stage. Calculate cart quantity and total price from the product catalog and cart items to avoid duplicated data and reduce inconsistencies.
+- **Concepts explained:** Derived state is computed when needed rather than stored as a second source of truth.
+- **TODO:** Define the store fields, actions, and selectors, then implement the store incrementally.
+
+## 2026-12-23 — Initial Zustand Store Scaffold
+
+- **Did:** Added a single Zustand store with product catalog state, cart state, loading/error state, and an asynchronous `loadProducts` action.
+- **Options considered:** Introduce the store incrementally or implement the complete cart behavior in one step. Criteria: preserve a small reviewable increment and keep the current store responsibilities visible before adding cart mutations and selectors. Reading: `docs/state-management.md` → Zustand guide.
+- **Decision & justification:** Saved the current store scaffold as an intermediate step so the existing product-loading integration is preserved while cart actions and derived selectors remain a separate follow-up increment.
+- **Concepts explained:** Zustand actions update state through `set`; asynchronous loading uses loading, success, error, and finally transitions.
+- **TODO:** Add cart actions and selectors for derived quantity and total price; add tests for the store.
