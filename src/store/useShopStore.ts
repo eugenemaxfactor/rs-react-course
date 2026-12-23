@@ -11,6 +11,7 @@ interface ShopState {
 
   loadProducts: () => Promise<void>;
   addItem: (productId: number) => void;
+  removeItem: (productId: number) => void;
 }
 
 export const useShopStore = create<ShopState>()((set) => ({
@@ -52,6 +53,16 @@ export const useShopStore = create<ShopState>()((set) => ({
 
       return {
         cart: [...state.cart, { productId, quantity: 1 }],
+      };
+    });
+  },
+
+  removeItem: (productId) => {
+    set((state) => {
+      const updatedCart = state.cart.filter((item) => item.productId !== productId);
+
+      return {
+        cart: updatedCart,
       };
     });
   },

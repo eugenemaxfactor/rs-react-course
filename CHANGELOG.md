@@ -63,3 +63,11 @@
 - **Decision & justification:** `addItem` increases the quantity when the product is already in the cart; otherwise it adds the product with quantity `1`, preserving the chosen lightweight cart model.
 - **Concepts explained:** The cart update returns new arrays and item objects through Zustand's `set` callback instead of mutating the existing state directly.
 - **TODO:** Add remove/update-quantity actions, derived selectors, and store tests.
+
+## 2026-12-23 — Remove Item Store Action
+
+- **Did:** Added the `removeItem` method to the Zustand store.
+- **Options considered:** Remove the matching item with `filter` or mutate the existing cart array; criteria: remove the complete cart item, preserve immutability, and keep the cart state free of removed products.
+- **Decision & justification:** `removeItem` returns a new cart containing every item except the selected product, so removing the last item also leaves a valid empty cart.
+- **Concepts explained:** `filter` creates a new array and avoids direct mutation of Zustand state.
+- **TODO:** Add quantity update and derived selectors, then test cart actions.
