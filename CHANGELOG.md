@@ -79,3 +79,11 @@
 - **Decision & justification:** `changeQuantity` accepts only non-negative integers; quantity `0` removes the item, while a positive quantity replaces the existing quantity without mutating the cart.
 - **Concepts explained:** Input validation protects the store invariant that cart quantities are whole numbers and that zero-quantity items are absent.
 - **TODO:** Add derived quantity/total selectors and tests for cart actions.
+
+## 2026-12-23 — Store Selectors
+
+- **Did:** Exported `ShopState` and added selectors for products, cart items, total cart quantity, and cart total price.
+- **Options considered:** Store derived values directly or calculate them with selectors; calculate totals from copied product data or look up products by ID in the catalog. Criteria: avoid duplicated state, preserve current product prices, and keep component subscriptions focused.
+- **Decision & justification:** Calculate cart quantity and total price in selectors from `cart` and `products`, returning `null` for a total when a cart product is missing from the catalog.
+- **Concepts explained:** Selectors read state without mutating it and provide derived values to consumers without adding a second source of truth.
+- **TODO:** Add unit tests for selectors and cart actions; connect selectors to components when the UI integration begins.

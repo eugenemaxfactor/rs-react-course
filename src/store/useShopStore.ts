@@ -3,7 +3,7 @@ import type { Product } from '../types/product';
 import type { CartItem } from '../types/cart';
 import { fetchProducts } from '../services/productApi';
 
-interface ShopState {
+export interface ShopState {
   products: Product[];
   cart: CartItem[];
   isLoading: boolean;
