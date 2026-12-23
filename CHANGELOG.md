@@ -1,1 +1,41 @@
 # Decision log — Mini-shop (Task 3)
+
+## 2026-12-23 — State Management Library
+
+- **Did:** Selected Zustand as the global state-management library.
+- **Options considered:** Redux Toolkit or Zustand; compared structure and boilerplate, selective subscriptions, immutability, persistence/tooling, and testing/reset patterns. Reading: `docs/state-management.md` → Theory and Questions to weigh.
+- **Decision & justification:** Chose Zustand because I already have experience with React's local state management and want to gradually move from simpler concepts to more complex ones. Zustand appears easier for me to understand at my current learning stage, allowing me to focus on understanding global state management before exploring more complex architectural patterns.
+- **Concepts explained:** The state-library choice also pairs with the query-library path in Task 4: Redux Toolkit with RTK Query, or Zustand with TanStack Query.
+- **TODO:** Decide the store shape and selectors before implementing the store.
+
+## 2026-12-23 — Data Source and Cart Structure
+
+- **Did:** Chose FakeStore API for the product catalog and defined cart items as product ID plus quantity.
+- **Options considered:** FakeStore API or local product data; cart items containing only an ID and quantity or copied product objects. Criteria: practice with remote data, response handling, duplication, data size, and lookup needs. Reading: `docs/TASK.md` and `docs/state-management.md` → store shape guidance.
+- **Decision & justification:** Chose FakeStore API to practice fetching from an external server, handling API responses, and integrating remote data into React. Chose `{ productId, quantity }` cart items to keep the cart lightweight and avoid duplicating product information; product details can be looked up from the catalog.
+- **Concepts explained:** Product data and cart state have different responsibilities; cart totals and item counts can be derived from them rather than duplicated in state.
+- **TODO:** Decide the exact derived selectors and whether product loading/error state belongs in the store before implementing it.
+
+## 2026-12-23 — Domain Types and Zustand Dependency
+
+- **Did:** Added the Zustand dependency and created `src/types/product.ts` and `src/types/cart.ts` with explicit product, products-response, and cart-item types.
+- **Options considered:** Keep the domain types in feature files or centralize them in a `src/types` directory; use explicit TypeScript interfaces rather than untyped data. Criteria: reuse across API, store, components, and tests; no duplicated domain definitions. Reading: `docs/TASK.md` → TypeScript and store requirements.
+- **Decision & justification:** Chose a shared `src/types` directory and explicit interfaces so the product and cart entities have one reusable type definition across the application.
+- **Concepts explained:** `CartItem` stores only `productId` and `quantity`, while product details remain separate catalog data.
+- **TODO:** The current `Product`/`ProductsResponse` fields resemble DummyJSON rather than FakeStore API. Confirm the actual API before implementing the fetch layer or changing these types.
+
+## 2026-12-23 — Product Fetch Service
+
+- **Did:** Added an asynchronous `fetchProducts` service that requests a product collection and parses the JSON response as `ProductsResponse`.
+- **Options considered:** Return the parsed response object or return its nested `products` array; keep the previously chosen FakeStore API or use the currently coded DummyJSON endpoint. Criteria: match the function's declared return type, match the real API response shape, and keep the data source consistent with the domain types.
+- **Decision & justification:** The implementation currently parses the response object, but the return shape and final API choice remain unresolved. No final decision was recorded because the build exposed a mismatch.
+- **Concepts explained:** `response.json()` returns the full response body; parsing it does not automatically return the nested product array. A function declared as `Promise<Product[]>` must explicitly return an array.
+- **TODO:** Choose the actual API and return the corresponding product array; then verify with `pnpm build`.
+
+## 2026-12-23 — Product API Confirmed
+
+- **Did:** Replaced the product source decision from FakeStore API with DummyJSON and completed `fetchProducts` so it returns the nested `products` array.
+- **Options considered:** FakeStore API or DummyJSON; criteria: response shape compatibility with the existing `Product` and `ProductsResponse` types, and the learning goal of practicing external API integration.
+- **Decision & justification:** Chose DummyJSON because its response object and product fields match the types already defined in the project.
+- **Concepts explained:** The service checks `response.ok`, parses the response as `ProductsResponse`, and returns `data.products` to satisfy `Promise<Product[]>`.
+- **TODO:** Add the service to the application/store and cover success and HTTP-error paths with tests.
