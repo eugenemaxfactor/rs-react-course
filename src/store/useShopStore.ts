@@ -10,6 +10,7 @@ interface ShopState {
   error: string | null;
 
   loadProducts: () => Promise<void>;
+  addItem: (productId: number) => void;
 }
 
 export const useShopStore = create<ShopState>()((set) => ({
@@ -35,5 +36,23 @@ export const useShopStore = create<ShopState>()((set) => ({
     } finally {
       set({ isLoading: false });
     }
+  },
+
+  addItem: (productId) => {
+    set((state) => {
+      const existingItem = state.cart.find((item) => item.productId === productId);
+
+      if (existingItem) {
+        return {
+          cart: state.cart.map((item) =>
+            item.productId === productId ? { ...item, quantity: item.quantity + 1 } : item,
+          ),
+        };
+      }
+
+      return {
+        cart: [...state.cart, { productId, quantity: 1 }],
+      };
+    });
   },
 }));

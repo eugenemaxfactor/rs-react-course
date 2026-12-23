@@ -55,3 +55,11 @@
 - **Decision & justification:** Saved the current store scaffold as an intermediate step so the existing product-loading integration is preserved while cart actions and derived selectors remain a separate follow-up increment.
 - **Concepts explained:** Zustand actions update state through `set`; asynchronous loading uses loading, success, error, and finally transitions.
 - **TODO:** Add cart actions and selectors for derived quantity and total price; add tests for the store.
+
+## 2026-12-23 — Add Item Store Action
+
+- **Did:** Added the `addItem` method to the Zustand store.
+- **Options considered:** Increase an existing cart item's quantity or append a new cart item; criteria: preserve the `{ productId, quantity }` shape and avoid duplicate cart entries.
+- **Decision & justification:** `addItem` increases the quantity when the product is already in the cart; otherwise it adds the product with quantity `1`, preserving the chosen lightweight cart model.
+- **Concepts explained:** The cart update returns new arrays and item objects through Zustand's `set` callback instead of mutating the existing state directly.
+- **TODO:** Add remove/update-quantity actions, derived selectors, and store tests.
