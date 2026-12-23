@@ -71,3 +71,11 @@
 - **Decision & justification:** `removeItem` returns a new cart containing every item except the selected product, so removing the last item also leaves a valid empty cart.
 - **Concepts explained:** `filter` creates a new array and avoids direct mutation of Zustand state.
 - **TODO:** Add quantity update and derived selectors, then test cart actions.
+
+## 2026-12-23 — Change Cart Quantity Action
+
+- **Did:** Added the `changeQuantity` method to the Zustand store.
+- **Options considered:** Accept any numeric quantity or validate non-negative integers; keep a zero-quantity item or remove it from the cart. Criteria: preserve valid cart state and avoid items that cannot represent a purchasable quantity.
+- **Decision & justification:** `changeQuantity` accepts only non-negative integers; quantity `0` removes the item, while a positive quantity replaces the existing quantity without mutating the cart.
+- **Concepts explained:** Input validation protects the store invariant that cart quantities are whole numbers and that zero-quantity items are absent.
+- **TODO:** Add derived quantity/total selectors and tests for cart actions.

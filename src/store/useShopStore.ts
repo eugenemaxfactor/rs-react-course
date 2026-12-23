@@ -12,6 +12,7 @@ interface ShopState {
   loadProducts: () => Promise<void>;
   addItem: (productId: number) => void;
   removeItem: (productId: number) => void;
+  changeQuantity: (productId: number, quantity: number) => void;
 }
 
 export const useShopStore = create<ShopState>()((set) => ({
@@ -63,6 +64,26 @@ export const useShopStore = create<ShopState>()((set) => ({
 
       return {
         cart: updatedCart,
+      };
+    });
+  },
+
+  changeQuantity: (productId, quantity) => {
+    if (!Number.isInteger(quantity) || quantity < 0) {
+      return;
+    }
+
+    set((state) => {
+      if (quantity === 0) {
+        return {
+          cart: state.cart.filter((item) => item.productId !== productId),
+        };
+      }
+
+      return {
+        cart: state.cart.map((item) =>
+          item.productId === productId ? { ...item, quantity } : item,
+        ),
       };
     });
   },
