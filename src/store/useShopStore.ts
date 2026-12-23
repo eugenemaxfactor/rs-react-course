@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import type { Product } from '../types/product';
 import type { CartItem } from '../types/cart';
 import { fetchProducts } from '../services/productApi';
+import { addCartItem, removeCartItem, updateCartQuantity } from '../utils/cartUtils';
 
 export interface ShopState {
   products: Product[];
@@ -41,31 +42,15 @@ export const useShopStore = create<ShopState>()((set) => ({
   },
 
   addItem: (productId) => {
-    set((state) => {
-      const existingItem = state.cart.find((item) => item.productId === productId);
-
-      if (existingItem) {
-        return {
-          cart: state.cart.map((item) =>
-            item.productId === productId ? { ...item, quantity: item.quantity + 1 } : item,
-          ),
-        };
-      }
-
-      return {
-        cart: [...state.cart, { productId, quantity: 1 }],
-      };
-    });
+    set((state) => ({
+      cart: addCartItem(state.cart, productId),
+    }));
   },
 
   removeItem: (productId) => {
-    set((state) => {
-      const updatedCart = state.cart.filter((item) => item.productId !== productId);
-
-      return {
-        cart: updatedCart,
-      };
-    });
+    set((state) => ({
+      cart: removeCartItem(state.cart, productId),
+    }));
   },
 
   changeQuantity: (productId, quantity) => {
@@ -73,18 +58,8 @@ export const useShopStore = create<ShopState>()((set) => ({
       return;
     }
 
-    set((state) => {
-      if (quantity === 0) {
-        return {
-          cart: state.cart.filter((item) => item.productId !== productId),
-        };
-      }
-
-      return {
-        cart: state.cart.map((item) =>
-          item.productId === productId ? { ...item, quantity } : item,
-        ),
-      };
-    });
+    set((state) => ({
+      cart: updateCartQuantity(state.cart, productId, quantity),
+    }));
   },
 }));

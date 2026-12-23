@@ -87,3 +87,11 @@
 - **Decision & justification:** Calculate cart quantity and total price in selectors from `cart` and `products`, returning `null` for a total when a cart product is missing from the catalog.
 - **Concepts explained:** Selectors read state without mutating it and provide derived values to consumers without adding a second source of truth.
 - **TODO:** Add unit tests for selectors and cart actions; connect selectors to components when the UI integration begins.
+
+## 2026-12-23 — Cart Logic Refactoring
+
+- **Did:** Extracted cart mutations from the Zustand store into pure helper functions in `src/utils/cartUtils.ts` and kept the store responsible for state updates.
+- **Options considered:** Keep cart logic inline in the store or move reusable transformations into utility functions. Criteria: separation of responsibilities, independent testability, and keeping the store action definitions concise.
+- **Decision & justification:** Moved `addCartItem`, `removeCartItem`, and `updateCartQuantity` into pure utilities; each receives the current cart and returns a new cart without mutating the input.
+- **Concepts explained:** Pure functions make cart behavior easier to test independently from Zustand while preserving immutable updates.
+- **TODO:** Add unit tests for the extracted cart utilities and store actions.
