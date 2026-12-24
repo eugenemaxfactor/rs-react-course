@@ -1,0 +1,14 @@
+:root {
+  --background-color: #ffffff;
+  --text-color: #1f2937;
+}
+
+:root[data-theme='dark'] {
+  --background-color: #111827;
+  --text-color: #f9fafb;
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}

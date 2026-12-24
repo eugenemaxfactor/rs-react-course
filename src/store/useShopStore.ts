@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 import type { Product } from '../types/product';
 import type { CartItem } from '../types/cart';
 import { fetchProducts } from '../services/productApi';
@@ -16,50 +17,58 @@ export interface ShopState {
   changeQuantity: (productId: number, quantity: number) => void;
 }
 
-export const useShopStore = create<ShopState>()((set) => ({
-  products: [],
-  cart: [],
-  isLoading: false,
-  error: null,
-
-  loadProducts: async () => {
-    set({
-      isLoading: true,
+export const useShopStore = create<ShopState>()(
+  persist(
+    (set) => ({
+      products: [],
+      cart: [],
+      isLoading: false,
       error: null,
-    });
 
-    try {
-      const products = await fetchProducts();
+      loadProducts: async () => {
+        set({
+          isLoading: true,
+          error: null,
+        });
 
-      set({ products: products });
-    } catch (error) {
-      set({
-        error: error instanceof Error ? error.message : 'Failed to load products',
-      });
-    } finally {
-      set({ isLoading: false });
-    }
-  },
+        try {
+          const products = await fetchProducts();
 
-  addItem: (productId) => {
-    set((state) => ({
-      cart: addCartItem(state.cart, productId),
-    }));
-  },
+          set({ products });
+        } catch (error) {
+          set({
+            error: error instanceof Error ? error.message : 'Failed to load products',
+          });
+        } finally {
+          set({ isLoading: false });
+        }
+      },
 
-  removeItem: (productId) => {
-    set((state) => ({
-      cart: removeCartItem(state.cart, productId),
-    }));
-  },
+      addItem: (productId) => {
+        set((state) => ({
+          cart: addCartItem(state.cart, productId),
+        }));
+      },
 
-  changeQuantity: (productId, quantity) => {
-    if (!Number.isInteger(quantity) || quantity < 0) {
-      return;
-    }
+      removeItem: (productId) => {
+        set((state) => ({
+          cart: removeCartItem(state.cart, productId),
+        }));
+      },
 
-    set((state) => ({
-      cart: updateCartQuantity(state.cart, productId, quantity),
-    }));
-  },
-}));
+      changeQuantity: (productId, quantity) => {
+        if (!Number.isInteger(quantity) || quantity < 0) {
+          return;
+        }
+
+        set((state) => ({
+          cart: updateCartQuantity(state.cart, productId, quantity),
+        }));
+      },
+    }),
+    {
+      name: 'shop-cart-storage',
+      partialize: (state) => ({ cart: state.cart }),
+    },
+  ),
+);

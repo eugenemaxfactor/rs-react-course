@@ -1,8 +1,6 @@
 import { useEffect } from 'react';
 import { Routes, Route } from 'react-router';
-
 import { useShopStore } from './store/useShopStore';
-
 import { RootLayout } from './layouts/RootLayout';
 import { CatalogPage } from './pages/CatalogPage';
 import { CartPage } from './pages/CartPage';

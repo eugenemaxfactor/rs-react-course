@@ -159,3 +159,19 @@
 - **Decision & justification:** Moved `addCartItem`, `removeCartItem`, and `updateCartQuantity` into pure utilities; each receives the current cart and returns a new cart without mutating the input.
 - **Concepts explained:** Pure functions make cart behavior easier to test independently from Zustand while preserving immutable updates.
 - **TODO:** Add unit tests for the extracted cart utilities and store actions.
+
+## 2026-12-24 — Theme Context Implementation
+
+- **Did:** Added a `ThemeContext`/`ThemeProvider`, a `useTheme` hook, a `ThemeSwitcher`, and theme CSS variables; mounted the provider at the application root.
+- **Options considered:** Keep theme state local to the header or expose it through React Context. Criteria: access from multiple UI components, cross-cutting behavior, and keeping theme separate from cart state. Reading: `docs/context-api.md`.
+- **Decision & justification:** Implemented theme state through React Context so the header control and application-wide theme behavior use one shared source of truth. A student-written rationale is still needed for the final decision record.
+- **Concepts explained:** The provider owns theme state, the hook reads the context, and the DOM theme attribute is updated inside an effect.
+- **TODO:** Add theme context/component tests and provide the student's one-line rationale for using Context instead of the global store.
+
+## 2026-12-24 — Cart Persistence with Zustand Persist Middleware
+
+- **Did:** Chose the built-in Zustand Persist Middleware for cart persistence.
+- **Options considered:** Use Zustand's built-in `persist` middleware or implement custom `localStorage` synchronization. Criteria: integration with the existing store, automatic saving and rehydration, reduced synchronization code, and testability. Reading: `docs/state-management.md` → persistence guidance.
+- **Decision & justification:** Use Zustand Persist Middleware because it provides a built-in mechanism for saving cart data to `localStorage` and restoring it when the application starts.
+- **Concepts explained:** Persistence middleware serializes selected store state and rehydrates it from browser storage.
+- **TODO:** Configure the persisted cart slice, choose a storage key, and test save/rehydration behavior.
