@@ -6,6 +6,10 @@ export const selectCart = (state: ShopState) => state.cart;
 
 export const selectAddItem = (state: ShopState) => state.addItem;
 
+export const selectRemoveItem = (state: ShopState) => state.removeItem;
+
+export const selectChangeQuantity = (state: ShopState) => state.changeQuantity;
+
 //Функция принимает состояние Store и возвращает число.
 export const selectCartQuantity = (state: ShopState): number =>
   state.cart.reduce((total, item) => total + item.quantity, 0);

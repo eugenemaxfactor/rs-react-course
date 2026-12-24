@@ -112,6 +112,14 @@
 - **Concepts explained:** A list/container component can own data coordination while a child presentational component receives explicit typed props.
 - **TODO:** Add component tests for `CartItemCard` and later connect cart controls through explicit callbacks.
 
+## 2026-12-24 — Extract Cart Buttons
+
+- **Did:** Moved increase, decrease, and remove buttons into `components/Buttons` as separate reusable components.
+- **Options considered:** Keep button markup inside `CartItemCard` or extract each button into a component accepting a callback prop. Criteria: component responsibility, reuse, readability, and independent testing.
+- **Decision & justification:** Extracted the buttons because separating responsibilities makes the cart card code cleaner; each button receives an `onClick` callback through props.
+- **Concepts explained:** Button components stay independent of Zustand and only report user interaction through callbacks.
+- **TODO:** Add component tests for button callbacks and accessible labels.
+
 ## 2026-12-23 — Cart Logic Refactoring
 
 - **Did:** Extracted cart mutations from the Zustand store into pure helper functions in `src/utils/cartUtils.ts` and kept the store responsible for state updates.
