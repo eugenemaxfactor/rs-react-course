@@ -128,6 +128,30 @@
 - **Concepts explained:** `CartSummary` consumes selectors for derived state, while `AddToCartButton` receives only presentation text and a callback.
 - **TODO:** Add component tests for `CartSummary` and the button components.
 
+## 2026-12-24 — Routing Setup
+
+- **Did:** Configured `BrowserRouter` in `main.tsx`, added nested routes in `App`, created `RootLayout` with `Outlet`, and added catalog (`/`) and cart (`/cart`) pages with `NavLink` navigation.
+- **Options considered:** A root router with nested layout routes and `Outlet`; criteria: shared header/layout, separate page URLs, and navigation that persists the application shell. Reading: `docs/router.md`.
+- **Decision & justification:** Unresolved — not the student's call. The routing structure was implemented before a separate routing decision and justification were recorded.
+- **Concepts explained:** `BrowserRouter` provides routing context, nested routes render through `Outlet`, and `NavLink` performs route navigation with active-link support.
+- **TODO:** Add a catch-all route for unknown URLs and record the student's final routing rationale if required.
+
+## 2026-12-24 — Reusable Navigation Link
+
+- **Did:** Chose the API for a reusable navigation-link component.
+- **Options considered:** A `NavigationLink` wrapper around `NavLink` or a button using programmatic navigation. Criteria: semantic HTML, active-route styling, reuse, and whether the UI element represents navigation or an action. Reading: `docs/router.md`.
+- **Decision & justification:** Use `NavigationLink` as a wrapper around React Router's `NavLink` because `NavLink` is intended for route navigation and supports active-link state while preserving link semantics.
+- **Concepts explained:** Navigation should use link semantics; buttons are intended for actions. The wrapper can centralize shared navigation styling and props.
+- **TODO:** Implement `NavigationLink` and replace duplicated navigation links in `Header`.
+
+## 2026-12-24 — Implement Navigation Link Wrapper
+
+- **Did:** Created the reusable `NavigationLink` component and replaced the direct `NavLink` usage in `Header`.
+- **Options considered:** Keep direct `NavLink` elements in `Header` or centralize them behind a typed wrapper. Criteria: reuse, shared API, and keeping routing details in one component.
+- **Decision & justification:** Implemented `NavigationLink` with `to`, `children`, and optional `end` props so `Header` can reuse a consistent navigation component while retaining `NavLink` behavior.
+- **Concepts explained:** Props allow the wrapper to pass route destination and active-route matching behavior to `NavLink`.
+- **TODO:** Add component tests for `NavigationLink` and active route behavior.
+
 ## 2026-12-23 — Cart Logic Refactoring
 
 - **Did:** Extracted cart mutations from the Zustand store into pure helper functions in `src/utils/cartUtils.ts` and kept the store responsible for state updates.
