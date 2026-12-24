@@ -104,6 +104,14 @@
 - **Concepts explained:** Component props can carry both behavior (`onAdd`) and presentation data (`label`).
 - **TODO:** Add component tests for the rendered label and click callback.
 
+## 2026-12-24 — Extract Cart Item Card
+
+- **Did:** Extracted the markup for one cart position into `CartItemCard` and made `CartList` render it with `product` and `quantity` props.
+- **Options considered:** Keep one-position markup inside `CartList` or extract it into a presentational component. Criteria: separation of responsibilities, state ownership, UI clarity, and testability.
+- **Decision & justification:** Chose a separate `CartItemCard` because `CartList` should manage state and prepare data, while `CartItemCard` should focus on displaying the card UI.
+- **Concepts explained:** A list/container component can own data coordination while a child presentational component receives explicit typed props.
+- **TODO:** Add component tests for `CartItemCard` and later connect cart controls through explicit callbacks.
+
 ## 2026-12-23 — Cart Logic Refactoring
 
 - **Did:** Extracted cart mutations from the Zustand store into pure helper functions in `src/utils/cartUtils.ts` and kept the store responsible for state updates.

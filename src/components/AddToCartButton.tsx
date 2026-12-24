@@ -1,12 +1,11 @@
 interface AddToCartButtonProps {
-  productId: number;
   label: string;
   onAdd: (productId: number) => void;
 }
 
-export function AddToCartButton({ productId, label, onAdd }: AddToCartButtonProps) {
+export function AddToCartButton({ label, onAdd }: AddToCartButtonProps) {
   return (
-    <button type="button" onClick={() => onAdd(productId)}>
+    <button type="button" onClick={() => onAdd}>
       {label}
     </button>
   );

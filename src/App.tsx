@@ -11,6 +11,7 @@ import { useEffect } from 'react';
 import { useShopStore } from './store/useShopStore';
 import { ProductList } from './components/ProductList';
 import { CartCounter } from './components/CartCounter';
+import { CartList } from './components/CartList';
 
 export function App() {
   const loadProducts = useShopStore((state) => state.loadProducts);
@@ -25,6 +26,7 @@ export function App() {
       <CartCounter />
 
       <ProductList />
+      <CartList />
     </main>
   );
 }
