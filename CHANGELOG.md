@@ -88,6 +88,22 @@
 - **Concepts explained:** Selectors read state without mutating it and provide derived values to consumers without adding a second source of truth.
 - **TODO:** Add unit tests for selectors and cart actions; connect selectors to components when the UI integration begins.
 
+## 2026-12-24 — Add to Cart Button API
+
+- **Did:** Chose the API for a reusable add-to-cart button component.
+- **Options considered:** Pass an `onAdd` callback and `productId` through props, or connect the button directly to the Zustand store. Criteria: reusability, separation from global state, and testability.
+- **Decision & justification:** Pass `productId` and an `onAdd` callback through props so the button remains independent of Zustand and can be reused in different contexts.
+- **Concepts explained:** Presentational components can emit user intent through callbacks while the parent owns the application-specific action.
+- **TODO:** Implement the button component and update the product card to pass the callback and product ID.
+
+## 2026-12-24 — Dynamic Add to Cart Button Label
+
+- **Did:** Extended `AddToCartButton` with a required `label` prop and passed the button text from `ProductCard`.
+- **Options considered:** Keep button text fixed inside the component or receive it through props. Criteria: reusability and allowing the same button component to display different actions.
+- **Decision & justification:** Receive the label through props so the component remains reusable in different contexts while the parent controls the displayed text.
+- **Concepts explained:** Component props can carry both behavior (`onAdd`) and presentation data (`label`).
+- **TODO:** Add component tests for the rendered label and click callback.
+
 ## 2026-12-23 — Cart Logic Refactoring
 
 - **Did:** Extracted cart mutations from the Zustand store into pure helper functions in `src/utils/cartUtils.ts` and kept the store responsible for state updates.
