@@ -1,7 +1,7 @@
 import type { Product } from '../types/product';
 import { useShopStore } from '../store/useShopStore';
 import { selectAddItem } from '../store/selectors';
-import { AddToCartButton } from './AddToCartButton';
+import { AddToCartButton } from './Buttons/AddToCartButton';
 
 interface ProductCardProps {
   product: Product;

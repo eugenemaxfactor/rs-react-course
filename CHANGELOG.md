@@ -120,6 +120,14 @@
 - **Concepts explained:** Button components stay independent of Zustand and only report user interaction through callbacks.
 - **TODO:** Add component tests for button callbacks and accessible labels.
 
+## 2026-12-24 — Cart Summary and Button Organization
+
+- **Did:** Added `CartSummary` for derived cart quantity and total price, and moved `AddToCartButton` into `components/Buttons`.
+- **Options considered:** Keep the summary in the app shell or isolate it as a component; keep the add-to-cart button beside cart components or group it with reusable buttons. Criteria: component responsibility, reuse, and clearer project structure.
+- **Decision & justification:** Isolated `CartSummary` and grouped `AddToCartButton` with the reusable button components so each component has a focused responsibility and related controls are easy to find.
+- **Concepts explained:** `CartSummary` consumes selectors for derived state, while `AddToCartButton` receives only presentation text and a callback.
+- **TODO:** Add component tests for `CartSummary` and the button components.
+
 ## 2026-12-23 — Cart Logic Refactoring
 
 - **Did:** Extracted cart mutations from the Zustand store into pure helper functions in `src/utils/cartUtils.ts` and kept the store responsible for state updates.

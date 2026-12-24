@@ -10,8 +10,9 @@
 import { useEffect } from 'react';
 import { useShopStore } from './store/useShopStore';
 import { ProductList } from './components/ProductList';
-import { CartCounter } from './components/CartCounter';
+
 import { CartList } from './components/CartList';
+import { CartSummary } from './components/CartSummary';
 
 export function App() {
   const loadProducts = useShopStore((state) => state.loadProducts);
@@ -23,7 +24,7 @@ export function App() {
   return (
     <main>
       <h1>Mini-shop — start here</h1>
-      <CartCounter />
+      <CartSummary />
 
       <ProductList />
       <CartList />
