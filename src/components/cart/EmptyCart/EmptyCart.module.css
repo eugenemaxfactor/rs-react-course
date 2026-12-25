@@ -1,0 +1,33 @@
+.empty {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 360px;
+  padding-bottom: var(--space-8);
+  padding-left: var(--space-6);
+  padding-right: var(--space-6);
+  padding-top: var(--space-8);
+  text-align: center;
+}
+
+.icon {
+  color: var(--muted-text-color);
+  height: 96px;
+  margin-bottom: var(--space-4);
+  width: 96px;
+}
+
+.title {
+  color: var(--text-color);
+  font-size: 24px;
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-2);
+  margin-top: 0;
+}
+
+.message {
+  color: var(--muted-text-color);
+  margin-bottom: 0;
+  margin-top: 0;
+}

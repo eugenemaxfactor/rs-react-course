@@ -202,8 +202,16 @@
 
 ## 2026-12-25 — Application Styling System
 
-- **Did:** Consolidated the styling decisions for the application: CSS Modules beside components, shared design tokens in `src/styles/global.css`, Editorial Minimal for the light theme, Premium Dark for the dark theme, and pixel-based size values across the stylesheets.
+- **Did:** Consolidated the styling decisions for the application: CSS Modules beside components, shared design tokens in `src/styles/global.css`, a minimal monochrome palette for both themes, and pixel-based size values across the stylesheets.
 - **Options considered:** Global styles only, component-adjacent CSS Modules, or another styling abstraction; relative `rem` units or explicit `px` values; different visual directions for the two themes. Criteria: local ownership, predictable overrides, readability while learning CSS, theme consistency, and a professional premium-watch visual identity.
-- **Decision & justification:** Keep component styles in CSS Modules, centralize reusable variables in the global stylesheet, use a milk-colored Editorial Minimal light theme and graphite Premium Dark theme, and use `px` because explicit sizes are easier to read in this project.
+- **Decision & justification:** Keep component styles in CSS Modules, centralize reusable variables in the global stylesheet, use a light gray/white light theme and a graphite/white dark theme with dark or light buttons respectively, set button corners to `2px`, and use `px` because explicit sizes are easier to read in this project.
 - **Concepts explained:** CSS Modules scope component selectors; global CSS variables act as design tokens and theme overrides; `rem` is relative to the root font size, while `px` expresses a fixed CSS length.
 - **TODO:** Reconsider relative units if the project later needs user-controlled font scaling; continue adding component styles through the same token-based system.
+
+## 2026-12-25 — Empty Cart State
+
+- **Did:** Added a reusable `EmptyCart` component with a local SVG icon, centered message, and supporting text; `CartList` renders it when the cart has no items.
+- **Options considered:** Keep the empty message inline in `CartList` or extract it into a dedicated component. Criteria: separation of responsibilities, reusable empty-state presentation, and clear component-level styling.
+- **Decision & justification:** Use a separate `EmptyCart` component so the cart list controls when the state appears while the component owns its icon, text, and layout.
+- **Concepts explained:** Empty states give users clear feedback when a collection has no content; decorative images use an empty `alt` attribute.
+- **TODO:** Add a component test for the empty-cart message and icon.

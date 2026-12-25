@@ -8,6 +8,7 @@ import {
   selectError,
 } from '../../../store/selectors';
 import { CartItemCard } from '../CartItemCard/CartItemCard';
+import { EmptyCart } from '../EmptyCart/EmptyCart';
 import styles from './CartList.module.css';
 
 export function CartList() {
@@ -19,7 +20,7 @@ export function CartList() {
   const error = useShopStore(selectError);
 
   if (cart.length === 0) {
-    return <p className={styles.state}>Your cart is empty</p>;
+    return <EmptyCart />;
   }
 
   if (isLoading) {
