@@ -1,0 +1,47 @@
+.control {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+  border-style: solid;
+  border-width: var(--border-width);
+  border-radius: var(--radius-small);
+  color: var(--accent-contrast-color);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  min-height: 40px;
+  min-width: 40px;
+  padding-bottom: var(--space-2);
+  padding-left: var(--space-3);
+  padding-right: var(--space-3);
+  padding-top: var(--space-2);
+}
+
+.control:hover {
+  opacity: 0.85;
+}
+
+.iconControl {
+  align-items: center;
+  background-color: transparent;
+  border-color: var(--border-color);
+  border-style: solid;
+  border-width: var(--border-width);
+  border-radius: var(--radius-small);
+  color: var(--accent-color);
+  display: inline-flex;
+  justify-content: center;
+  min-height: 32px;
+  min-width: 32px;
+  padding-bottom: var(--space-2);
+  padding-left: var(--space-2);
+  padding-right: var(--space-2);
+  padding-top: var(--space-2);
+}
+
+.iconControl:hover {
+  background-color: var(--background-color);
+}
+
+.iconControl img {
+  height: 16px;
+  width: 16px;
+}

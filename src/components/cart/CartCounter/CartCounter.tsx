@@ -1,5 +1,5 @@
-import { useShopStore } from '../store/useShopStore';
-import { selectCartQuantity } from '../store/selectors';
+import { useShopStore } from '../../../store/useShopStore';
+import { selectCartQuantity } from '../../../store/selectors';
 
 export function CartCounter() {
   const quantity = useShopStore(selectCartQuantity);

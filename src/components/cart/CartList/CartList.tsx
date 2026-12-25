@@ -1,25 +1,42 @@
-import { useShopStore } from '../store/useShopStore';
+import { useShopStore } from '../../../store/useShopStore';
 import {
   selectCart,
   selectProducts,
   selectRemoveItem,
   selectChangeQuantity,
-} from '../store/selectors';
-import { CartItemCard } from './CartItemCard';
+  selectIsLoading,
+  selectError,
+} from '../../../store/selectors';
+import { CartItemCard } from '../CartItemCard/CartItemCard';
+import styles from './CartList.module.css';
 
 export function CartList() {
   const cart = useShopStore(selectCart);
   const products = useShopStore(selectProducts);
   const removeItem = useShopStore(selectRemoveItem);
   const changeQuantity = useShopStore(selectChangeQuantity);
+  const isLoading = useShopStore(selectIsLoading);
+  const error = useShopStore(selectError);
 
   if (cart.length === 0) {
-    return <p>Your cart is empty</p>;
+    return <p className={styles.state}>Your cart is empty</p>;
+  }
+
+  if (isLoading) {
+    return <p className={styles.state}>Loading product information...</p>;
+  }
+
+  if (error) {
+    return (
+      <p className={styles.state} role="alert">
+        {error}
+      </p>
+    );
   }
 
   return (
-    <section>
-      <h2>Cart</h2>
+    <section className={styles.list}>
+      <h2 className={styles.title}>Cart</h2>
       {cart.map((cartItem) => {
         const product = products.find((item) => item.id === cartItem.productId);
 

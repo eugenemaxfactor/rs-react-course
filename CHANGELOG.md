@@ -128,6 +128,22 @@
 - **Concepts explained:** `CartSummary` consumes selectors for derived state, while `AddToCartButton` receives only presentation text and a callback.
 - **TODO:** Add component tests for `CartSummary` and the button components.
 
+## 2026-12-25 — Product Images and Currency Formatting
+
+- **Did:** Added product images to product/cart cards, made the add-to-cart button span the card width, and centralized price formatting with thousands separators.
+- **Options considered:** Format each price inline or use one shared currency helper; use a fixed image size or responsive contained images; keep button width intrinsic or make the primary card action full width. Criteria: consistency, readability, card alignment, and predictable product-image layout.
+- **Decision & justification:** Use the shared `formatCurrency` helper with USD formatting, contained responsive images, and a full-width add-to-cart action to make prices easier to scan and cards more consistent.
+- **Concepts explained:** `Intl.NumberFormat` centralizes locale-aware currency formatting; `object-fit: contain` keeps product images visible without cropping.
+- **TODO:** Verify the visual result at narrow and wide viewport sizes and add tests for currency formatting.
+
+## 2026-12-25 — Compact Cart Row Layout
+
+- **Did:** Reworked `CartItemCard` into a compact row with product image, title, unit price, quantity controls, subtotal, and an icon-only remove button. Added a local trash SVG in the root `images` directory.
+- **Options considered:** Keep large vertical cart cards or use compact rows; use text for removal or a local icon button. Criteria: information density, scanability, responsive behavior, accessibility, and clear cart actions.
+- **Decision & justification:** Use compact cart rows and a local trash icon because each cart item should occupy a small, readable line while retaining all key purchase information and actions.
+- **Concepts explained:** The cart row uses CSS Grid for predictable column alignment, and the icon-only button keeps its meaning through `aria-label` and `title`.
+- **TODO:** Verify the cart layout at narrow and wide viewports.
+
 ## 2026-12-24 — Routing Setup
 
 - **Did:** Configured `BrowserRouter` in `main.tsx`, added nested routes in `App`, created `RootLayout` with `Outlet`, and added catalog (`/`) and cart (`/cart`) pages with `NavLink` navigation.
@@ -175,3 +191,19 @@
 - **Decision & justification:** Use Zustand Persist Middleware because it provides a built-in mechanism for saving cart data to `localStorage` and restoring it when the application starts.
 - **Concepts explained:** Persistence middleware serializes selected store state and rehydrates it from browser storage.
 - **TODO:** Configure the persisted cart slice, choose a storage key, and test save/rehydration behavior.
+
+## 2026-12-25 — Feature-Based Component Structure
+
+- **Did:** Chose to group components by functional areas and keep each component in its own folder with its implementation, CSS Module, and future tests.
+- **Options considered:** A flat `components` directory, functional-area folders with component subfolders, or a hybrid structure. Criteria: ease of navigation, proximity of related files, future test placement, and manageable imports.
+- **Decision & justification:** Use functional-area folders with separate folders for each component because this structure will make the project easier to navigate.
+- **Concepts explained:** Feature folders group related UI responsibilities; component folders colocate implementation, styles, and tests.
+- **TODO:** Add component-specific tests as new behavior is introduced.
+
+## 2026-12-25 — Application Styling System
+
+- **Did:** Consolidated the styling decisions for the application: CSS Modules beside components, shared design tokens in `src/styles/global.css`, Editorial Minimal for the light theme, Premium Dark for the dark theme, and pixel-based size values across the stylesheets.
+- **Options considered:** Global styles only, component-adjacent CSS Modules, or another styling abstraction; relative `rem` units or explicit `px` values; different visual directions for the two themes. Criteria: local ownership, predictable overrides, readability while learning CSS, theme consistency, and a professional premium-watch visual identity.
+- **Decision & justification:** Keep component styles in CSS Modules, centralize reusable variables in the global stylesheet, use a milk-colored Editorial Minimal light theme and graphite Premium Dark theme, and use `px` because explicit sizes are easier to read in this project.
+- **Concepts explained:** CSS Modules scope component selectors; global CSS variables act as design tokens and theme overrides; `rem` is relative to the root font size, while `px` expresses a fixed CSS length.
+- **TODO:** Reconsider relative units if the project later needs user-controlled font scaling; continue adding component styles through the same token-based system.
