@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-27 — CartList loading state test
+
+- **Did:** Added a `CartList` test for the loading message while product information is being loaded.
+- **Options considered:** Test loading with an empty cart or with a non-empty cart and `isLoading: true`. Reading: `src/components/cart/CartList/CartList.tsx` and component testing guidance.
+- **Decision & justification:** Used a non-empty cart because `CartList` checks for an empty cart before checking `isLoading`; this setup reaches the loading branch of the component.
+- **Concepts explained:** Tests should prepare state that reaches the intended conditional branch, not only set the flag being asserted.
+- **TODO:** Add error and missing-product state tests in `CartList`.
+
 ## 2026-12-27 — CartList populated state test
 
 - **Did:** Extended `CartList.test.tsx` with a populated-cart scenario using a product catalog and cart item in the real Zustand store.

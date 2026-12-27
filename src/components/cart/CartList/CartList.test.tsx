@@ -45,4 +45,16 @@ describe('CartList', () => {
     expect(screen.getByText('$200.00')).toBeInTheDocument();
     expect(screen.queryByText('Your cart is empty')).not.toBeInTheDocument();
   });
+
+  it('renders the loading state while product information is loading', () => {
+    useShopStore.setState({
+      cart: [{ productId: product.id, quantity: 1 }],
+      isLoading: true,
+    });
+
+    render(<CartList />);
+
+    expect(screen.getByText('Loading product information...')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Cart' })).not.toBeInTheDocument();
+  });
 });
