@@ -16,4 +16,13 @@ describe('ProductList', () => {
 
     expect(screen.getByText('Loading products...')).toBeInTheDocument();
   });
+
+  it('renders the error state when products cannot be loaded', () => {
+    useShopStore.setState({ error: 'Failed to load products' });
+
+    render(<ProductList />);
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Failed to load products');
+    expect(screen.queryByRole('heading', { name: 'Products' })).not.toBeInTheDocument();
+  });
 });

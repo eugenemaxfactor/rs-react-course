@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-27 — ProductList error state test
+
+- **Did:** Added a `ProductList` test for displaying a product-loading error with the alert role.
+- **Options considered:** Assert the error text only or verify both the text and semantic `role="alert"`. Reading: `src/components/catalog/ProductList/ProductList.tsx` and accessibility testing guidance.
+- **Decision & justification:** Verified both because the error must be visible to users and exposed as an important status to assistive technology.
+- **Concepts explained:** `getByRole('alert')` checks the semantic role of the error element, while the text assertion checks its content.
+- **TODO:** Add empty-catalog and populated-catalog tests in `ProductList`.
+
 ## 2026-12-27 — ProductList loading state test
 
 - **Did:** Added the first `ProductList` component test for the loading message using the real Zustand store.
