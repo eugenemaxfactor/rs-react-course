@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-27 — CartItemCard test
+
+- **Did:** Added a component test for `CartItemCard` covering displayed product data, quantity, subtotal, and all three cart action callbacks.
+- **Options considered:** Test callback props with mock functions or connect the component to the real Zustand store. Reading: `docs/state-management.md` and component testing guidance.
+- **Decision & justification:** Chose mock callbacks because `CartItemCard` receives its actions through props; the test verifies the component's own contract independently from the store.
+- **Concepts explained:** `vi.fn()` creates observable callback doubles; Testing Library queries buttons by their accessible names and simulates user clicks.
+- **TODO:** Add tests for `CartList` and the remaining catalog states.
+
 ## 2026-12-27 — ProductCard test
 
 - **Did:** Added a component test for `ProductCard` using the real Zustand store; the test covers product details and adding the product to the cart.
