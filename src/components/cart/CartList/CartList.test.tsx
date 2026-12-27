@@ -57,4 +57,16 @@ describe('CartList', () => {
     expect(screen.getByText('Loading product information...')).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Cart' })).not.toBeInTheDocument();
   });
+
+  it('renders the error state when product information cannot be loaded', () => {
+    useShopStore.setState({
+      cart: [{ productId: product.id, quantity: 1 }],
+      error: 'Failed to load products',
+    });
+
+    render(<CartList />);
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Failed to load products');
+    expect(screen.queryByRole('heading', { name: 'Cart' })).not.toBeInTheDocument();
+  });
 });

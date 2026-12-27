@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-27 — CartList error state test
+
+- **Did:** Added a `CartList` test for displaying a product-loading error with the alert role.
+- **Options considered:** Assert only the visible error text or also verify the semantic `role="alert"`. Reading: `src/components/cart/CartList/CartList.tsx` and accessibility testing guidance.
+- **Decision & justification:** Verified both the message and `role="alert"` because the error must be visible and announced as an important status to assistive technology.
+- **Concepts explained:** `getByRole('alert')` checks the semantic meaning of the error element, not just its text.
+- **TODO:** Add the missing-product state test in `CartList`.
+
 ## 2026-12-27 — CartList loading state test
 
 - **Did:** Added a `CartList` test for the loading message while product information is being loaded.
