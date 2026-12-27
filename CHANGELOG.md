@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-27 — CartList empty state test
+
+- **Did:** Added the first `CartList` component test for rendering the empty-cart state with the real Zustand store.
+- **Options considered:** Use the real store and reset it to an empty cart, or mock the store selectors. Reading: `docs/state-management.md` and component testing guidance.
+- **Decision & justification:** Chose the real store to verify the actual condition that makes `CartList` render `EmptyCart`, without mocking its Zustand selectors.
+- **Concepts explained:** The test checks user-visible headings and text; it also confirms that the regular `Cart` heading is absent in the empty state.
+- **TODO:** Add tests for populated cart, loading, error, and missing-product states in `CartList`.
+
 ## 2026-12-27 — CartItemCard test
 
 - **Did:** Added a component test for `CartItemCard` covering displayed product data, quantity, subtotal, and all three cart action callbacks.
