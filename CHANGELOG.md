@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-27 — ThemeProvider test
+
+- **Did:** Added a separate `ThemeProvider` test using a small consumer component to verify the default theme, theme switching, and the HTML theme attribute.
+- **Options considered:** Test the provider through a small consumer or through the real `ThemeSwitcher`. Reading: `docs/context-api.md` → Understanding Context API.
+- **Decision & justification:** Chose a test consumer because I want to verify the `ThemeProvider` separately before testing the UI switcher.
+- **Concepts explained:** A consumer reads values from Context through `useTheme`; calling `toggleTheme` updates Provider state, re-renders the consumer, and updates `document.documentElement.dataset.theme` in the effect.
+- **TODO:** Add a separate test for the real `ThemeSwitcher` component.
+
 ## 2026-12-27 — Product API tests
 
 - **Did:** Added a separate test file for `fetchProducts` with successful-response and HTTP-error scenarios.
