@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-27 — Architecture rationale completed
+
+- **Did:** Recorded the final architectural rationale for routing and the Context-versus-store decision.
+- **Options considered:** React Router or no router/another router; React Context or Zustand for theme and cart. Reading: `docs/router.md`, `docs/context-api.md`, and `docs/state-management.md`.
+- **Decision & justification:** React Router was chosen because the app needs separate catalog and cart URLs while preserving the shared layout during navigation. Theme is stored in React Context because it is a cross-cutting UI setting for the whole application. Cart is stored in Zustand because it changes frequently, benefits from selective subscriptions, and needs persistence across reloads.
+- **Concepts explained:** Routing controls which page is rendered without replacing the shared application shell. Context is suitable for a relatively stable cross-cutting value, while a store is more suitable for frequently updated state with persistence and focused subscriptions.
+- **TODO:** None for the routing and Context-versus-store rationale.
+
 ## 2026-12-27 — ThemeProvider test
 
 - **Did:** Added a separate `ThemeProvider` test using a small consumer component to verify the default theme, theme switching, and the HTML theme attribute.
