@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-27 — CartList missing-product test
+
+- **Did:** Added a `CartList` test for a cart item whose product is absent from the catalog.
+- **Options considered:** Assume the catalog always contains every cart product or test the defensive unavailable-product branch. Reading: `src/components/cart/CartList/CartList.tsx` and component testing guidance.
+- **Decision & justification:** Tested the defensive branch because persisted cart data can outlive or differ from the currently loaded catalog.
+- **Concepts explained:** The component looks up each cart item by ID and renders a fallback message instead of trying to pass an undefined product to `CartItemCard`.
+- **TODO:** `CartList` empty, populated, loading, error, and missing-product states are covered.
+
 ## 2026-12-27 — CartList error state test
 
 - **Did:** Added a `CartList` test for displaying a product-loading error with the alert role.

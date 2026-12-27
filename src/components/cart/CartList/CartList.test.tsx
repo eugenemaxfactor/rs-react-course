@@ -69,4 +69,15 @@ describe('CartList', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('Failed to load products');
     expect(screen.queryByRole('heading', { name: 'Cart' })).not.toBeInTheDocument();
   });
+
+  it('renders an unavailable-product message when the cart item is missing from the catalog', () => {
+    useShopStore.setState({
+      cart: [{ productId: 999, quantity: 1 }],
+      products: [],
+    });
+
+    render(<CartList />);
+
+    expect(screen.getByText('Product information is unavailable')).toBeInTheDocument();
+  });
 });
