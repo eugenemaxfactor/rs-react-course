@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-27 — Product API tests
+
+- **Did:** Added a separate test file for `fetchProducts` with successful-response and HTTP-error scenarios.
+- **Options considered:** Replace `globalThis.fetch` directly with `vi.fn()` or temporarily spy on the existing `fetch` function with `vi.spyOn`. Reading: `docs/README.md` → Unit testing strategy.
+- **Decision & justification:** Chose direct replacement with `globalThis.fetch = vi.fn()` to practice explicitly controlling the network dependency in the service test; restored the original function after each test.
+- **Concepts explained:** The mock prevents real network requests; `mockResolvedValue` simulates an asynchronous response; `ok` and `status` cover the service's HTTP error branch.
+- **TODO:** Add tests for malformed response handling if the service contract is expanded.
+
 ## 2026-12-27 — SelectCartTotal tests
 
 - **Did:** Added a separate test file for `selectCartTotal` with coverage for the normal total and a missing catalog product.
