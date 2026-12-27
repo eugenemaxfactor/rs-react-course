@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-27 — ProductList loading state test
+
+- **Did:** Added the first `ProductList` component test for the loading message using the real Zustand store.
+- **Options considered:** Mock the store selectors or set `isLoading` in the real store. Reading: `docs/state-management.md` and component testing guidance.
+- **Decision & justification:** Used the real store to verify that the component renders its loading branch from actual application state.
+- **Concepts explained:** `ProductList` selects `products`, `isLoading`, and `error`; loading is rendered before the product cards.
+- **TODO:** Add error, empty-catalog, and populated-catalog tests in `ProductList`.
+
 ## 2026-12-27 — CartList missing-product test
 
 - **Did:** Added a `CartList` test for a cart item whose product is absent from the catalog.
