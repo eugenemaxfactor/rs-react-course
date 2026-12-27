@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-27 — CartList populated state test
+
+- **Did:** Extended `CartList.test.tsx` with a populated-cart scenario using a product catalog and cart item in the real Zustand store.
+- **Options considered:** Render the component with a mocked store or prepare the real store with matching product and cart data. Reading: `docs/state-management.md` and component testing guidance.
+- **Decision & justification:** Continued with the real store so the test verifies that `CartList` finds the product by `productId` and renders its quantity and subtotal.
+- **Concepts explained:** `CartList` keeps only `productId` and `quantity` in the cart; it looks up the full product in the catalog before rendering `CartItemCard`.
+- **TODO:** Add loading, error, and missing-product state tests in `CartList`.
+
 ## 2026-12-27 — CartList empty state test
 
 - **Did:** Added the first `CartList` component test for rendering the empty-cart state with the real Zustand store.
