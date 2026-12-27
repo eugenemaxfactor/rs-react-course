@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-27 — ProductCard test
+
+- **Did:** Added a component test for `ProductCard` using the real Zustand store; the test covers product details and adding the product to the cart.
+- **Options considered:** Use the real store and inspect the resulting cart, or mock the store and inspect the `addItem` call. Reading: `docs/state-management.md` → Zustand testing guidance.
+- **Decision & justification:** Chose the real store to verify the complete user interaction from clicking `Add to cart` to the actual cart state update. Justification still owed.
+- **Concepts explained:** The component receives product data through props, selects the store action, and the test checks the resulting state through `useShopStore.getState()`.
+- **TODO:** Add tests for the cart components and provide the student's one-line justification for using the real store.
+
 ## 2026-12-27 — ThemeSwitcher test
 
 - **Did:** Added a component test for `ThemeSwitcher` inside `ThemeProvider`, covering the accessible label, title, icon, and theme toggle.
