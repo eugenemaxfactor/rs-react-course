@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-27 — ThemeSwitcher test
+
+- **Did:** Added a component test for `ThemeSwitcher` inside `ThemeProvider`, covering the accessible label, title, icon, and theme toggle.
+- **Options considered:** Test the real `ThemeSwitcher` through user interaction or call the Context action directly. Reading: `docs/context-api.md` and the component testing guidance.
+- **Decision & justification:** Chose the real component and a button click because the goal is to verify the user-visible theme-switching behavior after `ThemeProvider` was tested separately.
+- **Concepts explained:** The button's `aria-label` is the accessible name used by Testing Library; the decorative image is identified by its source while the label communicates the action to assistive technology.
+- **TODO:** Add tests for the catalog and cart components.
+
 ## 2026-12-27 — Architecture rationale completed
 
 - **Did:** Recorded the final architectural rationale for routing and the Context-versus-store decision.
