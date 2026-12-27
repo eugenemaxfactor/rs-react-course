@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-27 — SelectCartTotal tests
+
+- **Did:** Added a separate test file for `selectCartTotal` with coverage for the normal total and a missing catalog product.
+- **Options considered:** Test the selector directly with a prepared state or exercise it through the Zustand store. Reading: `docs/README.md` → Unit testing strategy.
+- **Decision & justification:** Chose a direct selector test because `selectCartTotal` is a pure derived-state function and can be verified without involving React or persistence.
+- **Concepts explained:** The selector calculates a derived value from `products` and `cart`; it returns `null` when the cart references a product that is not available in the catalog.
+- **TODO:** Add separate tests for the remaining selectors and store behavior.
+
 ## 2026-12-23 — State Management Library
 
 - **Did:** Selected Zustand as the global state-management library.
