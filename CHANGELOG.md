@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-28 — Make E2E API mocking URL-based
+
+- **Did:** Changed the cart E2E setup to inspect every request and fulfill only the DummyJSON men's-watches endpoint with the deterministic fixture; all other requests continue normally.
+- **Options considered:** Keep refining a Playwright glob pattern or use an explicit URL check inside a catch-all route handler. Criteria: reliable CI behavior and no interference with unrelated browser requests.
+- **Decision & justification:** Use the explicit URL check because the previous glob matcher still did not intercept the CI request, leaving the catalog without the product needed by the cart scenarios.
+- **Concepts explained:** Route interception controls the network response seen by the browser. A conditional handler lets the test mock one endpoint precisely while preserving normal loading for assets and other requests.
+- **TODO:** Confirm that all CI jobs, including the Playwright E2E job, pass after pushing this fix.
+
 ## 2026-12-28 — Fix CI test failures
 
 - **Did:** Fixed the ThemeSwitcher test to compare the icon source before and after the theme toggle, made the persistence test wait for asynchronous Zustand rehydration, and prevented the test setup from overwriting the prepared storage value.

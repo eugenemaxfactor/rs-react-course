@@ -21,8 +21,13 @@ const productsResponse = {
 };
 
 test.beforeEach(async ({ page }) => {
-  await page.route('**/products/category/mens-watches**', async (route) => {
-    await route.fulfill({ json: productsResponse });
+  await page.route('**/*', async (route) => {
+    if (route.request().url().includes('dummyjson.com/products/category/mens-watches')) {
+      await route.fulfill({ json: productsResponse });
+      return;
+    }
+
+    await route.continue();
   });
 
   await page.addInitScript(() => {
