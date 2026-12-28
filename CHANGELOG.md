@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-28 — Make the updated price E2E locator exact
+
+- **Did:** Changed the `$200.00` assertion in the quantity scenario to use exact text matching.
+- **Options considered:** Keep substring matching, select the first matching price, or use exact matching. Criteria: avoid strict-mode failures and keep the assertion independent of DOM order.
+- **Decision & justification:** Use `exact: true` because the same price is rendered in both the cart summary and the item subtotal.
+- **Concepts explained:** An exact text locator asserts the intended visible value without matching another element that contains the same price.
+- **TODO:** Run the CI workflow and confirm all four Playwright scenarios pass.
+
 ## 2026-12-28 — Use exact text matching for cart quantities
 
 - **Did:** Made the E2E assertions for quantities `1` and `2` use exact text matching.

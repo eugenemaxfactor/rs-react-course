@@ -56,7 +56,7 @@ test('changes the quantity of a cart item', async ({ page }) => {
   await page.getByRole('button', { name: '+' }).click();
 
   await expect(page.getByText('2', { exact: true })).toBeVisible();
-  await expect(page.getByText('$200.00')).toBeVisible();
+  await expect(page.getByText('$200.00', { exact: true })).toBeVisible();
 });
 
 test('removes a product from the cart', async ({ page }) => {
