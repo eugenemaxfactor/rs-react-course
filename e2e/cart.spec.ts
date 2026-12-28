@@ -21,7 +21,7 @@ const productsResponse = {
 };
 
 test.beforeEach(async ({ page }) => {
-  await page.route('**/products/category/mens-watches?limit=0', async (route) => {
+  await page.route('**/products/category/mens-watches**', async (route) => {
     await route.fulfill({ json: productsResponse });
   });
 

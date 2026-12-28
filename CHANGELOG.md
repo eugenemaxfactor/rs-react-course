@@ -8,6 +8,14 @@
 - **Concepts explained:** Build tools can transform imported assets, so tests should assert behavior rather than source-file names. Async state restoration must be awaited before asserting the final store value, and store reset must happen before writing the fixture to persistent storage.
 - **TODO:** Verify the new CI and GitHub Pages workflow runs after pushing this commit.
 
+## 2026-12-28 — Fix E2E API route matching
+
+- **Did:** Broadened the Playwright API route matcher so the deterministic product response also matches the request query string used by the application.
+- **Options considered:** Match the complete URL including the query string or match the endpoint path independently of query parameters. Reading: Playwright route interception guidance and the failing E2E trace.
+- **Decision & justification:** Matched the endpoint path independently of query parameters because the test only needs to control the product endpoint and should not fail due to URL query-string matching details.
+- **Concepts explained:** If a route is not intercepted, the application receives no deterministic product data and the catalog remains empty; the failure then appears at the product heading assertion.
+- **TODO:** Verify the E2E workflow after pushing this fix.
+
 ## 2026-12-28 — GitHub Pages deployment setup
 
 - **Did:** Added a GitHub Pages deployment workflow and configured the Vite base path for the repository URL.
