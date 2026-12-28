@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-27 — Playwright remove-item test
+
+- **Did:** Added a Playwright E2E journey for removing a product from the cart.
+- **Options considered:** Verify only that the item disappears or also verify the empty-cart state and cart summary. Reading: `docs/TASK.md` → Feature 9.
+- **Decision & justification:** Verified the user-visible empty state and `Total items: 0` so the test covers both the cart page and the shared summary after removal.
+- **Concepts explained:** The remove action updates global cart state; both the cart page and the header summary react to the same state change.
+- **TODO:** Add E2E journeys for navigation persistence, reload persistence, and theme switching.
+
 ## 2026-12-27 — Playwright quantity-change test
 
 - **Did:** Added a Playwright E2E journey for changing a cart item's quantity.
