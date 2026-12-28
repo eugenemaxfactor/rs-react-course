@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-28 — GitHub Pages deployment setup
+
+- **Did:** Added a GitHub Pages deployment workflow and configured the Vite base path for the repository URL.
+- **Options considered:** Deploy through GitHub Pages or use an external deployment platform. Reading: GitHub Actions Pages deployment documentation and the task deployment requirement.
+- **Decision & justification:** Chose GitHub Pages because the project is already hosted in the required GitHub repository and the school task accepts GitHub Pages as a deployment option.
+- **Concepts explained:** Vite needs the repository base path `/rs-react-course/`; the workflow builds `dist`, uploads it as a Pages artifact, and deploys that artifact from the task branch.
+- **TODO:** Enable GitHub Pages with the GitHub Actions source, push this commit to `state-management_eugenemaxfactor`, and verify the live URL.
+
 ## 2026-12-27 — Playwright remove-item test
 
 - **Did:** Added a Playwright E2E journey for removing a product from the cart.
