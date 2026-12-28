@@ -2,10 +2,10 @@
 
 ## 2026-12-28 — Fix CI test failures
 
-- **Did:** Fixed the ThemeSwitcher test to compare the icon source before and after the theme toggle, and made the persistence test wait for asynchronous Zustand rehydration.
+- **Did:** Fixed the ThemeSwitcher test to compare the icon source before and after the theme toggle, made the persistence test wait for asynchronous Zustand rehydration, and prevented the test setup from overwriting the prepared storage value.
 - **Options considered:** Assert SVG filenames or observe the actual rendered `src` change; assert persistence immediately or wait until the store receives rehydrated state. Reading: GitHub Actions failure annotations and the existing component/store tests.
 - **Decision & justification:** Compared the actual source transition because Vite in CI inlines SVG assets as Data URLs; used `waitFor` because persistence hydration updates the store asynchronously.
-- **Concepts explained:** Build tools can transform imported assets, so tests should assert behavior rather than source-file names. Async state restoration must be awaited before asserting the final store value.
+- **Concepts explained:** Build tools can transform imported assets, so tests should assert behavior rather than source-file names. Async state restoration must be awaited before asserting the final store value, and store reset must happen before writing the fixture to persistent storage.
 - **TODO:** Verify the new CI and GitHub Pages workflow runs after pushing this commit.
 
 ## 2026-12-28 — GitHub Pages deployment setup

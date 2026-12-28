@@ -25,6 +25,8 @@ describe('shop store persistence', () => {
   });
 
   it('rehydrates the cart from localStorage', async () => {
+    useShopStore.setState({ cart: [] });
+
     localStorage.setItem(
       STORAGE_KEY,
       JSON.stringify({
@@ -35,7 +37,6 @@ describe('shop store persistence', () => {
       }),
     );
 
-    useShopStore.setState({ cart: [] });
     await useShopStore.persist.rehydrate();
 
     await waitFor(() => {
