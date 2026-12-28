@@ -8,6 +8,14 @@
 - **Concepts explained:** A router basename tells React Router which URL prefix belongs to the application. Without it, `/rs-react-course/` is treated as an unknown route and the fallback page is rendered.
 - **TODO:** Verify the production build and GitHub Pages deployment at the project URL.
 
+## 2026-12-28 — Align Playwright preview with the deployment path
+
+- **Did:** Updated Playwright's `baseURL` and `webServer.url` to include `/rs-react-course/`.
+- **Options considered:** Remove the router basename in production, conditionally bypass it during tests, or make E2E use the same subdirectory as GitHub Pages. Criteria: test production behavior without special-case application logic.
+- **Decision & justification:** Use the deployment path in Playwright because the E2E suite runs against the production build and should validate the same URL structure as GitHub Pages.
+- **Concepts explained:** `baseURL` controls how `page.goto('/')` resolves, while `webServer.url` tells Playwright when the preview server is ready. Both must point to the app's deployed subdirectory when `BrowserRouter` uses that basename.
+- **TODO:** Run the E2E workflow and confirm the cart scenarios pass.
+
 ## 2026-12-28 — Make E2E API mocking URL-based
 
 - **Did:** Changed the cart E2E setup to inspect every request and fulfill only the DummyJSON men's-watches endpoint with the deterministic fixture; all other requests continue normally.
