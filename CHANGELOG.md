@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-28 — Support the GitHub Pages base path in routing
+
+- **Did:** Configured `BrowserRouter` to use Vite's production `BASE_URL` as its basename while keeping local development routing unchanged.
+- **Options considered:** Switch to `HashRouter`, hard-code `/rs-react-course/`, or derive the basename from Vite configuration. Criteria: preserve clean URLs, support the deployed subdirectory, and keep local E2E tests working.
+- **Decision & justification:** Derive the basename from `import.meta.env.BASE_URL` only in production because GitHub Pages serves the app from `/rs-react-course/`, while local preview runs at `/`.
+- **Concepts explained:** A router basename tells React Router which URL prefix belongs to the application. Without it, `/rs-react-course/` is treated as an unknown route and the fallback page is rendered.
+- **TODO:** Verify the production build and GitHub Pages deployment at the project URL.
+
 ## 2026-12-28 — Make E2E API mocking URL-based
 
 - **Did:** Changed the cart E2E setup to inspect every request and fulfill only the DummyJSON men's-watches endpoint with the deterministic fixture; all other requests continue normally.
