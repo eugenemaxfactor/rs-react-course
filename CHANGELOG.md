@@ -1,12 +1,12 @@
 # Decision log — Mini-shop (Task 3)
 
-## 2026-12-28 — Publish Mini-shop after the school Pages workflow
+## 2026-12-28 — Use a single publisher for GitHub Pages
 
-- **Did:** Changed the Mini-shop deployment trigger from direct push to completion of the school's `Deploy course modules to Pages` workflow and made it build the triggering branch commit.
-- **Options considered:** Keep two competing push deployments, disable the school workflow, or sequence the Mini-shop deployment after the school workflow. Criteria: avoid modifying protected school automation and ensure the final Pages artifact belongs to this project.
-- **Decision & justification:** Sequence the project deployment after the school workflow because both workflows publish to the same GitHub Pages site; the last deployment currently replaces the Mini-shop with the course module site.
-- **Concepts explained:** A `workflow_run` trigger can start a workflow after another workflow completes. Checking the branch and checking out `head_sha` keeps the deployment tied to the exact project commit that was tested.
-- **TODO:** Verify that the Mini-shop deployment runs after the school workflow and that the public URL shows Watch Store.
+- **Did:** Restored the Mini-shop deployment to a direct push trigger for `state-management_eugenemaxfactor`.
+- **Options considered:** Keep competing Pages publishers, sequence deployments through `workflow_run`, or use one publisher. Criteria: deterministic deployment ownership and no race between workflows.
+- **Decision & justification:** Use one publisher for the site. The school `Deploy course modules to Pages` workflow must be disabled for this repository's Pages configuration because it overwrites the Mini-shop artifact.
+- **Concepts explained:** GitHub Pages has one live site, so multiple workflows deploying different artifacts create a last-writer-wins race. A single deployment workflow is deterministic.
+- **TODO:** Disable the conflicting school Pages workflow in GitHub Actions, then push and verify the Mini-shop URL.
 
 ## 2026-12-28 — Make the updated price E2E locator exact
 
