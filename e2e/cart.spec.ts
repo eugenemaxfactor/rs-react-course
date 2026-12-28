@@ -1,0 +1,41 @@
+import { expect, test } from '@playwright/test';
+
+const productsResponse = {
+  products: [
+    {
+      id: 1,
+      title: 'First watch',
+      description: 'A watch',
+      category: 'watches',
+      price: 100,
+      discountPercentage: 10,
+      rating: 4.5,
+      stock: 5,
+      thumbnail: 'https://example.com/first-watch.jpg',
+      images: ['https://example.com/first-watch.jpg'],
+    },
+  ],
+  total: 1,
+  skip: 0,
+  limit: 0,
+};
+
+test.beforeEach(async ({ page }) => {
+  await page.route('**/products/category/mens-watches?limit=0', async (route) => {
+    await route.fulfill({ json: productsResponse });
+  });
+
+  await page.addInitScript(() => {
+    window.localStorage.clear();
+  });
+});
+
+test('adds a product to the cart', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page.getByRole('heading', { name: 'First watch' })).toBeVisible();
+  await page.getByRole('button', { name: 'Add to cart' }).click();
+
+  await expect(page.getByText('Total items: 1')).toBeVisible();
+  await expect(page.getByText('Total price: $100.00')).toBeVisible();
+});

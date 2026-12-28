@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-27 — Playwright add-to-cart test
+
+- **Did:** Added the first Playwright E2E journey for adding a product to the cart.
+- **Options considered:** Call the real DummyJSON API or intercept it with `page.route`. Reading: `docs/TASK.md` → Feature 9 and Playwright guidance.
+- **Decision & justification:** Intercepted the API and returned deterministic product data so the test proves the user journey without depending on external network availability or changing API data.
+- **Concepts explained:** `page.route` stubs the API response, `addInitScript` clears `localStorage` before the application starts, and role/text locators assert user-visible behavior.
+- **TODO:** Add E2E journeys for quantity changes, removal, navigation persistence, reload persistence, and theme switching.
+
 ## 2026-12-27 — Zustand persistence tests
 
 - **Did:** Added persistence tests for saving the cart to `localStorage` and restoring it through Zustand persist rehydration.
