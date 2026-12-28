@@ -25,4 +25,13 @@ describe('ProductList', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('Failed to load products');
     expect(screen.queryByRole('heading', { name: 'Products' })).not.toBeInTheDocument();
   });
+
+  it('renders an empty catalog without loading or error messages', () => {
+    render(<ProductList />);
+
+    expect(screen.getByRole('heading', { name: 'Products' })).toBeInTheDocument();
+    expect(screen.queryByText('Loading products...')).not.toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Add to cart' })).not.toBeInTheDocument();
+  });
 });

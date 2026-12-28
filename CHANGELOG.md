@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-27 — ProductList empty catalog test
+
+- **Did:** Added a `ProductList` test for an empty catalog with no loading or error state.
+- **Options considered:** Assert only that no product cards render or also verify the catalog heading and absence of loading/error messages. Reading: `src/components/catalog/ProductList/ProductList.tsx` and component testing guidance.
+- **Decision & justification:** Verified the complete empty-catalog UI state so the page remains identifiable while showing no misleading status or product actions.
+- **Concepts explained:** An empty array is a valid loaded state; it is different from loading and error states, so the component keeps its section heading without rendering cards.
+- **TODO:** Add the populated-catalog test in `ProductList`.
+
 ## 2026-12-27 — ProductList error state test
 
 - **Did:** Added a `ProductList` test for displaying a product-loading error with the alert role.
