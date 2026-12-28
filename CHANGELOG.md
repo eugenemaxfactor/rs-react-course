@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-27 — ProductList populated catalog test
+
+- **Did:** Added a `ProductList` test for a populated catalog containing two products and their rendered cards.
+- **Options considered:** Test one product or multiple products, and assert only card count or also visible product details and actions. Reading: `src/components/catalog/ProductList/ProductList.tsx` and component testing guidance.
+- **Decision & justification:** Used two products and checked names, prices, and both `Add to cart` buttons to verify that the list maps catalog data into complete product cards.
+- **Concepts explained:** `ProductList` maps each product to a `ProductCard`; a list test verifies the collection rendering while `ProductCard` has its own interaction test.
+- **TODO:** `ProductList` loading, error, empty, and populated states are covered.
+
 ## 2026-12-27 — ProductList empty catalog test
 
 - **Did:** Added a `ProductList` test for an empty catalog with no loading or error state.
