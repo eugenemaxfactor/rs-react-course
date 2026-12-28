@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-27 — Zustand persistence tests
+
+- **Did:** Added persistence tests for saving the cart to `localStorage` and restoring it through Zustand persist rehydration.
+- **Options considered:** Mock the persistence middleware or use the real store and browser storage. Reading: `docs/state-management.md` → persistence guidance.
+- **Decision & justification:** Used the real store and `localStorage` so the tests verify the configured storage key, serialized state shape, and actual rehydration behavior.
+- **Concepts explained:** Zustand persist stores the selected `cart` slice under `shop-cart-storage`; rehydration reads that serialized state and applies it back to the store.
+- **TODO:** Verify persistence tests together with the complete unit-test suite and coverage.
+
 ## 2026-12-27 — ProductList populated catalog test
 
 - **Did:** Added a `ProductList` test for a populated catalog containing two products and their rendered cards.
