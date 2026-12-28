@@ -39,3 +39,17 @@ test('adds a product to the cart', async ({ page }) => {
   await expect(page.getByText('Total items: 1')).toBeVisible();
   await expect(page.getByText('Total price: $100.00')).toBeVisible();
 });
+
+test('changes the quantity of a cart item', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Add to cart' }).click();
+  await page.getByRole('link', { name: 'Cart' }).click();
+
+  await expect(page.getByRole('heading', { name: 'Cart' })).toBeVisible();
+  await expect(page.getByText('1')).toBeVisible();
+
+  await page.getByRole('button', { name: '+' }).click();
+
+  await expect(page.getByText('2')).toBeVisible();
+  await expect(page.getByText('$200.00')).toBeVisible();
+});

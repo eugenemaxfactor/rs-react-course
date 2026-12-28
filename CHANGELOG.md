@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-27 — Playwright quantity-change test
+
+- **Did:** Added a Playwright E2E journey for changing a cart item's quantity.
+- **Options considered:** Test quantity only in the catalog summary or navigate to the cart and use the actual quantity control. Reading: `docs/TASK.md` → Feature 9.
+- **Decision & justification:** Used the cart page and the real `+` control because the requirement concerns the user's cart interaction and the resulting item subtotal.
+- **Concepts explained:** The test first creates cart state through the UI, navigates with the visible Cart link, then verifies the updated quantity and subtotal.
+- **TODO:** Add E2E journeys for removal, navigation persistence, reload persistence, and theme switching.
+
 ## 2026-12-27 — Playwright add-to-cart test
 
 - **Did:** Added the first Playwright E2E journey for adding a product to the cart.
