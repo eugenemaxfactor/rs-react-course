@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-28 — Publish Mini-shop after the school Pages workflow
+
+- **Did:** Changed the Mini-shop deployment trigger from direct push to completion of the school's `Deploy course modules to Pages` workflow and made it build the triggering branch commit.
+- **Options considered:** Keep two competing push deployments, disable the school workflow, or sequence the Mini-shop deployment after the school workflow. Criteria: avoid modifying protected school automation and ensure the final Pages artifact belongs to this project.
+- **Decision & justification:** Sequence the project deployment after the school workflow because both workflows publish to the same GitHub Pages site; the last deployment currently replaces the Mini-shop with the course module site.
+- **Concepts explained:** A `workflow_run` trigger can start a workflow after another workflow completes. Checking the branch and checking out `head_sha` keeps the deployment tied to the exact project commit that was tested.
+- **TODO:** Verify that the Mini-shop deployment runs after the school workflow and that the public URL shows Watch Store.
+
 ## 2026-12-28 — Make the updated price E2E locator exact
 
 - **Did:** Changed the `$200.00` assertion in the quantity scenario to use exact text matching.
