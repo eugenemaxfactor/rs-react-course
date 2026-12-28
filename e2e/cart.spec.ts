@@ -51,11 +51,11 @@ test('changes the quantity of a cart item', async ({ page }) => {
   await page.getByRole('link', { name: 'Cart' }).click();
 
   await expect(page.getByRole('heading', { name: 'Cart', exact: true })).toBeVisible();
-  await expect(page.getByText('1')).toBeVisible();
+  await expect(page.getByText('1', { exact: true })).toBeVisible();
 
   await page.getByRole('button', { name: '+' }).click();
 
-  await expect(page.getByText('2')).toBeVisible();
+  await expect(page.getByText('2', { exact: true })).toBeVisible();
   await expect(page.getByText('$200.00')).toBeVisible();
 });
 

@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-28 — Use exact text matching for cart quantities
+
+- **Did:** Made the E2E assertions for quantities `1` and `2` use exact text matching.
+- **Options considered:** Keep substring matching, use the first matching element, or enable exact matching. Criteria: deterministic assertions that remain readable and independent of DOM order.
+- **Decision & justification:** Use `exact: true` because quantity values also occur inside totals and prices, causing Playwright strict-mode violations with substring matching.
+- **Concepts explained:** Exact text matching limits a locator to an element whose accessible text is exactly the expected quantity instead of matching larger strings that contain the same digit.
+- **TODO:** Verify that all E2E scenarios and CI jobs pass after the push.
+
 ## 2026-12-28 — Make the cart heading E2E locator exact
 
 - **Did:** Updated the cart navigation assertion to match the `Cart` heading exactly.
