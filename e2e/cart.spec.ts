@@ -50,7 +50,7 @@ test('changes the quantity of a cart item', async ({ page }) => {
   await page.getByRole('button', { name: 'Add to cart' }).click();
   await page.getByRole('link', { name: 'Cart' }).click();
 
-  await expect(page.getByRole('heading', { name: 'Cart' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Cart', exact: true })).toBeVisible();
   await expect(page.getByText('1')).toBeVisible();
 
   await page.getByRole('button', { name: '+' }).click();

@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-28 — Make the cart heading E2E locator exact
+
+- **Did:** Updated the cart navigation assertion to match the `Cart` heading exactly.
+- **Options considered:** Select the first matching heading, use a CSS selector, or enable Playwright's exact role-name matching. Criteria: readable accessibility-oriented tests and deterministic behavior.
+- **Decision & justification:** Use `exact: true` because `Cart Summary` also contains the word `Cart`; the exact accessible name identifies the page heading without relying on DOM order or CSS classes.
+- **Concepts explained:** Playwright role locators use substring matching by default. Exact matching prevents strict-mode failures when multiple accessible elements contain the same text.
+- **TODO:** Confirm all four E2E scenarios pass in the next CI run.
+
 ## 2026-12-28 — Support the GitHub Pages base path in routing
 
 - **Did:** Configured `BrowserRouter` to use Vite's production `BASE_URL` as its basename while keeping local development routing unchanged.
