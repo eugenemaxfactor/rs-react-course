@@ -20,7 +20,8 @@ describe('ThemeSwitcher', () => {
 
     expect(switchButton).toHaveAttribute('title', 'Switch to dark mode');
     expect(icon).not.toBeNull();
-    expect(icon).toHaveAttribute('src', expect.stringContaining('moon'));
+    const initialIconSource = icon?.getAttribute('src');
+    expect(initialIconSource).toBeTruthy();
 
     fireEvent.click(switchButton);
 
@@ -28,6 +29,6 @@ describe('ThemeSwitcher', () => {
       'title',
       'Switch to light mode',
     );
-    expect(icon).toHaveAttribute('src', expect.stringContaining('sun'));
+    expect(icon?.getAttribute('src')).not.toBe(initialIconSource);
   });
 });

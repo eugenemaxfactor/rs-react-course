@@ -1,3 +1,4 @@
+import { waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { useShopStore } from './useShopStore';
 
@@ -37,6 +38,8 @@ describe('shop store persistence', () => {
     useShopStore.setState({ cart: [] });
     await useShopStore.persist.rehydrate();
 
-    expect(useShopStore.getState().cart).toEqual([{ productId: 2, quantity: 3 }]);
+    await waitFor(() => {
+      expect(useShopStore.getState().cart).toEqual([{ productId: 2, quantity: 3 }]);
+    });
   });
 });

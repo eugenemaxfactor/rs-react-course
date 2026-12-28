@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-28 — Fix CI test failures
+
+- **Did:** Fixed the ThemeSwitcher test to compare the icon source before and after the theme toggle, and made the persistence test wait for asynchronous Zustand rehydration.
+- **Options considered:** Assert SVG filenames or observe the actual rendered `src` change; assert persistence immediately or wait until the store receives rehydrated state. Reading: GitHub Actions failure annotations and the existing component/store tests.
+- **Decision & justification:** Compared the actual source transition because Vite in CI inlines SVG assets as Data URLs; used `waitFor` because persistence hydration updates the store asynchronously.
+- **Concepts explained:** Build tools can transform imported assets, so tests should assert behavior rather than source-file names. Async state restoration must be awaited before asserting the final store value.
+- **TODO:** Verify the new CI and GitHub Pages workflow runs after pushing this commit.
+
 ## 2026-12-28 — GitHub Pages deployment setup
 
 - **Did:** Added a GitHub Pages deployment workflow and configured the Vite base path for the repository URL.
